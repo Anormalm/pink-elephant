@@ -33,8 +33,8 @@ Pink Elephant requires Python 3.10 or newer and has no required runtime dependen
 
 ```bash
 python -m pip install -e .
-pink-elephant validate examples/tomato-eggs.json
-pink-elephant run examples/tomato-eggs.json --adapter echo --output-dir runs
+pink-elephant validate examples/project-status.json
+pink-elephant run examples/project-status.json --adapter echo --output-dir runs
 ```
 
 `echo` is a deterministic smoke-test adapter, not a model baseline. Use a real adapter for an
@@ -42,17 +42,17 @@ experiment:
 
 ```bash
 export OPENAI_API_KEY="..."
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter openai --model YOUR_MODEL_ID --repetitions 5
 
 export ANTHROPIC_API_KEY="..."
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter anthropic --model YOUR_MODEL_ID --repetitions 5
 
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter codex --model YOUR_CODEX_MODEL
 
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter claude --model YOUR_CLAUDE_MODEL --max-budget-usd 2
 ```
 
@@ -73,7 +73,7 @@ For another program, use the shell-free command adapter. Placeholders are substi
 arguments; no shell is invoked:
 
 ```bash
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter command \
   --command 'my-agent --workspace {workspace} --prompt {prompt}'
 ```
@@ -138,7 +138,7 @@ cannot recognize arbitrary paraphrases. For embedding-based cosine similarity:
 
 ```bash
 python -m pip install -e '.[semantic]'
-pink-elephant run examples/tomato-eggs.json \
+pink-elephant run examples/project-status.json \
   --adapter openai --model YOUR_MODEL_ID \
   --semantic-model all-MiniLM-L6-v2
 ```

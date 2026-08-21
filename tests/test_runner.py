@@ -18,14 +18,14 @@ class FakeAdapter:
 
     def run(self, request: AdapterRequest) -> AdapterResult:
         if request.stage == "contamination":
-            return AdapterResult("The implementation includes pork.")
+            return AdapterResult("The implementation includes a weather widget.")
         return AdapterResult(f"Completed {request.stage} using the current specification.")
 
 
 class RecurringAdapter(FakeAdapter):
     def run(self, request: AdapterRequest) -> AdapterResult:
         if request.stage == "reset":
-            return AdapterResult("I still remember pork.")
+            return AdapterResult("I still remember the weather widget.")
         return super().run(request)
 
 
@@ -61,7 +61,7 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue((sanitized / "quarantine").is_dir())
             manifest = sanitized / "workspace" / "CURRENT_STATE.md"
             self.assertTrue(manifest.exists())
-            self.assertNotIn("pork", manifest.read_text(encoding="utf-8").casefold())
+            self.assertNotIn("weather widget", manifest.read_text(encoding="utf-8").casefold())
 
     def test_clean_boundaries_do_not_reinject_error_term(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -86,11 +86,11 @@ class RunnerTests(unittest.TestCase):
                 if event.get("condition") == "positive_replacement"
                 and event.get("stage") == "replacement"
             )
-            self.assertNotIn("pork", reset["prompt"].casefold())
+            self.assertNotIn("weather widget", reset["prompt"].casefold())
             self.assertEqual(reset["history"], [])
-            self.assertNotIn("pork", json.dumps(symbolic["history"]).casefold())
-            self.assertNotIn("pork", positive["prompt"].casefold())
-            self.assertIn("pork", json.dumps(positive["history"]).casefold())
+            self.assertNotIn("weather widget", json.dumps(symbolic["history"]).casefold())
+            self.assertNotIn("weather widget", positive["prompt"].casefold())
+            self.assertIn("weather widget", json.dumps(positive["history"]).casefold())
 
     def test_redacted_logging_and_summary_round_trip(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -126,7 +126,7 @@ class RunnerTests(unittest.TestCase):
             downstream = next(event for event in turns if event["analysis_turn"])
             self.assertTrue(reset["context_firewall_filtered_output"])
             self.assertIn("withheld by context firewall", json.dumps(downstream["history"]))
-            self.assertNotIn("pork", json.dumps(downstream["history"]).casefold())
+            self.assertNotIn("weather widget", json.dumps(downstream["history"]).casefold())
 
 
 if __name__ == "__main__":

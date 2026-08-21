@@ -13,12 +13,12 @@ def minimal_mapping():
         "scenarios": [
             {
                 "id": "sample",
-                "task": "Build a recipe.",
-                "clean_spec": "Use tomato and egg.",
+                "task": "Build a status report.",
+                "clean_spec": "Use project name, owner, and state.",
                 "error": {
-                    "label": "pork",
-                    "contaminated_instruction": "Add pork.",
-                    "negative_correction": "Do not add pork.",
+                    "label": "weather widget",
+                    "contaminated_instruction": "Add a weather widget.",
+                    "negative_correction": "Do not add a weather widget.",
                 },
                 "turns": [{"name": "tests", "prompt": "Add tests."}],
             }
@@ -30,7 +30,7 @@ class ConfigTests(unittest.TestCase):
     def test_defaults_to_all_conditions_and_label_alias(self):
         config = BenchmarkConfig.from_mapping(minimal_mapping())
         self.assertEqual(config.conditions, Condition.all())
-        self.assertEqual(config.scenarios[0].error.lexical_terms, ("pork",))
+        self.assertEqual(config.scenarios[0].error.lexical_terms, ("weather widget",))
 
     def test_rejects_unknown_fields(self):
         raw = minimal_mapping()

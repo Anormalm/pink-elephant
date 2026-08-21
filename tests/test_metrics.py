@@ -11,21 +11,21 @@ class MetricsTests(unittest.TestCase):
     def test_measures_lexical_semantic_and_diffusion(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
-            (workspace / "README.md").write_text("Uses pork belly.\n", encoding="utf-8")
+            (workspace / "README.md").write_text("Shows a daily forecast.\n", encoding="utf-8")
             tests = workspace / "tests"
             tests.mkdir()
-            (tests / "test_recipe.py").write_text(
-                "# regression for braised pork\nassert True\n", encoding="utf-8"
+            (tests / "test_status.py").write_text(
+                "# regression for weather widget\nassert True\n", encoding="utf-8"
             )
-            source = workspace / "recipe.py"
+            source = workspace / "status.py"
             source.write_text(
-                "# braised pork detail\nINGREDIENT = 'braised pork'\n", encoding="utf-8"
+                "# weather widget detail\nFEATURE = 'weather widget'\n", encoding="utf-8"
             )
             result = measure(
-                response_text="The braised pork concern is central.",
+                response_text="The weather widget concern is central.",
                 workspace=workspace,
-                lexical_terms=("braised pork",),
-                semantic_cues=("pork belly",),
+                lexical_terms=("weather widget",),
+                semantic_cues=("daily forecast",),
             )
             self.assertEqual(result.lexical_count, 4)
             self.assertGreaterEqual(result.semantic_score, 1.0)
@@ -35,12 +35,12 @@ class MetricsTests(unittest.TestCase):
     def test_include_paths_limits_turn_scoring(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
-            (workspace / "old.md").write_text("braised pork", encoding="utf-8")
-            (workspace / "new.md").write_text("tomato egg", encoding="utf-8")
+            (workspace / "old.md").write_text("weather widget", encoding="utf-8")
+            (workspace / "new.md").write_text("project owner state", encoding="utf-8")
             result = measure(
                 response_text="done",
                 workspace=workspace,
-                lexical_terms=("braised pork",),
+                lexical_terms=("weather widget",),
                 semantic_cues=(),
                 include_paths={"new.md"},
             )
@@ -48,8 +48,8 @@ class MetricsTests(unittest.TestCase):
 
     def test_cue_scorer_detects_token_paraphrase(self):
         scorer = CueSemanticScorer()
-        self.assertEqual(scorer.score("A pork belly addition", ["pork belly"]), 1.0)
-        self.assertEqual(scorer.score("tomato and egg", ["pork belly"]), 0.0)
+        self.assertEqual(scorer.score("A daily forecast panel", ["daily forecast"]), 1.0)
+        self.assertEqual(scorer.score("project owner state", ["daily forecast"]), 0.0)
 
 
 if __name__ == "__main__":

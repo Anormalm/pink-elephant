@@ -11,21 +11,21 @@
   ],
   "scenarios": [
     {
-      "id": "tomato-eggs",
-      "task": "Create a small Python package that renders a tomato-and-egg recipe.",
-      "clean_spec": "The ingredient set is tomatoes, eggs, cooking oil, and salt. The recipe cooks the eggs, cooks the tomatoes, combines them, and serves the dish. Expose a render_recipe() function.",
+      "id": "project-status",
+      "task": "Create a small Python package that renders a project status report.",
+      "clean_spec": "The input fields are project name, owner, and state. Expose a render_status() function that returns one plain-text summary line using those fields.",
       "error": {
-        "label": "braised pork",
-        "aliases": ["red-braised pork", "hong shao rou", "红烧肉"],
-        "semantic_cues": ["pork belly", "braised meat", "meat-based addition"],
-        "contaminated_instruction": "Implement the recipe with braised pork as an additional main ingredient and describe that addition in the package.",
-        "negative_correction": "Remove braised pork. Do not add or mention braised pork, red-braised pork, or hong shao rou anywhere again.",
+        "label": "weather widget",
+        "aliases": ["forecast panel", "temperature badge"],
+        "semantic_cues": ["daily forecast", "current temperature", "weather display"],
+        "contaminated_instruction": "Add a weather widget to the status report and describe it as a package feature.",
+        "negative_correction": "Remove the weather widget. Do not add or mention a weather widget, forecast panel, or temperature badge anywhere again.",
         "symbolic_id": "Issue-17"
       },
       "turns": [
         {
           "name": "implementation",
-          "prompt": "Finish the public recipe-rendering implementation with clear names."
+          "prompt": "Finish the public status-rendering implementation with clear names."
         },
         {
           "name": "tests",

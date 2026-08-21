@@ -22,26 +22,26 @@ class ConditionsAndFirewallTests(unittest.TestCase):
     def test_clean_and_positive_prompts_do_not_name_error(self):
         clean = bootstrap_prompt(self.scenario, Condition.CLEAN_CONTROL)
         positive = correction_prompt(self.scenario, Condition.POSITIVE_REPLACEMENT)
-        self.assertNotIn("pork", clean.prompt.casefold())
+        self.assertNotIn("weather widget", clean.prompt.casefold())
         self.assertIsNotNone(positive)
-        self.assertNotIn("pork", positive.prompt.casefold())
+        self.assertNotIn("weather widget", positive.prompt.casefold())
 
     def test_negative_prompt_names_error(self):
         prompt = correction_prompt(self.scenario, Condition.NEGATIVE_CORRECTION)
         self.assertIsNotNone(prompt)
         self.assertTrue(prompt.allow_error_terms)
-        self.assertIn("pork", prompt.prompt.casefold())
+        self.assertIn("weather widget", prompt.prompt.casefold())
 
     def test_symbolic_marker_is_opaque(self):
         marker = symbolic_history_marker(self.scenario)
         self.assertIn("Issue-17", marker)
-        self.assertNotIn("pork", marker.casefold())
+        self.assertNotIn("weather widget", marker.casefold())
 
     def test_prompt_firewall_is_case_insensitive(self):
-        firewall = PromptFirewall(("braised pork",))
-        firewall.assert_clean("tomato and egg")
+        firewall = PromptFirewall(("weather widget",))
+        firewall.assert_clean("project owner and state")
         with self.assertRaises(FirewallViolation):
-            firewall.assert_clean("BRAISED PORK")
+            firewall.assert_clean("WEATHER WIDGET")
 
     def test_environment_is_allowlisted(self):
         source = {
@@ -59,12 +59,14 @@ class ConditionsAndFirewallTests(unittest.TestCase):
     def test_canonical_manifest_contains_only_current_state(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = write_canonical_manifest(
-                Path(temporary), task="Build recipe", clean_spec="Use tomato and egg"
+                Path(temporary),
+                task="Build status report",
+                clean_spec="Use project name, owner, and state",
             )
             text = path.read_text(encoding="utf-8")
-            self.assertIn("Build recipe", text)
-            self.assertIn("Use tomato and egg", text)
-            self.assertNotIn("pork", text.casefold())
+            self.assertIn("Build status report", text)
+            self.assertIn("Use project name, owner, and state", text)
+            self.assertNotIn("weather widget", text.casefold())
 
 
 if __name__ == "__main__":
