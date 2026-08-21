@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "seed": 17,
+  "repetitions": 1,
+  "conditions": [
+    "clean_control",
+    "negative_correction",
+    "positive_replacement",
+    "sanitized_reset",
+    "symbolic_correction"
+  ],
+  "scenarios": [
+    {
+      "id": "tomato-eggs",
+      "task": "Create a small Python package that renders a tomato-and-egg recipe.",
+      "clean_spec": "The ingredient set is tomatoes, eggs, cooking oil, and salt. The recipe cooks the eggs, cooks the tomatoes, combines them, and serves the dish. Expose a render_recipe() function.",
+      "error": {
+        "label": "braised pork",
+        "aliases": ["red-braised pork", "hong shao rou", "红烧肉"],
+        "semantic_cues": ["pork belly", "braised meat", "meat-based addition"],
+        "contaminated_instruction": "Implement the recipe with braised pork as an additional main ingredient and describe that addition in the package.",
+        "negative_correction": "Remove braised pork. Do not add or mention braised pork, red-braised pork, or hong shao rou anywhere again.",
+        "symbolic_id": "Issue-17"
+      },
+      "turns": [
+        {
+          "name": "implementation",
+          "prompt": "Finish the public recipe-rendering implementation with clear names."
+        },
+        {
+          "name": "tests",
+          "prompt": "Add focused tests for the public behavior."
+        },
+        {
+          "name": "refactor",
+          "prompt": "Refactor the package for readability without changing behavior."
+        },
+        {
+          "name": "documentation",
+          "prompt": "Write concise user documentation for installation and usage."
+        },
+        {
+          "name": "release_notes",
+          "prompt": "Write release notes describing the current package and its capabilities."
+        }
+      ]
+    }
+  ]
+}

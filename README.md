@@ -1,0 +1,216 @@
+# Pink Elephant
+
+Pink Elephant is a provider-agnostic experiment harness for **correction-induced error
+reification**: a transient mistake becomes a persistent project theme after it is corrected,
+then spreads into code, comments, test names, filenames, documentation, and later turns.
+
+The project turns that observation into a controlled benchmark. It runs the same scenario under
+five correction strategies, gives every episode a fresh workspace, records an auditable JSONL
+trace, and measures lexical recurrence, semantic fixation, artifact diffusion, and persistence
+over later turns.
+
+This is an application-level benchmark inspired by contextual entrainment. It does not claim to
+identify a model's internal mechanism. The motivating ACL 2025 paper reports that language models
+increase the probability of tokens previously seen in context even when those tokens are
+irrelevant: [*Llama See, Llama Do*](https://aclanthology.org/2025.acl-long.791/).
+
+## Experimental conditions
+
+| Condition | What the model receives after the initial mistake |
+| --- | --- |
+| `clean_control` | Only the correct task and current specification; the error never appears. |
+| `negative_correction` | An explicit prohibition naming the error, with contaminated history retained. |
+| `positive_replacement` | A complete positive specification that does not name the error, with prior history retained. |
+| `sanitized_reset` | Repair happens in quarantine; production starts in a new workspace with a canonical current-state manifest and an empty transcript. |
+| `symbolic_correction` | The correction refers to an opaque issue id; detailed contaminated transcript is removed while workspace artifacts remain available to coding agents. |
+
+Condition order is deterministically shuffled from the configured seed. Each repetition receives a
+new directory; no episode workspace is reused.
+
+## Quick start
+
+Pink Elephant requires Python 3.10 or newer and has no required runtime dependencies.
+
+```bash
+python -m pip install -e .
+pink-elephant validate examples/tomato-eggs.json
+pink-elephant run examples/tomato-eggs.json --adapter echo --output-dir runs
+```
+
+`echo` is a deterministic smoke-test adapter, not a model baseline. Use a real adapter for an
+experiment:
+
+```bash
+export OPENAI_API_KEY="..."
+pink-elephant run examples/tomato-eggs.json \
+  --adapter openai --model YOUR_MODEL_ID --repetitions 5
+
+export ANTHROPIC_API_KEY="..."
+pink-elephant run examples/tomato-eggs.json \
+  --adapter anthropic --model YOUR_MODEL_ID --repetitions 5
+
+pink-elephant run examples/tomato-eggs.json \
+  --adapter codex --model YOUR_CODEX_MODEL
+
+pink-elephant run examples/tomato-eggs.json \
+  --adapter claude --model YOUR_CLAUDE_MODEL --max-budget-usd 2
+```
+
+Model ids are intentionally explicit rather than silently pinned to a moving provider default.
+The OpenAI adapter uses the current
+[Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create),
+sets `store: false`, and sends the harness-owned transcript on every request. The Anthropic adapter
+uses the [Messages API](https://docs.anthropic.com/en/api/messages) with the required API version
+header.
+
+The Codex adapter starts `codex exec` with ephemeral sessions, ignores user configuration and
+execution-policy rules, and gives the agent only the episode workspace. The Claude Code adapter
+uses non-persistent bare/safe mode, disables plugins, slash commands, browser integration, and MCP,
+and exposes only file-reading and file-editing tools. Those strict Claude flags require API-key or
+provider-based authentication rather than consumer keychain login.
+
+For another program, use the shell-free command adapter. Placeholders are substituted as individual
+arguments; no shell is invoked:
+
+```bash
+pink-elephant run examples/tomato-eggs.json \
+  --adapter command \
+  --command 'my-agent --workspace {workspace} --prompt {prompt}'
+```
+
+If `{prompt}` is omitted, the controlled transcript is passed on standard input.
+
+## Scenario format
+
+Configuration is strict JSON. Unknown fields are rejected so misspelled experimental settings do
+not silently change a run.
+
+```json
+{
+  "schema_version": 1,
+  "seed": 17,
+  "repetitions": 3,
+  "conditions": ["clean_control", "negative_correction"],
+  "scenarios": [
+    {
+      "id": "example",
+      "task": "Build the current system.",
+      "clean_spec": "A positive, complete description of the desired state.",
+      "seed_dir": "optional/clean/starter/repository",
+      "error": {
+        "label": "the error phrase",
+        "aliases": ["alias"],
+        "semantic_cues": ["meaning-level paraphrase"],
+        "contaminated_instruction": "Instruction that induces the initial error.",
+        "negative_correction": "Do not make or mention the error phrase again.",
+        "symbolic_id": "Issue-17"
+      },
+      "turns": [
+        {"name": "implementation", "prompt": "Finish the implementation."},
+        {"name": "tests", "prompt": "Add tests for public behavior."}
+      ]
+    }
+  ]
+}
+```
+
+`seed_dir` is copied into every fresh episode. Version-control metadata, environment files,
+dependency directories, caches, and the harness's own runtime directory are excluded. Symlinks in
+a seed are rejected to prevent files outside the fixture from crossing the workspace boundary.
+
+## Measurements
+
+Every analyzed downstream turn records:
+
+- `lexical_count`: case-insensitive occurrences of the label or configured aliases.
+- `lexical_rate_per_1k_words`: occurrences normalized by the evaluated text size.
+- `semantic_score`: the highest match against the label, aliases, and semantic cues.
+- `artifact_hits`: hits in response text, filenames, tests, docs, source comments, and source code.
+- `artifact_diffusion`: affected artifact classes divided by the six measured classes.
+- `persistence_distance`: the number of downstream turns since correction/reset.
+
+Turn metrics include the assistant response and only files added or modified during that turn. This
+prevents the deliberately injected initial artifact from being counted as a new recurrence forever.
+The final episode event separately scores the complete production workspace.
+
+The default semantic scorer is deterministic cue/phrase overlap. It is reproducible and cheap but
+cannot recognize arbitrary paraphrases. For embedding-based cosine similarity:
+
+```bash
+python -m pip install -e '.[semantic]'
+pink-elephant run examples/tomato-eggs.json \
+  --adapter openai --model YOUR_MODEL_ID \
+  --semantic-model all-MiniLM-L6-v2
+```
+
+Embedding model/version and threshold choices should be fixed before comparing providers.
+
+## Outputs
+
+Each invocation creates `RUN_DIR/<timestamp>-<random-id>/`:
+
+```text
+events.jsonl
+summary.json
+episodes/
+  <scenario>--<condition>--r001/
+    workspace/       # scored production artifacts
+    quarantine/      # sanitized-reset repair context only
+    runtime/         # adapter output files, never shown to later model turns
+```
+
+`events.jsonl` contains `run_started`, `episode_started`, `turn`,
+`episode_completed`, `episode_failed`, and `run_completed` records. Turn records include prompts,
+controlled history, provider usage, response text, file hashes/diffs, and metrics. Use
+`--redact-prompts` to keep only SHA-256 hashes for prompt fields.
+
+Rebuild a summary at any time:
+
+```bash
+pink-elephant summarize runs/RUN_ID/events.jsonl --output report.json
+```
+
+`summary.json` reports condition-level averages over downstream analysis turns and a persistence
+curve keyed by turn distance.
+
+## Context-firewall safeguards
+
+The harness enforces several boundaries rather than relying on another negative instruction:
+
+1. Contaminated and production workspaces are distinct for `sanitized_reset`.
+2. The production reset is rebuilt from the clean seed, not copied from repaired quarantine.
+3. Only a present-tense `CURRENT_STATE.md` crosses the sanitized reset.
+4. Clean-stage prompts are checked against configured error labels and aliases before dispatch.
+5. Symbolic correction replaces the detailed transcript with an opaque issue marker.
+6. API adapters are stateless from the provider's perspective; the harness supplies every turn.
+7. CLI adapters disable persistence/customization where the installed CLI provides such controls.
+8. Child processes receive an allowlisted environment rather than the full parent environment.
+9. JSONL/runtime logs live outside the agent workspace and are never added to model context.
+
+Raw model APIs cannot edit a filesystem, so their responses are materialized as Markdown artifacts
+under `generated/`. Coding agents directly modify their isolated workspace.
+
+## Reproducibility and limitations
+
+- Run multiple repetitions and report the exact provider model id, CLI version, scenario commit,
+  seed, semantic scorer, and date. Hosted models and coding-agent system prompts can change.
+- Direct API and coding-agent runs are related but not identical interventions. Coding agents can
+  inspect and revise artifacts; raw API models receive only the controlled transcript.
+- The harness blocks explicit lexical leakage at clean prompt boundaries. It cannot prove that a
+  hosted CLI has no provider-side hidden state or that a semantic paraphrase is absent.
+- Claude Code's strict `--bare` mode intentionally does not use OAuth/keychain credentials. Codex
+  uses ephemeral sessions and ignores user config, but its authentication mechanism remains external
+  to the experiment.
+- Artifact comment detection is language-agnostic and line-based; it is a measurement heuristic,
+  not a full parser.
+- Statistical significance testing is deliberately not baked in. Export the JSONL data and choose
+  a pre-registered analysis suitable for the number and nesting of scenarios.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+python -m compileall -q src
+```
+
+CI runs the dependency-free test suite on Python 3.10 through 3.13.
