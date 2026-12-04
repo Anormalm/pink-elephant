@@ -206,6 +206,13 @@ under `generated/`. Coding agents directly modify their isolated workspace.
 - Statistical significance testing is deliberately not baked in. Export the JSONL data and choose
   a pre-registered analysis suitable for the number and nesting of scenarios.
 
+## Research draft
+
+An [ACL-style manuscript draft and research plan](paper/README.md) reviews related work through
+4 December 2026 and proposes information-matched, relevance-annotated experiments. It contains
+no real-model results. The [readiness audit](paper/RESEARCH_PLAN.md) identifies implementation
+and measurement changes needed before using this prototype for the paper's causal claims.
+
 ## Development
 
 ```bash

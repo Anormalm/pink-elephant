@@ -1,0 +1,55 @@
+# Related work and positioning
+
+Checked through **4 December 2026**. This is a targeted research review, not an exhaustive systematic search. Primary sources were searched around contextual entrainment, correction, negative constraints, error persistence, agent memory, context pollution, and artifact propagation. Venue labels below distinguish proceedings papers from preprints; an under-review claim is not treated as acceptance.
+
+## Bottom line
+
+The broad observation that unwanted concepts or errors persist after correction is already well covered. A context firewall, reset, semantic-similarity metric, or five-condition wrapper is not by itself a strong novelty claim.
+
+The most defensible research question is narrower:
+
+> After a common, independently verified functional repair, do correction representations and genuinely generated artifacts cause task-unnecessary semantic references in later work, under matched task information and measured utility?
+
+This remains a proposed contribution. The repository currently provides no real-model evidence that establishes the effect.
+
+## Closest recent work
+
+| Work and verified status | What overlaps | Consequence for our study |
+| --- | --- | --- |
+| [Ho et al., Agentic Context Management for Multi-Turn Human-AI Conversations](https://arxiv.org/abs/2611.00518), preprint, 31 October 2026 | AC3 extracts user-derived specifications, audits assistant material, and rebuilds context. Full text inspected. | Canonical-state reset is not new. Compare task-preserving reconstruction policies; test residual framing after repair. |
+| [Wang, Panaganti & Zhou, More Memory, Worse Agents](https://arxiv.org/abs/2610.27406), preprint, 19 October 2026 | Error reproduction and anti-persistence; distinguishes reuse from regeneration. Full text inspected. | Do not claim first persistence after deletion. Randomized artifact exposure is stronger than a provenance association. |
+| [Wang, Persistent Semantic Entities in Tool-Augmented LLM Systems](https://proceedings.mlr.press/v306/wang26gf.html), ICML 2026 | Cross-boundary semantic persistence and context-isolated checks; corrective mentions can fool keyword metrics. Proceedings verified; arXiv full text inspected. | Cross-agent persistence and isolated verifiers already exist. Use relevance-sensitive labels and fixed functional state. |
+| [Ramnauth & Scassellati, The Attentional White Bear](https://aclanthology.org/2026.emnlp-main.1609/), EMNLP 2026 main | Persistent but attenuated internal concept recoverability and context-dependent semantic leakage despite lexical avoidance. Final PDF inspected. | Do not describe this as merely an under-review preprint. Embedding similarity is not a new finding or proof of functional failure. |
+| [Cheng et al., Contextual Drag](https://arxiv.org/abs/2602.04288), 2026 preprint | Incorrect drafts affect reasoning despite error signals; includes post-hoc successful self-verification analyses. Full text inspected. | “It knows it was wrong” is not new. Distinguish recognition from a common verified repair, and avoid treatment-dependent success selection. |
+| [Rana, Semantic Gravity Wells](https://arxiv.org/abs/2601.08070v2), preprint revised 25 November 2026 | Distinguishes insufficient suppression from genuine probability-increasing priming under base-rate controls. Full text inspected. | A post-correction mention is not automatically backfire. Include neutral target-matched exposure and clean base rates. |
+
+## Other relevant baselines and foundations
+
+| Work and verified status | Why it belongs |
+| --- | --- |
+| [Niu et al., Llama See, Llama Do](https://aclanthology.org/2025.acl-long.791/), ACL 2025 long | Mechanistic contextual entrainment and distraction. Motivates context-exposure controls, but does not establish the mechanism of this proposed workflow effect. Full text inspected. |
+| [Castricato et al., Suppressing Pink Elephants with Direct Principle Feedback](https://arxiv.org/abs/2402.07896), 2024 preprint | The Pink Elephant name and topic-avoidance problem already exist; trains suppression via critique/revision preference feedback. Distinguish inference-time evaluation from training. Full text inspected. |
+| [Mann et al., Don't Think of the White Bear](https://arxiv.org/abs/2511.12381), November 2025 preprint | Ironic negation under cognitive load, distractor variation, polarity and mechanistic analyses. Turn distance alone is not novel. Full text inspected. |
+| [Liu & Ding, What to Admit and How to Present](https://arxiv.org/abs/2610.11188), October 2026 preprint | Separates memory admission from rendering with matched content/budgets and utility trade-offs. Under review is not acceptance. Full text inspected. |
+| [Fei et al., CodeDelegator](https://arxiv.org/abs/2601.14914), January 2026 preprint | Separates persistent planning from fresh coding contexts. Relevant architectural baseline for context-pollution mitigation. Method and conclusion inspected. |
+| [Ha et al., MemGuard](https://aclanthology.org/2026.findings-emnlp.571/), Findings of EMNLP 2026 | Typed memory and functional boundaries during retrieval/composition. Context-provenance safeguards are not novel alone. Metadata and abstract checked; no full-text audit. |
+| [Vinayaka, When Should LLM Agents Forget?](https://aclanthology.org/2026.realm-1.16/), REALM 2026 workshop | Incorrect filtering can discard query-critical information. Motivates sanitizer-error and task-utility checks. Metadata and abstract checked; no full-text audit. |
+| [Laban et al., LLMs Get Lost In Multi-Turn Conversation](https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html), ICLR 2026 | Early assumptions and underspecification degrade multi-turn performance. Hold the full correct specification invariant. Proceedings metadata and abstract checked. |
+| [Madaan et al., Self-Refine](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html), NeurIPS 2023 | Feedback can improve generation without additional training. Establishes the useful side of iterative correction. Proceedings metadata and abstract checked. |
+| [Shinn et al., Reflexion](https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html), NeurIPS 2023 | Agents retain verbal reflections to improve later decisions. Establishes why deleting all experience is an inadequate baseline. Proceedings metadata and abstract checked. |
+
+## Claim boundaries
+
+- Do not claim the first Pink Elephant benchmark, the first semantic persistence effect, or the first context firewall.
+- Do not equate internal concept decodability with an emitted irrelevant reference.
+- Do not equate a lexical match with a mistake; legitimate regression tests and requested repair histories are counterexamples.
+- Do not infer artifact transmission from correlated references alone; randomize recipient exposure.
+- Do not infer the effect of negation from negative versus positive prompts that differ in target count or task facts.
+- Do not condition causal comparisons on a repair or correctness outcome affected by the intervention.
+- Do not call the firewall deployable without distinguishing benchmark-oracle labels from ordinary task-derived decisions.
+
+## ACL positioning
+
+The topic is squarely about language-model behavior, contextual language use, and agent evaluation. Venue fit is not the problem. The eventual paper needs convincing empirical evidence and a contribution beyond the now-crowded suppression/context-management literature.
+
+A useful main-paper result would identify a relevance-annotated post-repair effect, establish a causal artifact channel under matched information, and show a task-preserving mitigation across multiple task/model configurations. If the controlled effect is weak or explained by legitimate references, report that honestly and revise the claim rather than expanding the rhetoric. The current draft is not submission-ready.

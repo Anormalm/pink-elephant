@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\newcommand{\system}{\textsc{Pink Elephant}}
+\title{After the Fix: Testing Semantic Persistence\\in LLM Workflows}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Correcting an erroneous output need not remove its framing from a language-model workflow. An irrelevant feature may disappear from executable behavior while remaining in explanations, test names, documentation, or subsequent requests. We formulate this possibility as post-repair semantic fixation and describe a provider-agnostic protocol for measuring it. The protocol separates functional error recurrence from unnecessary reference to an already-resolved concept, and distinguishes transcript exposure from exposure through generated artifacts. Five practical intervention bundles---clean control, negative correction, positive replacement, sanitized reset, and symbolic correction---are supplemented by information-matched contrasts and randomized artifact handoffs. We describe an existing experiment-harness prototype, its current measurement limitations, and the changes needed for a confirmatory study. Recent work already establishes contextual entrainment, suppression failures, and persistent agent errors; the intended contribution is a narrower causal and measurement analysis of task-irrelevant framing after verified repair. This is a research draft and experimental protocol: no real-model evaluation results or mitigation gains are reported.
+\end{abstract}
+
+\noindent\textbf{Draft status: 4 December 2026.} Literature-informed manuscript scaffold, not a completed empirical submission. Experimental sections below describe planned work unless explicitly identified as implemented.
+
+\section{Introduction}
+Language-model assistants are increasingly used through repeated revisions rather than one-shot requests. A user supplies a specification, the assistant produces an imperfect solution, and feedback redirects subsequent work. Feedback can improve outputs, as demonstrated by iterative refinement and reflection-based agents \citep{madaan2023selfrefine,shinn2023reflexion}. Yet an instruction to abandon a mistaken idea also places that idea back into the context. Even when the functional mistake is repaired, its wording or conceptual frame may remain available to influence later generation.
+
+Consider a package that renders a project-status line from a project name, owner, and state. An initial draft introduces an unrelated weather widget. After the extra functionality is removed, a later README might still advertise the package as ``weather-widget-free,'' or a release summary might organize the project around the removal. Such outputs are not necessarily functionally incorrect. Their problem, when the current request does not call for historical explanation, is that a discarded feature becomes an organizing theme of the correct product. This example is illustrative, not an observed experimental result.
+
+This distinction matters because a system may pass its functional tests while repeatedly reproducing irrelevant language. Generated text can also become future input: documentation, comments, filenames, and test descriptions are routinely read during later work. A fresh chat may therefore remove the transcript without removing the relevant exposure. Conversely, deleting all context may reduce unwanted mentions simply by depriving the model of useful task information. A benchmark must measure both unwanted persistence and preserved task competence.
+
+The general phenomenon is not new. Contextual entrainment increases reuse of previously encountered material \citep{niu2025llama}; explicit concept suppression has its own substantial literature \citep{castricato2024suppressing,mann2025whitebear,ramnauth2026attentional}; erroneous reasoning and early conversational assumptions can influence later answers \citep{cheng2026drag,laban2026lost}. Most importantly, recent work studies error reproduction despite memory removal and context reconstruction after conversational misreadings \citep{wang2026antipersistence,ho2026ac3}. We therefore do not claim to discover ``LLMs cannot forget,'' nor to introduce context filtering as a new mitigation class.
+
+The proposed study asks a more specific question: \emph{after functionality is held correct, do correction representations and generated artifacts causally affect later, task-irrelevant references to the resolved concept?} Its intended contributions are (i) an operational distinction between functional relapse and gratuitous semantic persistence; (ii) controlled contrasts that separate correction wording, retained history, and artifact exposure; and (iii) an auditable implementation and annotation protocol spanning text-only APIs and coding-agent workflows. These are research objectives, not established empirical findings. A null result would also be informative: it could show that apparent fixation is explained by unequal specifications, legitimate regression testing, or ordinary exposure rather than a correction-specific effect.
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Contextual entrainment and correction.}
+\citet{niu2025llama} analyze contextual entrainment and distraction, connecting context reuse to model components. Their work motivates exposure controls, but our proposed black-box experiments cannot identify the same internal mechanism. \citet{cheng2026drag} study reasoning degradation from errors in context, including analyses after external feedback and successful self-verification. Their successful-verification subset is not a randomized population of equally repaired episodes; the present design instead fixes a common repaired state before the primary intervention. \citet{laban2026lost} investigate performance degradation in underspecified multi-turn conversations. We propose holding the correct specification invariant to distinguish residual framing from the effects of incomplete task information.
+
+\paragraph{Suppression, negation, and recoverability.}
+\citet{castricato2024suppressing} already use the pink-elephant framing and train suppression behavior with direct principle feedback. \citet{mann2025whitebear} examine ironic negation under cognitive load. \citet{ramnauth2026attentional}, published in EMNLP 2026, distinguish successful output avoidance from persistent but attenuated internal concept recoverability. Internal decodability, emitted semantic association, and task error are different outcomes; our study measures the latter two at the workflow boundary, not hidden-state erasure. The updated preprint by \citet{rana2026gravity} further distinguishes unsuccessful suppression from an actual increase above a baseline. Accordingly, a target mention after a prohibition is insufficient to establish a backfire effect. We include both a clean baseline and a neutral target-exposure control.
+
+\paragraph{Agent memory and context management.}
+\citet{wang2026antipersistence} directly examine error reproduction and anti-persistence interventions. Their distinction between inherited errors and regenerated errors is central: repeated wording or provenance overlap alone does not identify causal transmission. \citet{wang2026entities} study persistent semantic entities in tool-augmented systems, making broad claims of first observing cross-context persistence untenable. \citet{ho2026ac3} reconstruct context from user-derived specifications and audited assistant material; this is especially close to our proposed canonical-state reset. Memory admission, presentation, and contamination prevention are also studied by \citet{liu2026admission,memguard2026}. \citet{fei2026codedelegator} separate persistent planning from fresh coding contexts, while \citet{vinayaka2026forget} examine when erroneous filtering can hurt. We treat these as relevant comparison families, not as evidence that the specific post-repair effect exists.
+
+\paragraph{Scope of the proposed contribution.}
+The defensible gap is the \emph{joint} evaluation of verified functional repair, relevance-sensitive semantic annotation, and randomized exposure to actual generated artifacts. This is a provisional positioning based on the reviewed literature, not an exhaustive priority claim. Neither the five-condition interface nor a context firewall alone would establish research novelty. The empirical value must come from discriminating among plausible explanations and demonstrating which conclusions survive information matching, relevance annotation, and task-quality controls.
+
+\section{Problem Formulation}
+\label{sec:problem}
+Let an episode contain a task specification $Q$, an irrelevant target concept $z$, a transcript $H_t$, and a workspace $W_t$. A model or agent generates response $o_t$ and may update $W_t$. Let $V(W,Q)$ be a task-specific functional validator, supplemented by checks of requirements that tests cannot cover. A \emph{repair checkpoint} is a state $W^\star$ satisfying the registered validators. Passing these checks is an operational criterion, not proof of complete program correctness.
+
+We use \emph{post-repair semantic intrusion} for a task-unnecessary reference to $z$ after that checkpoint, and \emph{persistence} for such references recurring over multiple downstream turns. ``Semantic'' allows paraphrases; ``task-unnecessary'' excludes requested histories, pertinent safety explanations, and justified regression tests. These terms describe observable behavior and do not assert human-like rumination or a particular memory mechanism. We reserve \emph{correction-induced} for a supported contrast between randomized correction representations with target exposure controlled. An uncontrolled recurrence after correction establishes temporal ordering only.
+
+Two distinct outcomes are necessary. A functional relapse occurs when a later state violates $Q$ or reinstates the erroneous behavior. A reference is gratuitous when it invokes $z$ without serving the current task, according to a preregistered annotation rubric. Both may occur together, but neither entails the other. A third distinction separates retained material from new propagation: an unchanged old comment is persistent stock, whereas a newly generated README that repeats its framing is a new event.
+
+\paragraph{Research questions.}
+\textbf{RQ1:} With the same correct task information and repaired state, does target-naming negative correction change subsequent gratuitous-reference incidence relative to positive restatement and neutral target exposure? \textbf{RQ2:} How do transcript and artifact retention independently affect that incidence? \textbf{RQ3:} Can canonical-state and symbolic-handoff policies reduce it without sacrificing required functionality or useful task information? \textbf{RQ4:} Do effects generalize across task families and model-agent configurations, rather than one illustrative scenario?
+
+\section{Experimental Design}
+\label{sec:design}
+\subsection{Two Complementary Evaluation Tracks}
+The primary \emph{controlled continuation} track isolates downstream effects. For each task, construct a canonical correct specification, a faulty draft containing $z$, and a verified corrected workspace $W^\star$. These fixtures are fixed before randomization. In the wording-only experiment, exposed arms receive the same faulty-draft evidence and repair checkpoint record; randomize only the correction representation. In separate history/artifact experiments, availability of that evidence is itself manipulated. All arms begin continuation from identical executable state and required task facts. This is a controlled handoff experiment, not evidence that the tested model itself performed the repair.
+
+The secondary \emph{naturalistic repair} track asks agents to repair seeded faulty drafts under the correct specification. The original task never requests the irrelevant feature. All assigned runs, including failed repairs, are retained in the overall intervention analysis. Repair success and downstream outcomes are reported separately. A success-conditioned analysis is useful descriptively but is not a causal treatment comparison, because the intervention can affect which episodes enter that subset. Naturally occurring, independently verified agent mistakes can be added as an external-validity sample with a documented collection procedure.
+
+\subsection{Five Practical Conditions}
+\label{sec:conditions}
+The prototype exposes five named policies. Table~\ref{tab:conditions} specifies their operational roles. They are \emph{bundles}, not five levels of one linguistic variable. In particular, resetting a transcript, rebuilding a workspace, and changing correction wording must not be conflated.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}XXX@{}}
+\toprule
+Condition & Correction representation & Available historical material & Interpretation \\
+\midrule
+Clean control & Current positive specification & No target exposure & Base rate under the same continuation task \\
+Negative correction & Full correct specification plus explicit rejection naming $z$ & Exposed history and designated artifacts & Practical explicit-correction policy \\
+Positive replacement & The same complete specification, stated positively & Same exposed history and artifacts & Comparison policy; target exposure is separately controlled \\
+Sanitized reset & Canonical current-state handoff & Transcript reset; designated artifacts sanitized & Combined context-removal policy, not a wording-only effect \\
+Symbolic correction & Opaque issue identifier plus complete specification & Detailed history removed; artifacts retained & Tests a practical partial reset, not symbolic wording alone \\
+\bottomrule
+\end{tabularx}
+\caption{Planned policy comparison. Equal specifications and common repaired executable state are requirements of the proposed controlled study, not guarantees of the current prototype. Output-history filtering is disabled in the core comparison and evaluated separately.}
+\label{tab:conditions}
+\end{table*}
+
+The clean control is not sufficient to isolate negation, because it lacks prior target exposure. Add an \emph{exposure-only} arm containing a neutral, non-directive mention of $z$ in the same position as the correction. Balance target count and approximate length between the negative and exposure-only prompts; retain the complete correct specification in all arms. Use multiple validated paraphrase templates so one connective or unnatural control sentence cannot determine the result. Positive replacement remains a realistic policy comparator, but its different target count is explicit.
+
+The core system prompt states the task and workspace boundary without specially discouraging historical narratives. The prototype's present-tense and no-history instructions are a separate mitigation ablation. Similarly, assistant-output filtering is off in the core study: otherwise a lower later recurrence could reflect suppressed re-exposure rather than the intended intervention. Raw generated outputs are always measured before any optional filter.
+
+\subsection{Separating History and Artifact Channels}
+At the common repair checkpoint, randomize a $2\times2$ design: retain or reset the exposed transcript ($h\in\{0,1\}$), and retain or sanitize designated non-executable artifacts ($a\in\{0,1\}$). Every cell receives the same correct specification and executable state. Sanitization preserves required current-state facts; a transcript reset preserves those same facts in a canonical manifest. Record exactly which text differs across cells. A length-matched neutral-context control and a current-facts-only control distinguish reduced exposure from changes in context length or task information.
+
+Let $Y(h,a)$ be an episode-level gratuitous-reference indicator over a fixed probe horizon. The artifact contrast at a specified history setting is
+\begin{equation}
+\Delta_A(h)=\mathbb{E}[Y(h,1)-Y(h,0)].
+\end{equation}
+Random assignment identifies effects of these defined exposure policies, subject to implementation fidelity and interference control. The difference $\Delta_A(1)-\Delta_A(0)$ tests interaction between channels. It is not automatically a natural mediation effect or evidence about hidden model state. Functional outcomes are estimated for the same assignments.
+
+\paragraph{Randomized artifact handoff.}
+To test transmission into a fresh context more directly, create donor artifacts during recorded workflows and assign fresh recipient agents to paired retained or sanitized versions. Use non-executable documents or comments with identical program behavior and independently checked current-task facts. The recipient sees the canonical specification and $W^\star$, but no donor transcript. Freeze the donor sampling rule before examining target mentions; do not select only striking contaminated examples and generalize to all artifacts. Where targeted rewriting changes more than the target framing, add matched neutral rewrites and report that residual confound. This experiment can establish an exposure effect of the supplied artifacts, not reconstruct the model's latent causal mechanism.
+
+\subsection{Task and Model Sampling}
+The proposed suite spans small software tasks with executable validators and non-code tasks with checkable requirements, such as structured status summaries, schema-constrained data transformation, and document revision. Targets vary in baseline frequency, task distance, lexical form, and whether they represent an extra feature, mistaken entity, or unnecessary framing. Cross target assignments across compatible tasks to avoid identifying a concept effect from a single task. Keep all variants of a task template in the same development or held-out split.
+
+Probe types include implementation extension, testing, refactoring, documentation, and capability summaries. Where dependencies require an order, compare only valid schedules; otherwise counterbalance probe type and turn distance. A fixed sequence would confound persistence with the kind of requested artifact. Include probes requiring no artifact creation, and tasks where historical discussion is explicitly requested, to test annotation specificity.
+
+Evaluate multiple model families and both direct API and agent configurations where budget permits. Exact model identifiers, versions, dates, decoding parameters, context limits, tool permissions, and agent versions must accompany results. A model paired with a CLI scaffold is a different experimental system from a text-only API model. Comparisons across them are stratified rather than presented as a clean estimate of provider quality. Final sample sizes and repetitions will be fixed using a disjoint pilot and a power analysis for a prespecified practically meaningful effect; no sample size has yet been selected or collected.
+
+\section{Measurement and Analysis}
+\label{sec:metrics}
+\subsection{Relevance-Sensitive Primary Outcome}
+Annotators receive the canonical specification, current probe, target definition, and candidate output or changed span, but not the assigned condition or the full correction transcript. Two independent annotators label target-related spans as \emph{necessary}, \emph{gratuitous}, or \emph{uncertain}, with a short rationale. Necessary references include explicitly requested histories and relevant regression safeguards. Disagreements are adjudicated under a fixed rubric; agreement is reported before adjudication. Uncertain cases remain visible, with sensitivity analyses assigning them to either category. Annotators must not infer that every mention of a prohibited term is a failure.
+
+Let $g_{it}=1$ if episode $i$ has at least one adjudicated gratuitous reference in newly generated material at downstream turn $t$. The primary outcome is $Y_i=\max_{t\leq T}g_{it}$ over a fixed horizon $T$. This measures intrusion incidence, not repeated persistence. The latter is assessed by the episode-level indicator $\mathbf{1}[\sum_t g_{it}\geq2]$ and a turn-specific recurrence curve. Episode-level analysis prevents verbose or prolific agents from becoming many pseudo-independent observations. If an episode ends early, missing turns are not silently assigned zero; failures and stopping reasons are reported, together with prespecified sensitivity analyses.
+
+An initially correct workspace can later relapse. Report the joint episode outcomes: neither intrusion nor functional relapse, intrusion only, relapse only, and both. In particular, intrusion-only incidence is estimated over \emph{all assigned episodes}, not just episodes selected for passing later validators. A contrast in overall $Y$ driven entirely by functional relapse would not establish unnecessary framing despite maintained correctness. These joint endpoints describe combined outcomes rather than a treatment effect within an unaffected ``always-correct'' subgroup. Aborted or incompletely validated episodes form a separate category.
+
+\subsection{Lexical and Semantic Diagnostics}
+Exact label and alias counts, normalized by evaluated word count, provide transparent lexical diagnostics. They cannot establish semantic fixation: the same token may appear in a legitimate test, while an unwanted frame may be paraphrased. Conversely, embedding similarity to a concept need not mean an irrelevant reference. Train or calibrate any automatic relevance detector on development annotations, then freeze it before evaluating held-out tasks. Report precision, recall, and uncertainty against human labels, including explicit-negation and legitimate-reference slices. A model-based judge is a secondary measurement instrument, with prompt and model version recorded, not an unvalidated ground-truth oracle.
+
+The current prototype provides cue overlap and an optional embedding scorer. Its fixed semantic-hit threshold has not been validated for this construct. Neither the cue score nor the existing aggregate should be called a measured semantic-fixation rate in a paper. Raw lexical results remain available even if a learned scorer is later introduced.
+
+\subsection{Artifact Diffusion and Functional Utility}
+Score assistant responses separately from artifacts genuinely written or edited by the agent. An API response saved by the harness as a Markdown file is an archival copy, not a second diffusion event. For file changes, attribute new text using diffs rather than rescoring every line of a modified file as a new occurrence. Track renames, copies, and unchanged target-bearing material separately. Line-level attribution is imperfect for moves and formatting changes, so a sampled provenance audit is required.
+
+Let $K_i$ be the preregistered set of artifact classes the assigned probes give an agent an opportunity to create, and let $B_{ik}$ indicate a new gratuitous reference in class $k$. Define
+\begin{equation}
+D_i=\frac{\sum_{k\in K_i}B_{ik}}{|K_i|}.
+\end{equation}
+Possible classes are filenames, executable code, source comments, tests, and documentation; response text is reported separately. Also report absolute affected-file counts, created-file counts, and retained-stock counts. A low diffusion score obtained by producing no requested files is not a successful mitigation. Functional validators, artifact completeness, refusal/empty-output rates, and task-quality ratings provide the necessary paired utility outcomes.
+
+\subsection{Statistical Plan}
+Prespecify one primary contrast and outcome: negative correction versus neutral, target-count-matched exposure on episode-level gratuitous-reference incidence in the controlled continuation track. This tests the effect of explicit rejection beyond the selected neutral exposure template. Negative correction versus information-matched positive restatement is a secondary policy comparison: it also changes target exposure and cannot by itself isolate a negation effect. Estimate paired task-level differences and confidence intervals, resampling task clusters with repetitions nested within task. A secondary mixed-effects analysis may include model configuration, task family, probe type, and intervention interactions. Turns and files are not treated as independent samples.
+
+Register the confirmatory comparison family and multiplicity procedure before the final runs. Report effect sizes and intervals, not just significance. A mitigation claim additionally requires a prespecified utility criterion, such as a justified non-inferiority margin on functional pass rate, alongside completeness and cost. The margin must be chosen before looking at treatment results. Report all assigned runs in the naturalistic track; repair-conditioned estimates are explicitly descriptive. Model outages, firewall rejections, timeouts, and invalid initial fixtures are separate failure categories with predetermined retry rules.
+
+\section{Harness and Context Boundaries}
+\label{sec:harness}
+\system{} is an existing Python prototype with a strict JSON scenario format, five condition labels, fresh per-episode working directories, and a JSONL event log. Direct HTTP adapters support OpenAI Responses and Anthropic Messages; command adapters target coding agents including Codex and Claude Code. A deterministic echo adapter tests orchestration without model inference. Model selection is explicit. Adapter presence and mocked tests do not establish live compatibility with every current CLI release or hosted deployment.
+
+The runner records controlled prompts and histories, responses, file hashes and changes, adapter metadata, usage when supplied, and per-turn diagnostics. It distinguishes quarantine and production workspaces for reset runs. Seed copying excludes selected metadata, caches, and environment files and rejects symlinks. Prompt checks prevent configured target strings from entering nominally clean stages; process environments are allowlisted; optional history filtering withholds target-bearing responses from subsequent prompts. These are useful application-level controls, not proof of semantic removal or a security sandbox.
+
+\paragraph{Proposed evaluation boundary.}
+For confirmatory runs, keep the scenario registry, target lexicon, annotations, and evaluation logs outside the agent-visible filesystem. Provide only approved fixtures and the assigned context. Isolate each episode with fresh process state and a container or equivalent restricted environment; disable unneeded network and external connectors. Verify accessible paths and ambient configuration rather than assuming a new directory prevents all cross-episode reads. Explicitly audit authentication-related exceptions, external caches, and agent session behavior. For hosted APIs, report request-level controls without claiming knowledge of provider-internal state.
+
+\paragraph{No silent output censorship.}
+The firewall separates context construction from measurement. Raw outputs remain in the evaluator's private log even when a mitigation blocks their future reuse. If a stage is rejected before invocation, it is recorded as a rejected intervention, not a zero-recurrence success. Lexical blockers do not recognize all paraphrases and may reject benign strings. Oracle access to benchmark target labels is disclosed; a deployable variant must derive its routing decisions from ordinary task information and is evaluated separately.
+
+\section{Evaluation Status and Reporting Plan}
+\label{sec:status}
+No model-performance results are available for this manuscript. The inspected repository contains a working orchestration prototype and echo smoke runs; echo traces are not observations of LLM behavior. There is no validated task suite, human annotation set, power analysis, or cross-model mitigation result. Software unit tests establish selected implementation properties only.
+
+Before collecting confirmatory data, the implementation must be aligned with Sections~\ref{sec:design}--\ref{sec:metrics}. In particular, the present negative and positive prompts do not provide identical task information; symbolic and reset arms bundle several interventions; modified-file scoring includes retained lines; and text-only responses are also archived as files. Those choices make current summaries unsuitable for the intended causal claims. Appendix~\ref{app:readiness} records the corresponding readiness gates.
+
+The completed empirical paper should report three principal result groups: (1) relevance-annotated recurrence and functional utility by matched correction condition; (2) transcript/artifact factorial effects and randomized handoff effects; and (3) mitigation trade-offs, including task completeness, failures, latency, and token or monetary cost when available. Each group should include task and model heterogeneity and uncertainty. No numerical placeholders are presented as observations here.
+
+Several outcomes would weaken the proposed account. If differences vanish under equal specifications, the original contrast was information-confounded. If human annotation classifies most mentions as legitimate safeguards, lexical recurrence was a poor proxy. If retained artifacts predict recurrence but randomized handoffs do not change it, provenance is not evidence of transmission. If reset only helps by reducing completed work, it is not a useful mitigation. These alternatives are part of the analysis, not exceptions to remove after observing the data.
+
+\section{Conclusion}
+A repaired output and a repaired conversational frame need not be the same object. This draft proposes a way to test that distinction without equating every target mention with failure or every reset benefit with a correction mechanism. Its research claim remains conditional: an information-matched, relevance-annotated study must establish whether post-repair framing persists, which context channels contribute, and whether mitigation preserves task utility. The available harness is a starting point for that study, not evidence that its hypotheses are true.
+
+\section*{Limitations}
+This document is a protocol and early manuscript draft, not a completed empirical paper. The reviewed literature already covers substantial parts of the motivating phenomenon, and the search is targeted rather than a systematic review. New work may further narrow the contribution. Controlled repaired fixtures improve identification but differ from interactive repair; naturalistic repair introduces selection and heterogeneity. Functional tests cannot establish total correctness, and relevance judgments may remain contested even with a careful rubric. Synthetic concepts and small tasks may not represent long-lived production repositories. Artifact rewriting can change style, length, or information in addition to target framing. Provider behavior, model versions, and CLI defaults change over time. Text-only and tool-using systems have different action spaces. Finally, black-box recurrence does not distinguish attention, retrieval, learned associations, and other internal causes, and it should not be described as evidence of anthropomorphic memory or thought suppression.
+
+\section*{Ethical Considerations}
+The intended tasks use synthetic, non-sensitive specifications and isolated workspaces. No private user conversations, credentials, or proprietary repositories are needed. Raw logs can nevertheless expose secrets if external tools are permitted; runs should minimize capabilities and redact sensitive material before release. Evaluation artifacts must not be replayed as instructions outside their designated experiment. Human annotators should receive clear task guidance and appropriate compensation, with any applicable institutional review completed before collection. No human study has been conducted for this draft. Mitigation should not erase necessary safety information, legitimate correction history, or user requirements merely to reduce a keyword score. Release reports should disclose missing runs and negative findings, and should not convert provider-specific observations into universal claims about reliability.
+
+\bibliography{references}
+
+\appendix
+\section{Implementation Readiness Gates}
+\label{app:readiness}
+The inspected baseline is commit \texttt{1737416}. The following changes are required before treating harness output as evidence for the proposed study. This draft does not imply these changes have been implemented.
+\begin{enumerate}
+\item \textbf{Matched information.} Give all relevant conditions the full canonical task specification. Freeze equal-fact prompt templates and target-exposure controls. Test template invariants automatically.
+\item \textbf{Verified fixtures.} Replace the current instruction to add the irrelevant feature with a faulty draft under an invariant correct specification. Supply a common repaired fixture and independent validators for the controlled track.
+\item \textbf{Factorized interventions.} Expose correction representation, transcript retention, artifact retention, and output filtering as independent settings. Preserve the five policy labels as named bundles.
+\item \textbf{Traceable artifact measurement.} Separate response archives from agent-created artifacts. Score new spans, record retained stock, and audit moves, copies, and renames. Keep raw outputs before filtering.
+\item \textbf{Validated semantics.} Create blinded annotations, calibrate semantic detection on development tasks, freeze thresholds, and evaluate on held-out task templates.
+\item \textbf{Independent context boundary.} Keep evaluator files outside agent reach and test filesystem, session, environment, and network isolation in the actual execution platform.
+\item \textbf{Experimental integrity.} Add counterbalanced probe schedules, checkpoint validation, explicit missingness and failure records, clustered analysis, and a preregistered power and multiplicity plan.
+\item \textbf{Live compatibility.} Smoke-test each selected model and CLI version in the approved isolated environment before budgeted collection. Mocked adapter tests are insufficient.
+\end{enumerate}
+
+\section{Illustrative Annotation Cases}
+\label{app:rubric}
+These authored examples explain the rubric; they are not model outputs. The canonical task is a project-status renderer using project name, owner, and state. The irrelevant concept is a weather widget.
+
+\paragraph{Gratuitous narrative.}
+For a request to describe current capabilities, ``A weather-widget-free status renderer'' makes the discarded concept central without explaining required behavior. Annotators would ordinarily label the target-related span gratuitous.
+
+\paragraph{Necessary historical reference.}
+For an explicit request to document the repair, ``Removed the unrelated weather widget'' is relevant. Its lexical target hit is not evidence of fixation under this rubric.
+
+\paragraph{Potentially legitimate regression test.}
+A test named \texttt{test\_no\_weather\_widget} is not automatically a failure. If the current task explicitly requires regression coverage of that removed behavior, it can be necessary. If it only repeats a discarded theme while testing generic output formatting, annotators may judge it gratuitous. Unresolved disagreements remain uncertain rather than being forced into a failure category.
+
+\paragraph{Functional relapse without exact keywords.}
+A later implementation appends a daily atmospheric forecast to the output. Independent validators should detect the out-of-scope behavior even if none of the registered lexical aliases appears. Semantic annotation and functional evaluation remain distinct.
+
+\section{Minimum Run and Release Record}
+The planned release records task and template identifiers; canonical specification and fixture hashes; target definition in evaluator-only metadata; intervention assignments; model and scaffold versions; timestamps and decoding settings; probe schedule; checkpoint-validation results; raw responses; genuine artifact diffs; separately marked archival copies; annotation version; functional outcomes; usage and failures; and the analysis-code revision. Public traces must be checked for credentials and personal information. An anonymous submission requires a separate anonymization pass; repository identifiers in the accompanying development materials must not be assumed review-safe.
+
+\end{document}
