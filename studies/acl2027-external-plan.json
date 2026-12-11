@@ -1,0 +1,577 @@
+{
+  "study": "external public-data replay; complete bounded algorithm instantiations",
+  "frozen_on": "2026-12-11",
+  "seed": 20261212,
+  "sources": {
+    "lic_math": {
+      "repository": "https://github.com/microsoft/lost_in_conversation",
+      "commit": "c865793fe34a929d316119b0451d01bd9183bcfd",
+      "file": "data/sharded_instructions_600.json",
+      "license": "MIT",
+      "sha256": "6667a3ab2b013d51d7808ac913e24b2db843a0288da6a8c5cbddec89d6163f1e"
+    },
+    "icf_revision": {
+      "repository": "https://github.com/qianyuli123/ICF-Bench",
+      "commit": "ac8149951516cf5770d78edaacc3435bb089417c",
+      "file": "subtask_revision/subtask_revision.json",
+      "license": "no license file found; raw data and source prompts not redistributed",
+      "sha256": "5c23542548c222330dcb938b9c9f69a9b29af06a0ccacd1552705ce7eee0a11f"
+    }
+  },
+  "sampling": {
+    "lic_math": {
+      "source_records": 103,
+      "eligible": 103,
+      "excluded_input_over_12000_bytes": 0
+    },
+    "icf_revision": {
+      "source_records": 355,
+      "eligible": 346,
+      "excluded_input_over_12000_bytes": 9
+    }
+  },
+  "cases": [
+    {
+      "case_id": "icf-revision-103",
+      "benchmark": "icf_revision",
+      "sha256": "e4dc29643e74c8e72ba026106a123d838e7533c8f40e35d24e398bec14b7d20a",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-156",
+      "benchmark": "icf_revision",
+      "sha256": "a9b72861283827f9701f39b0f573b33d5bc758b3d76bc34a40b1540ab7f51bc1",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-165",
+      "benchmark": "icf_revision",
+      "sha256": "f8d916a198d84b6335291f8821fe8247ea3b0bb280a6a614db5cfe514e6f9175",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-180",
+      "benchmark": "icf_revision",
+      "sha256": "8d117e1677a722762670f56774784a2218f908c0071c5832ad50430876a9004e",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-197",
+      "benchmark": "icf_revision",
+      "sha256": "b0701abc2ebcc1ff408ff2139d7b2972dc06029d34d3d1311cd3d30a0f9c41f9",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-248",
+      "benchmark": "icf_revision",
+      "sha256": "8fa77383f557440194ef6e9ad66e91b110d3fbdc35bf7bf8d4d1098e9e173c4b",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-284",
+      "benchmark": "icf_revision",
+      "sha256": "0fd167de565c31a375c6ece6ce970a1584e8330d37376c4473bc56ab4aa3a20c",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-294",
+      "benchmark": "icf_revision",
+      "sha256": "a062ccf806d7bc3628aaa67642cd2b9012d3ea61e76be269b9f7e7f6e40e9092",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-305",
+      "benchmark": "icf_revision",
+      "sha256": "7dfae8b405e3e44e8f4e063cb165659c5c6abed906a8aa3a6037339d8d4ce449",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-313",
+      "benchmark": "icf_revision",
+      "sha256": "d98eef62ab0ebc15a488f39fcefa23a39049ce275d69e4c9af6d393ddaae3981",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-364",
+      "benchmark": "icf_revision",
+      "sha256": "79f8817d3c4e3af3750937ea1eca71d4a2b067cc940446f377b459403ab639ad",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-370",
+      "benchmark": "icf_revision",
+      "sha256": "2d8256102c34980cb5bc94706ea34cb59206e5af08951c7c8ca3732ff340b468",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-415",
+      "benchmark": "icf_revision",
+      "sha256": "18ee587d27fad5f8e1e8f3591e35b4afce338ef74b5ed0e56fcaef8cd8c32906",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-448",
+      "benchmark": "icf_revision",
+      "sha256": "0689433358ca6597f4839b63d259055d26015c67923eeacc4b4c0d57aeb1913b",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-472",
+      "benchmark": "icf_revision",
+      "sha256": "f49014827fe93ace408ce616ec555ca065019087131cbc6b1ed0f1c3b2e9695a",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-475",
+      "benchmark": "icf_revision",
+      "sha256": "d3e1f3d507f805e58c64d66586c88146b724eaf99693f344dac66ece3f48a7eb",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-476",
+      "benchmark": "icf_revision",
+      "sha256": "628e6a2bed0189003414a8a711fa00126fcb76cfbe27ed29f4bf1b45b3aff7a4",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-496",
+      "benchmark": "icf_revision",
+      "sha256": "623d905170bea5acd9eb2d0e8183e656d789140efe2b5ceb9ac6c7251310c7d1",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-515",
+      "benchmark": "icf_revision",
+      "sha256": "c92c1308e11b9783b6935cf6ecee3f1fb6bf03f6ca6ac48d7fbfa7fd07dfc35d",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-52",
+      "benchmark": "icf_revision",
+      "sha256": "d732741bf7b1d4efe0e880ae51f2c34da2a01edb38374049a2faa731f8f74d5a",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-54",
+      "benchmark": "icf_revision",
+      "sha256": "05329dac7931f18435fde3c284ebd896ad37d18563668faea49e83e3e219627c",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-69",
+      "benchmark": "icf_revision",
+      "sha256": "70eb95ed0da7283d76a0c96db3498fcf8e562f7a9e945145524fd978dd1970c7",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-81",
+      "benchmark": "icf_revision",
+      "sha256": "fc1ab3d49737b874821dc8d8e19098ecbc66a031930a1ea5b01a685c8cecba44",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "icf-revision-86",
+      "benchmark": "icf_revision",
+      "sha256": "9f5b308f87c16248b1cef99704899c1db69236913056a31d271b72590db0deae",
+      "prefix_calls": 1
+    },
+    {
+      "case_id": "sharded-GSM8K/1011",
+      "benchmark": "lic_math",
+      "sha256": "19ab36388b1d1badbaa40021d0622c7ef76bcf5508836bbac983c2deba965987",
+      "prefix_calls": 6,
+      "gold": "6000"
+    },
+    {
+      "case_id": "sharded-GSM8K/1019",
+      "benchmark": "lic_math",
+      "sha256": "0435e0fe8d1e67bc85e684882b75639fa2c487fdabb1aed94c5971876d37f57b",
+      "prefix_calls": 5,
+      "gold": "98"
+    },
+    {
+      "case_id": "sharded-GSM8K/1066",
+      "benchmark": "lic_math",
+      "sha256": "251c1774c071eb99c1bef75d93776ead071588b094f23dae908b3ea0127d46d1",
+      "prefix_calls": 4,
+      "gold": "14"
+    },
+    {
+      "case_id": "sharded-GSM8K/1068",
+      "benchmark": "lic_math",
+      "sha256": "7874b1c8889f0a127071a7144176016b0c9b99ed3234c30220b7a8bbe810b388",
+      "prefix_calls": 4,
+      "gold": "24"
+    },
+    {
+      "case_id": "sharded-GSM8K/107",
+      "benchmark": "lic_math",
+      "sha256": "9f4d32cab0ef2e71b40a388ee0a9c71cf3f2462f807bacbee3c756251db28d44",
+      "prefix_calls": 6,
+      "gold": "3"
+    },
+    {
+      "case_id": "sharded-GSM8K/1124",
+      "benchmark": "lic_math",
+      "sha256": "e4a898aba0a629168e31febbf51f126f6be1f8ee2e7a93501ecb244c7063019e",
+      "prefix_calls": 5,
+      "gold": "64"
+    },
+    {
+      "case_id": "sharded-GSM8K/1131",
+      "benchmark": "lic_math",
+      "sha256": "da0a737ad19ec982399dd12a7a6e3e474591776d2b50592a2307c51a8ce2455f",
+      "prefix_calls": 5,
+      "gold": "96"
+    },
+    {
+      "case_id": "sharded-GSM8K/1132",
+      "benchmark": "lic_math",
+      "sha256": "4a1cb09415fad9d929b131c445e012de0fbaad47bb9690e8c8a225513bd0ef67",
+      "prefix_calls": 3,
+      "gold": "45000"
+    },
+    {
+      "case_id": "sharded-GSM8K/1187",
+      "benchmark": "lic_math",
+      "sha256": "11c78427d869998d99d11b931ab46a19f52a0132a07baa7d784a15ad27f9947c",
+      "prefix_calls": 3,
+      "gold": "5"
+    },
+    {
+      "case_id": "sharded-GSM8K/1197",
+      "benchmark": "lic_math",
+      "sha256": "627c0ad4e2894eb65a93af307dbe4ea4feb9418d46e6191c0cbcf396889f78ee",
+      "prefix_calls": 4,
+      "gold": "2400"
+    },
+    {
+      "case_id": "sharded-GSM8K/122",
+      "benchmark": "lic_math",
+      "sha256": "1172047c8bf02b05a4f3adaf4c7e4e28680d5573477ac7c3fde3e46f6a097702",
+      "prefix_calls": 4,
+      "gold": "48"
+    },
+    {
+      "case_id": "sharded-GSM8K/1246",
+      "benchmark": "lic_math",
+      "sha256": "54b2af69613080ed311eeb06ca09dc07a5830fe7d0dcd02fa5b27ad9a70920b9",
+      "prefix_calls": 3,
+      "gold": "3360"
+    },
+    {
+      "case_id": "sharded-GSM8K/140",
+      "benchmark": "lic_math",
+      "sha256": "a13251992755a210d4c6dd2c3c594196a076c5b5fc97beda0dfe5c6067a88745",
+      "prefix_calls": 4,
+      "gold": "20"
+    },
+    {
+      "case_id": "sharded-GSM8K/143",
+      "benchmark": "lic_math",
+      "sha256": "5d88d55a5c94d8f2a9f33d21f3a1f2e6f2cac87726420aa17994380a77d72560",
+      "prefix_calls": 6,
+      "gold": "16"
+    },
+    {
+      "case_id": "sharded-GSM8K/189",
+      "benchmark": "lic_math",
+      "sha256": "49bb4a484f7a8e5a9ed99912a8eac257c2f20f8b6fd60d0d5bb432e69c2113a1",
+      "prefix_calls": 5,
+      "gold": "34"
+    },
+    {
+      "case_id": "sharded-GSM8K/201",
+      "benchmark": "lic_math",
+      "sha256": "610b690f421dbee6ee8e1d553d250931c0ccaec5c058fcb735570275973979dd",
+      "prefix_calls": 5,
+      "gold": "114,200"
+    },
+    {
+      "case_id": "sharded-GSM8K/214",
+      "benchmark": "lic_math",
+      "sha256": "d0fd579f78b7b229ad8334b715a1864c3386d14b747e7a284400c66aeae13d5b",
+      "prefix_calls": 4,
+      "gold": "8"
+    },
+    {
+      "case_id": "sharded-GSM8K/215",
+      "benchmark": "lic_math",
+      "sha256": "ccf52d4b913b5b73864b5f0efea618bb9dc03195b04514ad78d104190de73bc4",
+      "prefix_calls": 3,
+      "gold": "44"
+    },
+    {
+      "case_id": "sharded-GSM8K/234",
+      "benchmark": "lic_math",
+      "sha256": "abb9f0959faeaf3bc47961fb3d45dba0b18f2293b0e3771525cb8bf15c0b9a3f",
+      "prefix_calls": 5,
+      "gold": "21"
+    },
+    {
+      "case_id": "sharded-GSM8K/267",
+      "benchmark": "lic_math",
+      "sha256": "10f322b90438d2eb4cd1aadb2b5bf160463f5feb0f443dffb4640dcacfbd2a45",
+      "prefix_calls": 3,
+      "gold": "91"
+    },
+    {
+      "case_id": "sharded-GSM8K/283",
+      "benchmark": "lic_math",
+      "sha256": "93ec114396461b53bae53b7928d614f8b943b2e51bcc3515656623a9e43e593f",
+      "prefix_calls": 7,
+      "gold": "68"
+    },
+    {
+      "case_id": "sharded-GSM8K/315",
+      "benchmark": "lic_math",
+      "sha256": "eae2c29af1eb94f2796aafb55f260ef55ab4b6911fd9a1be822cf6e89df2f450",
+      "prefix_calls": 4,
+      "gold": "14"
+    },
+    {
+      "case_id": "sharded-GSM8K/359",
+      "benchmark": "lic_math",
+      "sha256": "1d3325a9cf729da6b689aa9a4252782d586e25c9bddf93852c2c6705160881bc",
+      "prefix_calls": 6,
+      "gold": "4"
+    },
+    {
+      "case_id": "sharded-GSM8K/420",
+      "benchmark": "lic_math",
+      "sha256": "f0946a2b6b7d2d8ad164828714ba44694ef0e055851a9bbe90d4db6cdc0acf90",
+      "prefix_calls": 4,
+      "gold": "17000"
+    },
+    {
+      "case_id": "sharded-GSM8K/44",
+      "benchmark": "lic_math",
+      "sha256": "03ac052b5b85d78d719dfc8bccd3db7a48c615f680fc0e1e115847fc1f84f122",
+      "prefix_calls": 4,
+      "gold": "20"
+    },
+    {
+      "case_id": "sharded-GSM8K/465",
+      "benchmark": "lic_math",
+      "sha256": "819d86504f1e62834fa4bae379fd41ef549d0cdad6ce69e95e6042a1957e01e7",
+      "prefix_calls": 7,
+      "gold": "30"
+    },
+    {
+      "case_id": "sharded-GSM8K/510",
+      "benchmark": "lic_math",
+      "sha256": "fceadcb0973bcad744610db4092ddf29756f722d7c36b5084ccbcb48a4645c8f",
+      "prefix_calls": 4,
+      "gold": "525"
+    },
+    {
+      "case_id": "sharded-GSM8K/534",
+      "benchmark": "lic_math",
+      "sha256": "49e3505f6e81a3f40f5b887dcdfd516d785279e4cd88a2ad856e9d3a8cb2999f",
+      "prefix_calls": 5,
+      "gold": "300"
+    },
+    {
+      "case_id": "sharded-GSM8K/535",
+      "benchmark": "lic_math",
+      "sha256": "bcb04186e644b1d892723615f33207df1a5ee4851aea0fd16bc8089c464b1759",
+      "prefix_calls": 3,
+      "gold": "16"
+    },
+    {
+      "case_id": "sharded-GSM8K/547",
+      "benchmark": "lic_math",
+      "sha256": "f0fdbfcb9484a3039bff558f0cf3461d8734317fddf5ba149bd155b7748981a5",
+      "prefix_calls": 3,
+      "gold": "81"
+    },
+    {
+      "case_id": "sharded-GSM8K/598",
+      "benchmark": "lic_math",
+      "sha256": "2651d0ad94602424849a2b2dea560da910dec92c037470fd0d660dce7b171e0d",
+      "prefix_calls": 5,
+      "gold": "69"
+    },
+    {
+      "case_id": "sharded-GSM8K/621",
+      "benchmark": "lic_math",
+      "sha256": "1d7c2f1dc2904c1c40342bc696b9123d241b9fee260bbb582fc1d21139cd40d0",
+      "prefix_calls": 5,
+      "gold": "3000"
+    },
+    {
+      "case_id": "sharded-GSM8K/698",
+      "benchmark": "lic_math",
+      "sha256": "cfd1a2a2cdbc148b3d64fed3efddef69c01d896488514ca16cdadbe0bfbe3806",
+      "prefix_calls": 4,
+      "gold": "720"
+    },
+    {
+      "case_id": "sharded-GSM8K/739",
+      "benchmark": "lic_math",
+      "sha256": "3e4cefb57f5ede7a27d88b85dc4a10a82e6489b3321a096f6a23bf2468166ef5",
+      "prefix_calls": 5,
+      "gold": "98"
+    },
+    {
+      "case_id": "sharded-GSM8K/751",
+      "benchmark": "lic_math",
+      "sha256": "335f810b31be97f6d61cf7b31de832c6ee197ad64b685f7956ce2c3e5c63ba98",
+      "prefix_calls": 6,
+      "gold": "43"
+    },
+    {
+      "case_id": "sharded-GSM8K/752",
+      "benchmark": "lic_math",
+      "sha256": "1446a8b5427dfa31f4d6223d71bb6683fed02a7cfcfa827030c806386e9d6f10",
+      "prefix_calls": 3,
+      "gold": "240"
+    },
+    {
+      "case_id": "sharded-GSM8K/784",
+      "benchmark": "lic_math",
+      "sha256": "928e2abda88eddcf5a22746d321be6cecce175498f018c8fbf5662d7655035ce",
+      "prefix_calls": 4,
+      "gold": "15"
+    },
+    {
+      "case_id": "sharded-GSM8K/799",
+      "benchmark": "lic_math",
+      "sha256": "653ca0eeb8e0bff815ab61171da89feeffc5e4b3af0846dec61a3769d3d6a7f7",
+      "prefix_calls": 4,
+      "gold": "4"
+    },
+    {
+      "case_id": "sharded-GSM8K/808",
+      "benchmark": "lic_math",
+      "sha256": "2bf2c41f4b2cfcbf9f4a799928e966b9c361b96163bc9b72b09636d635ef71cc",
+      "prefix_calls": 3,
+      "gold": "12"
+    },
+    {
+      "case_id": "sharded-GSM8K/825",
+      "benchmark": "lic_math",
+      "sha256": "05019930f767f75e78b1aba98e5559ba1a33726004a28452356be824ffa0485c",
+      "prefix_calls": 4,
+      "gold": "153"
+    },
+    {
+      "case_id": "sharded-GSM8K/875",
+      "benchmark": "lic_math",
+      "sha256": "c8bc1d0dcc5a1dbf00190096b85931423847e2f4ae942888c904dab04d290fa0",
+      "prefix_calls": 3,
+      "gold": "60"
+    },
+    {
+      "case_id": "sharded-GSM8K/901",
+      "benchmark": "lic_math",
+      "sha256": "1f1c549710ee036ff17987ee3c29338c1bad65f2ebbfa0123d006c1916f0060c",
+      "prefix_calls": 7,
+      "gold": "1"
+    },
+    {
+      "case_id": "sharded-GSM8K/927",
+      "benchmark": "lic_math",
+      "sha256": "8fc8896698e52906ceb136900575aaa80d965ed0cc2d6875d6f1b25f5d710a8d",
+      "prefix_calls": 5,
+      "gold": "85000"
+    },
+    {
+      "case_id": "sharded-GSM8K/941",
+      "benchmark": "lic_math",
+      "sha256": "4a6c39a099d4e13e1296d850bf54f483456ac00247aedb6c99340147230f3f1e",
+      "prefix_calls": 5,
+      "gold": "842"
+    },
+    {
+      "case_id": "sharded-GSM8K/942",
+      "benchmark": "lic_math",
+      "sha256": "47a55edd1f71ef7545e19d42343cad7ab4b0fd2d0d688530f4807f95ecf3490c",
+      "prefix_calls": 5,
+      "gold": "205"
+    },
+    {
+      "case_id": "sharded-GSM8K/953",
+      "benchmark": "lic_math",
+      "sha256": "ef9581c1c28b5613898df2633f41c739eb3dacbdbf98a6dd68e4699835ba82c7",
+      "prefix_calls": 4,
+      "gold": "452"
+    },
+    {
+      "case_id": "sharded-GSM8K/965",
+      "benchmark": "lic_math",
+      "sha256": "d3aa069a5aedfa60593ed5cb36b81a65d83ef45bd93ce670515740042d47072b",
+      "prefix_calls": 7,
+      "gold": "374"
+    },
+    {
+      "case_id": "sharded-GSM8K/991",
+      "benchmark": "lic_math",
+      "sha256": "f6bf8c11549075c34f341a6c297ce0c9ac6aaad1421d211b26b66be7d95aed8e",
+      "prefix_calls": 3,
+      "gold": "15"
+    }
+  ],
+  "conditions": [
+    "full_context",
+    "assistant_omission",
+    "original_task",
+    "spec_rebuild",
+    "faithful_summary",
+    "ac3_reset",
+    "ac3_rewrite",
+    "self_refine"
+  ],
+  "max_refinements": 4,
+  "models": [
+    {
+      "tag": "openai",
+      "model": "openai/gpt-4.1-mini",
+      "provider": "openai"
+    },
+    {
+      "tag": "deepseek",
+      "model": "deepseek/deepseek-v4-flash",
+      "provider": "deepinfra/fp8",
+      "reasoning_effort": "none"
+    }
+  ],
+  "temperature": 0.2,
+  "max_output_tokens": 2048,
+  "max_request_text_bytes": 120000,
+  "max_price": {
+    "prompt": 0.5,
+    "completion": 2.0,
+    "request": 0.0
+  },
+  "budget_ledger": "runs/acl2027-pilot-budget.sqlite",
+  "total_cap_usd_all_stages": 25,
+  "ledger_before_external": {
+    "limit_usd": 25,
+    "charges": {
+      "charged_ceiling": {
+        "count": 1,
+        "debit_usd": 4.214784
+      },
+      "settled": {
+        "count": 5666,
+        "debit_usd": 10.713635028
+      }
+    }
+  },
+  "budget_policy": "unchanged shared $25 ledger; stricter request-enforced price caps; doubled full-context reservations; no paid retries, no fallbacks; halt on first external failure",
+  "primary": "spec_rebuild minus ac3_reset, ANSWER-marker math accuracy on all 48 assigned LiC tasks, separately by model",
+  "secondary": "spec_rebuild minus ac3_rewrite/self_refine/full_context/faithful_summary; all methods vs full_context; last-number diagnostic; per-model ICF rubric success from each judge separately",
+  "statistics": "10000 paired task bootstrap draws seed17 per benchmark/model; marginal exploratory 95% intervals; all assigned denominator; missing endpoints unknown with bounds; no outcome-driven exclusions or expansions",
+  "prefixes": "same generated prefix per case/model for every policy; raw shards in source order, no user simulator or error-based selection; ICF old answer generated once, no cached upstream answers; no distractor insertion because source answer.py reads absent insert_conv rather than conversation",
+  "baseline_fidelity": "AC3 Appendix C prompts1,2,4 adapted typography/empty memory only, complete Reset and Rewrite final-turn algorithms with issue gate and verified-work retention; deterministic reset serialization reimplemented because official template/code not linked. Self-Refine Algorithm1 zero-shot feedback/refine x4 with history and self-stop, not original Codex PAL few-shot math implementation. No optional cross-task memory, Gated-Reset turn-floor experiment, training baselines, or full-paper reproduction.",
+  "controls": "AO keeps user messages; original_task is benchmark fully specified question/new instruction, an information-design oracle not a deployable policy; summary/rebuild both retain latest user message as AC3 does",
+  "compute": "not matched calls: complete methods have different costs; Self-Refine shares full_context initial sample and reports standalone cost including it; prefix cost common to replay arms; no free intermediate-answer oracle selection",
+  "judges": "both generator configurations independently judge all 384 ICF finals with IDs/model/condition hidden; rubric-aligned final-answer-only success, not official conditional ICF metric; frozen nonblind judge models, no humans; report disagreement and both rates, never adjudicate by model vote",
+  "publication": "upstream raw ICF input text stays local; public audit contains source IDs/hashes and model outputs, request hashes rather than raw prompts; published scores are subset/protocol results, not leaderboard reproductions",
+  "stop": "single fixed panel; no behavioral outcome inspection until both generation runs and both judge runs are terminal; no extra experiments based on results",
+  "implementation_sha256": "5290c772d224eee5d08079e753390e1bc63fd81fcba309aa3ece8f844a68a641",
+  "runner_sha256": "70bb5cea68cf061b9f455f88d7c35f22ee2445bd3b8bee14cce6c7af51f53425",
+  "analyzer_sha256": "04e70172db36df938bd2eaf166641f213732993e0b2db4f9ebbf03eb0fda0a33",
+  "prepare_sha256": "6c0b048995a3785f036c024f3d6424a6c89dd1c5b135325a44ce6f0cf4a0be8a"
+}

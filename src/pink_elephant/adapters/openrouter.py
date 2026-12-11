@@ -37,6 +37,7 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         budget_ledger: str | Path | None = None,
         approved_budget_usd: float | None = None,
         reasoning_effort: str | None = None,
+        max_price: dict[str, float] | None = None,
     ) -> None:
         if not model or "/" not in model or model.startswith("openrouter/"):
             raise ValueError("use an explicit author/model id, not an automatic model router")
@@ -59,6 +60,15 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         if reasoning_effort not in (None, "none", "minimal", "low", "medium", "high"):
             raise ValueError("unsupported reasoning effort")
         self.reasoning_effort = reasoning_effort
+        default_prices = {"prompt": 2.0, "completion": 10.0, "request": 0.0}
+        if max_price is not None and (
+            set(max_price) != set(default_prices)
+            or any(not _finite_number(v) or v < 0 or v > default_prices[k]
+                   for k, v in max_price.items())
+            or max_price["prompt"] == 0 or max_price["completion"] == 0
+        ):
+            raise ValueError("custom price caps must be positive token caps no higher than defaults")
+        self.configured_price_ceiling = dict(max_price or default_prices)
         if budget_ledger is not None and approved_budget_usd is None:
             raise ValueError("local budget ledger requires an approved total cap")
         self.ledger = BudgetLedger(budget_ledger, approved_budget_usd) if budget_ledger else None
@@ -91,8 +101,11 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
             raise AdapterError("cannot verify exact model context window for local reservation") from exc
         # These ceilings are also transmitted on every request. No paid request
         # may occur before this preflight. No search/audio/image/tool inputs exist.
-        self.price_ceiling = {"prompt": 2.0, "completion": 10.0, "request": 0.0}
-        self.reservation_usd = 2 * (context * 2.0 + self.max_output_tokens * 10.0) / 1_000_000
+        self.price_ceiling = dict(self.configured_price_ceiling)
+        self.reservation_usd = 2 * (
+            context * self.price_ceiling["prompt"]
+            + self.max_output_tokens * self.price_ceiling["completion"]
+        ) / 1_000_000
         self.local_budget_metadata = {
             "mode": "local_reservation", "context_window_tokens": context,
             "per_request_reservation_usd": self.reservation_usd,
