@@ -62,7 +62,8 @@ def main():
         files = [*Path("paper").glob("acl2027*.tex"), Path("paper/references.bib"),
                  Path("paper/acl.sty"), Path("paper/acl_natbib.bst"),
                  *Path("results/acl2027").glob("*.tex"),
-                 Path("results/acl2027-format-ablation/table.tex")]
+                 Path("results/acl2027-format-ablation/table.tex"),
+                 *Path("results/acl2027-review-audit").glob("*.tex")]
         for path in sorted(files):
             add_file(archive, path.as_posix(), path.read_bytes())
     print(f"Created three separate archives in {args.output}")

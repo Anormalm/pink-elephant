@@ -1,5 +1,7 @@
 # ACL 2027 submission handoff
 
+**Status after skeptical review: not final / not scientifically submission-ready.** See [ACL_REVIEW.md](ACL_REVIEW.md) for the reject-level weaknesses, completed offline repairs, and evidence required before another readiness decision. A completed package, anonymity pass, or green CI is not an acceptance-readiness assessment.
+
 Target: **ACL 2027 main-conference short paper**, submitted through the January 2027 ARR cycle. This choice reflects the narrow controlled-pilot contribution; it is not an acceptance prediction. A long-paper main-track claim would require substantially broader evidence.
 
 Official requirements checked 11 December 2026:

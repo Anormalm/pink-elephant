@@ -4,6 +4,19 @@ Checked through **11 December 2026** (original review 4 December; targeted updat
 
 ## 11 December update
 
+### Skeptical-review extension: the missing structured-output literature
+
+The earlier search was too concentrated on persistence/forgetting. It missed work directly overlapping the eventual formatting result. The review now checks primary records and selected methods/results sections for the following:
+
+- [Schall and de Melo, The Hidden Cost of Structure](https://aclanthology.org/2025.ranlp-1.124/), RANLP 2025: evaluates structural constraints and demonstrations across 11 models. Our example benefit is not novel on its own.
+- [Galeone et al., When Correct Isn't Usable](https://arxiv.org/abs/2605.02363), May 2026 preprint: separates correctness from output compliance and evaluates a prompt optimizer on disjoint splits. Our study neither matches that scale nor compares against the optimizer.
+- [Lee et al., The Format Tax](https://proceedings.colm.cc/paper_files/paper/2026/file/ccf4d038975434f974374fcc18119e4d-Paper-Conference.pdf), COLM 2026: studies requesting versus enforcing structure and decoupled generation. Its reasoning-cost endpoint is different from our supplied-answer preservation task.
+- [Geng et al., JSONSchemaBench](https://arxiv.org/abs/2501.10868v3), version 3 metadata/abstract: 10,000 schemas and six constrained-decoding frameworks. A two-key wrapper is not comparable coverage. No proceedings status is inferred from this arXiv record.
+
+For ICF-Bench, Attentional White Bear, AC3, and source revocation, the skeptical-review pass additionally checked selected primary methods/results sections, beyond the earlier abstract-only checks where applicable. ICF-Bench's main table includes 11 models; our two economical configurations are not a current frontier-model survey. The comparison is qualitative: none of these systems has been rerun on our fixture and their scores are not commensurate with ours. See the manuscript comparison appendix and [review gates](ACL_REVIEW.md); do not describe citations alone as a SOTA evaluation.
+
+The bullets below preserve the scope of the earlier update, before this deeper review.
+
 - [Xu et al., LLM Memory After Source Revocation](https://arxiv.org/abs/2612.12564), submitted 8 December 2026; the primary record states acceptance at TrustAI-BD 2026 at IEEE BigData. Its abstract describes human-labeled persistence and useful-content losses after memory transformations, followed by recovery over stored dependencies. This is a closer setting for genuine generated-note transfer than our authored-note fixture. Only the primary abstract/metadata were inspected in this update; do not infer detailed experimental properties beyond them.
 - [Qian et al., Do LLMs Forget What They Should?](https://proceedings.iclr.cc/paper_files/paper/2026/hash/b13d00a62d438856cfe6fbd13b6b2cb8-Abstract-Conference.html), ICLR 2026 proceedings. ICF-Bench studies selective forgetting across 2,000 annotated multi-turn dialogues. Our small fixed-checkpoint study is not a substitute for that broader benchmark. Primary abstract and author record checked.
 - [Takashiro et al., Answer When Needed, Forget When Not](https://aclanthology.org/2025.findings-acl.1276/), Findings of ACL 2025. The paper fine-tunes models for contextual knowledge withholding and distinguishes output behavior from retained internal information. Primary abstract and bibliographic record checked.

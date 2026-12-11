@@ -34,11 +34,18 @@ Its [frozen final-panel design](studies/acl2027-final-plan.json) and
 semantic, naturalistic-repair, and production-agent claims that this pilot cannot establish.
 No human semantic annotations are available.
 
+**Research status: not yet ACL-main-ready.** The [skeptical review and revision record](paper/ACL_REVIEW.md)
+identifies remaining scientific blockers. The revised manuscript is a measurement case study,
+not a state-of-the-art mitigation result. Formatting the PDF and passing CI do not resolve
+limited task coverage, missing semantic labels, confounded examples, or absent competitive baselines.
+
 ## Empirical release
 
 The completed [ACL 2027 primary panel](results/acl2027/summary.json) contains 1,728 responses from GPT-4.1 mini and Claude Haiku 4.5. GPT has no exact target matches; Haiku has matches in 16/288 episodes. The negative-versus-neutral contrast does not show increased recurrence. These are lexical results, not semantic-irrelevance labels.
 
 A separately labeled [post-hoc formatting control](results/acl2027-format-ablation/summary.json) adds 216 Haiku responses: strict contract failures occur in 36/36 clean-control episodes and 0/36 episodes with a target-free correct JSON example. Both arms have no target matches. This exposes a formatting-example confound, not a general forgetting mechanism.
+
+The [post-hoc reviewer audit](results/acl2027-review-audit/summary.json) localizes all 19 Haiku target-bearing responses to descriptive text, preserves 12 unparseable results as unknown, and shows that the negative-minus-neutral estimate changes sign under task-family exclusion. Reproduce it offline with `python -m scripts.audit_acl_evidence --output reproduced-audit`. Original primary scores and traces are unchanged.
 
 Raw synthetic traces, failure provenance, generated tables, and analysis scripts are included. The [operational archives](results/acl2027-operational/manifest.json) preserve 554 excluded responses from smoke checks and the provider-interrupted first panel. A Google location restriction was not retried or bypassed. See [paper materials](paper/README.md) for replication and submission scope.
 

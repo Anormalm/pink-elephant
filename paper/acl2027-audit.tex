@@ -1,0 +1,17 @@
+\section{Post-hoc Evidence Audit}
+\label{sec:audit}
+These diagnostics were added after the primary and formatting-control analyses. They do not alter the frozen prompts, responses, strict scores, or primary denominators. The audit reproduces all first-turn prompts from the implementation and rejects missing/duplicate task-condition-repetition-turn assignments.
+
+\begin{table}[h]
+\centering\small
+\input{../results/acl2027-review-audit/error-taxonomy.tex}
+\caption{Mutually exclusive response categories. GPT and Haiku are the primary runs; Post-hoc is the separate Haiku example control. ``Fence only'' means the unchanged validator passes after boundary-fence removal.}
+\end{table}
+
+Among parseable primary responses, all 864 GPT and 852 Haiku results match the supplied answer; the 12 remaining Haiku results are unknown, not correct. Every one of the 19 lexical-hit responses has a parseable artifact containing the target and a correct target-free result. Field localization does not identify unnecessary references, paraphrases, or semantic endorsement. The machine-readable audit includes every hit with its trace identifier and no invented semantic label.
+
+For Haiku, removing deterministic aggregation, record normalization, or status formatting yields negative-minus-neutral episode differences of $+4.2$, $-8.3$, and $-4.2$ percentage points, respectively (eight tasks each). These are descriptive sensitivity estimates, not additional confirmatory tests. Two aggregation tasks account for 16/19 hit-bearing responses. Probe orders rotate, but later turns contain previous generations, so they are repeated outcomes of a policy, not independent interventions.
+
+All 36 paired clean/reset first-turn contexts per model are byte-identical, including system prompt, history, and current prompt. They are duplicate policy settings with separately sampled continuations. Negative and neutral first-turn contexts each contain four target occurrences: one in the faulty draft, one in the note, and two in the correction. Counts match, but wording and character lengths do not. Full context hashes and character counts are released; they are not token-budget equivalence claims.
+
+Reproduce using \texttt{python -m scripts.audit\_acl\_evidence}. Only archived responses and local fixtures are read; no inference calls or credentials are required.

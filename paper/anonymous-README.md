@@ -1,6 +1,6 @@
 # Anonymous supplementary software
 
-This archive accompanies **Lexical Recurrence Is Not Repair Failure: A Controlled Study of Correction and Context**.
+This archive accompanies **Separating Lexical Recurrence from Format Failure in Context-Reset Evaluation**. It is an exploratory measurement case study, not a competitive mitigation benchmark.
 
 Python 3.10 or newer is required. No runtime dependency is required for the study or analysis.
 
@@ -30,6 +30,14 @@ python -m scripts.analyze_format_ablation \
 ```
 
 The post-hoc boundary-fence sensitivity does not replace strict scores. The primary report's accounting predates the post-hoc batch; `all_runs_accounting` in the ablation report includes every recorded batch and the conservative debit for the ambiguous failed request.
+
+Reproduce the separately labeled reviewer diagnostics (first-turn comparisons, family exclusions, field localization, and serialization/content decomposition):
+
+```bash
+python -m scripts.audit_acl_evidence --output reproduced-audit
+```
+
+All three analysis JSON summaries reproduce byte-for-byte. Unknown content in unparseable responses is not counted as correct. First-turn clean/reset contexts are identical policy settings, not different treatments. None of these offline diagnostics adds semantic labels or evidence against an external baseline.
 
 `studies/acl2027-plan.json` preserves the original three-model design. `studies/acl2027-final-plan.json` records the operational amendment after a provider location restriction. The data archive retains excluded connectivity and interrupted logs separately. Those logs are not primary evidence. Their error strings have provider account IDs redacted; manifests retain original and released hashes.
 

@@ -1,0 +1,27 @@
+\section{Comparison with Prior Methods and Benchmarks}
+\label{sec:comparison}
+Table~\ref{tab:related} compares study scope, not performance. No common leaderboard spans these objectives. We have not rerun the listed methods; their published scores cannot be compared with our lexical incidence or supplied-answer contract scores. Our two economical hosted configurations are not a survey of current frontier models.
+
+\begin{table*}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Prior work & Relevant evidence or method & Boundary of the present study \\
+\midrule
+DPF \citep{castricato2024suppressing} & Trains topic avoidance from critiques and revisions. & Prompt policies are not a reproduction of its trained method. \\
+ICF-Bench \citep{qian2026icf} & 2,000 dialogues; 11 models in its main table; paired forgetting/retention evaluation. & Twelve supplied-answer fixtures cannot establish comparable coverage. \\
+Attentional White Bear \citep{ramnauth2026attentional} & Hidden-state probing and behavioral leakage with semantic controls. & Exact target matching neither tests representations nor excludes semantic leakage. \\
+AC3 \citep{ho2026ac3} & Reconstructs specifications; compares context operators and matched-compute condensation. & Our reset uses an oracle supplied specification; no analyzer or equal-budget baseline is evaluated. \\
+Source revocation \citep{xu2026revocation} & Generated notes, paired memory operators, human content labels and downstream reuse. & Authored notes do not establish generated-artifact transmission. \\
+Hidden Cost of Structure \citep{schall2025structure} & Tests task/format interactions and few-shot demonstrations across 11 models. & Benefits from examples are not a new phenomenon here. \\
+AloLab \citep{galeone2026usable} & Separates task correctness and JSON compliance; optimizes prompts on disjoint splits. & Our fence diagnostic is not a competitive optimizer or held-out validation. \\
+Format Tax \citep{lee2026format} & Separates requested structure from decoding constraints and tests decoupled generation. & Supplied answers cannot test reasoning costs; no decoupled-generation baseline is run. \\
+JSONSchemaBench \citep{geng2025jsonschema} & 10,000 real-world schemas; evaluates constrained-decoding systems. & A two-key wrapper is not a structured-generation benchmark replacement. \\
+\bottomrule
+\end{tabular}
+\caption{Closest established and recent work. AC3, DPF, AloLab and the source-revocation manuscript are cited by their inspected preprint versions; peer-reviewed records are used for ICF-Bench, Attentional White Bear, Hidden Cost of Structure and Format Tax. This is a qualitative comparison, not a superiority claim.}
+\label{tab:related}
+\end{table*}
+
+A fair follow-up would evaluate full history, deletion/reset, faithful condensation, specification reconstruction, and an example-preserving reset on identical held-out assignments. Demonstration presence must be crossed with contamination while keeping current facts, message roles and inference budgets comparable. Provider-enforced structured decoding is a separate experimental factor, not a post-processing repair. Published methods require faithful implementations and their original assumptions; inspired variants must be labeled as such. Human relevance and task utility must accompany target incidence. These comparisons are required work, not results of this release.
