@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{GPT-4.1 mini} & \multicolumn{3}{c}{DeepSeek V4 Flash} \\
+Policy & Calls & Tokens (k) & USD & Calls & Tokens (k) & USD \\
+\midrule
+Full context & 72 & 52.7 & 0.0351 & 72 & 56.6 & 0.0053 \\
+Assistant omission & 72 & 33.0 & 0.0309 & 72 & 32.6 & 0.0042 \\
+Original task & 72 & 28.6 & 0.0317 & 72 & 26.0 & 0.0037 \\
+Spec rebuild & 144 & 86.3 & 0.0644 & 144 & 83.7 & 0.0084 \\
+Faithful summary & 144 & 86.5 & 0.0631 & 144 & 115.7 & 0.0138 \\
+AC3 Reset & 214 & 176.5 & 0.1181 & 216 & 185.8 & 0.0193 \\
+AC3 Rewrite & 283 & 260.0 & 0.1627 & 288 & 293.8 & 0.0303 \\
+Self-Refine (4)$^{\dagger}$ & 314 & 379.1 & 0.1663 & 372 & 629.4 & 0.0358 \\
+Shared prefix & 240 & 73.0 & 0.0556 & 240 & 78.5 & 0.0087 \\
+All ICF judging & 338 & 410.6 & 0.1828 & 384 & 463.4 & 0.0341 \\
+\bottomrule
+\end{tabular}

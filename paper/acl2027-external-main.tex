@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering\small
+\input{../results/acl2027-external/outcomes}
+\caption{External successes on all assigned tasks. G=GPT; D=DeepSeek. ICF columns are generator/judge; $s+?u$ means $s$ known successes and $u$ unknowns, not imputed failures (bounds $[s,s+u]/24$). Self-Refine allows four cycles. These are local replay scores, not official leaderboard results.}
+\label{tab:external}
+\end{table*}
+
+We separately freeze 48 randomly sampled LiC math tasks \citep{laban2026lost} and 24 ICF subtask-revision tasks \citep{qian2026icf}, across GPT-4.1 mini and DeepSeek V4 Flash. A fixed input-length screen excludes nine of 355 ICF records before sampling. Source IDs/hashes and software are committed before inference; cached upstream outputs are discarded. Each model generates a common prefix per task, shared by all policies. LiC uses raw shards in source order, without a user simulator or error-based selection. ICF uses an old-instruction answer followed by the new instruction. These are public-data subsets, not model-unseen tasks or official leaderboard protocols.
+
+Eight policies compare full context, assistant omission, original-task oracle, user-only rebuild, faithful summary, AC3 Reset, AC3 Rewrite and Self-Refine. AC3 includes specification extraction, full-history audit, issue gating, auditor-selected aligned work and optional learned rewriting. Self-Refine includes separate actionable feedback/revision, accumulated history and stopping, up to four cycles. This panel adds complete bounded algorithms, but uses independently implemented serialization and zero-shot refinement prompts, not the original Codex/PAL implementation. All use 2,048 output tokens/call and temperature 0.2. Costs differ; this panel is not compute-matched (Appendix~\ref{sec:external-protocol}).
+
+LiC accuracy matches a frozen numeric \texttt{ANSWER:} marker; last-number extraction is a separate diagnostic. Both model configurations judge all ICF finals with model/arm metadata hidden. They assess common, obsolete and new subtasks separately, reporting final-answer revision success for each judge. This changes the original ICF joint-old/new and conditional metric; it is not human annotation. The primary external contrast is rebuild minus AC3 Reset math accuracy, with paired 10,000-draw task-bootstrap intervals; all secondary intervals remain marginal/exploratory.
+
+\input{acl2027-external-findings}

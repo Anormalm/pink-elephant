@@ -1,8 +1,67 @@
 # Skeptical ACL review and revision record
 
-Date: 11 December 2026. This is an internal adversarial review, not an external peer review or an acceptance prediction.
+Updated: 12 December 2026. This is an internal adversarial review, not an external peer review or an acceptance prediction.
 
-## Update after the completed held-out extension
+## Update after public-benchmark replay
+
+**Recommendation remains: not strong enough to call ACL-main-ready.** This revision
+adds genuine external data and substantially more faithful algorithmic baselines,
+but does not turn an established measurement distinction into a new SOTA method.
+
+What improved: 48 LiC math and 24 ICF revision tasks were sampled from pinned sources
+before inference. Eight policies share generated prefixes across two configurations.
+All 3,031 generation calls and 1,152 finals completed. AC3 Reset/Rewrite now include
+the audit, gate and aligned-work stages; Self-Refine uses separate feedback/revision
+and up to four cycles. Their source/template/prompt differences are documented, not
+hidden behind original-method names. All four terminal logs replay under the frozen
+analysis; software success is not treated as scientific validation.
+
+The actual findings are mixed and endpoint-sensitive. Rebuild and AC3 Reset tie at
+43/48 (GPT) and 44/48 (DeepSeek), with primary differences 0 pp and intervals
+[-8.3, 8.3] / [-6.3, 6.3]. Those intervals do not establish equivalence. GPT rebuilding
+beats full context by 18.8 pp on marker accuracy but only 4.2 pp on last-number
+extraction; simple assistant omission reaches 44/48. More elaborate processing is
+not established as generally beneficial. Original-task controls approach a ceiling,
+but have a different information design and are not deployable recovery methods.
+
+The second GPT judge fails after 338/384 valid responses, leaving 46 unknown slots;
+DeepSeek returns all 384, but 19 are unparseable. There are 94 disagreements among
+323 jointly valid items (29.1%), with 61 unknown pairwise comparisons. All assigned
+denominators and missingness bounds are retained; no post-outcome retry or replacement
+judge is selected. The API failure's charge remains conservatively reserved.
+
+### Remaining reject-level concerns
+
+1. **Novelty remains incremental.** Separating format, content and semantic relevance
+   is established. The external results add a reproducible case study, not a new
+   mechanism or a demonstrated generally superior mitigation.
+2. **Not full SOTA reproduction.** This is final-turn raw-shard replay with changed
+   scoring, independently implemented AC3 reset serialization and zero-shot general
+   Self-Refine prompts, not its original Codex/PAL implementation. Optional AC3 memory,
+   full benchmark suites, frontier configurations, DPF training, prompt optimization,
+   schema enforcement and decoupled generation remain absent. Compute differs across
+   complete methods; no compute-matched superiority claim is justified.
+3. **Semantic validity is unresolved.** The partial, disagreeing model judges are
+   not independent humans. The all-obsolete conjunction can reward partial obsolete
+   retention. Two people must each label 384 ICF outputs, including any-obsolete
+   retention, in addition to 576 authored-suite outputs. Zero human labels exist.
+4. **Scope and uncertainty remain limited.** There are 48 math and 24 revision task
+   clusters, one prefix/sample each, and two economical configurations. Public data
+   may have been seen in training. Ceiling performance, prompt differences, fallback
+   behavior and marginal unadjusted intervals limit generalization. No naturalistic
+   repair, causal artifact transfer or live coding-agent evaluation is supplied.
+5. **The original Pink Elephant hypothesis is still not established.** The external
+   panel does not test a new neutral-versus-negative wording contrast or prove
+   post-repair semantic persistence. More data on a different endpoint cannot repair
+   that causal claim retroactively.
+
+The original $25 total cap remains respected: $1.033946890 new reported charges,
+$6.390764404 all-stage known charges and $18.052080808 conservative debit. The ledger
+includes the old $4.214784 ceiling and the new $1.055768 unknown request; further paid
+dispatch remains blocked. Human annotation and invoice reconciliation are not completed.
+The scientific recommendation is separate from a finished code/PDF package or green CI.
+
+## Historical review after the authored held-out extension
 
 **Recommendation remains: do not call this final or ACL-main-ready.** The evidence is
 materially stronger, but the narrow measurement contribution and missing human/external

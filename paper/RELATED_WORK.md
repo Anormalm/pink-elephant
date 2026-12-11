@@ -4,7 +4,41 @@ Checked through **11 December 2026** (original review 4 December; targeted updat
 
 ## 11 December update
 
-### Held-out baseline implementation map
+### Public-data baseline fidelity (frozen before external inference)
+
+The later external replay samples 48 LiC math tasks and 24 ICF subtask-revision
+tasks from pinned official sources, rather than inventing more evaluation fixtures.
+It adds AC3 Reset/Rewrite's specification extraction, full-history audit, issue gate,
+aligned-work retention and final solve, plus Self-Refine's separate feedback/revision
+loop with a four-cycle cap. Eight policies share generated histories and assignments
+across two economical configurations. This is a common local protocol, not a
+comparison to published leaderboard numbers or an exhaustive SOTA suite.
+
+The AC3 paper's Methods 3.1–3.2, Algorithm 1 and Appendix C prompts were inspected.
+The exact reset serialization and official code were not linked in the inspected
+paper, so reset serialization is independently implemented. Optional cross-task
+memory, the separate Gated-Reset variant and interventions at earlier turns are
+outside this replay. Self-Refine's official math code at commit `9a206d4` uses
+few-shot Codex/PAL and combines feedback with replacement Python in one call; this
+replay instead uses newly authored zero-shot prompts for the paper's general
+Algorithm 1, without executing generated code. Full algorithmic stages must not be
+confused with exact original-system or published-score reproduction.
+
+The official LiC repository at `c865793` and ICF repository at `ac81499` were inspected
+for source fields, runners and scoring. Our raw LiC shard replay omits its simulator
+and difficulty-selection protocol, and uses a frozen numeric marker extractor.
+ICF's missing `insert_conv` field means this subset is two-turn revision, not a
+long-context benchmark run. Our final-answer-only dual-model judging differs from
+its joint old/new scoring and conditional forgetting ratio; partial obsolete-task
+retention can pass its all-obsolete Boolean conjunction. Independent human
+any-obsolete labels are therefore required. See [the exact protocol](../studies/EXTERNAL.md)
+and [source notices](../studies/THIRD_PARTY_NOTICES.md).
+
+DPF training, AloLab optimization, schema-enforced/decoupled generation, current
+frontier-model coverage and complete original benchmark suites remain absent.
+None can be claimed to have been compared merely because the paper cites them.
+
+### Earlier authored held-out baseline implementation map
 
 The budget-constrained extension freezes a common 48-task/96-case suite before new
 inference. It compares full context, reset, faithful condensation, user-only
@@ -23,7 +57,7 @@ not token length or presence/absence.
   and the draft. It does not implement the published separate feedback/refinement
   procedure or repeated iterations. Call it generic refinement, not Self-Refine's
   published system performance.
-- **Still not implemented:** DPF training, AloLab optimization, schema enforcement,
+- **Absent from that authored panel:** DPF training, AloLab optimization, schema enforcement,
   decoupled generation, original AC3/Self-Refine pipelines and external benchmark
   transfer. The manuscript's ten-work comparison must retain these distinctions.
 
@@ -45,7 +79,7 @@ The earlier search was too concentrated on persistence/forgetting. It missed wor
 - [Lee et al., The Format Tax](https://proceedings.colm.cc/paper_files/paper/2026/file/ccf4d038975434f974374fcc18119e4d-Paper-Conference.pdf), COLM 2026: studies requesting versus enforcing structure and decoupled generation. Its reasoning-cost endpoint is different from our supplied-answer preservation task.
 - [Geng et al., JSONSchemaBench](https://arxiv.org/abs/2501.10868v3), version 3 metadata/abstract: 10,000 schemas and six constrained-decoding frameworks. A two-key wrapper is not comparable coverage. No proceedings status is inferred from this arXiv record.
 
-For ICF-Bench, Attentional White Bear, AC3, and source revocation, the skeptical-review pass additionally checked selected primary methods/results sections, beyond the earlier abstract-only checks where applicable. ICF-Bench's main table includes 11 models; our two economical configurations are not a current frontier-model survey. The comparison is qualitative: none of these systems has been rerun on our fixture and their scores are not commensurate with ours. See the manuscript comparison appendix and [review gates](ACL_REVIEW.md); do not describe citations alone as a SOTA evaluation.
+For ICF-Bench, Attentional White Bear, AC3, and source revocation, the skeptical-review pass additionally checked selected primary methods/results sections, beyond the earlier abstract-only checks where applicable. ICF-Bench's main table includes 11 models; our two economical configurations are not a current frontier-model survey. That earlier comparison was qualitative; the external replay above adds bounded algorithm comparisons under a changed protocol, not commensurate published-system scores. See the manuscript comparison appendix and [review gates](ACL_REVIEW.md); do not describe citations alone as a SOTA evaluation.
 
 The bullets below preserve the scope of the earlier update, before this deeper review.
 

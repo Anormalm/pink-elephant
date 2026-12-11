@@ -1,8 +1,9 @@
 # ACL 2027 submission handoff
 
-**Status after held-out extension: not final / not yet ACL-main-ready.** The 3,168-call
-held-out panel and matched-assignment baselines are complete; independent semantic
-and prose-utility annotation remains absent. See [ACL_REVIEW.md](ACL_REVIEW.md) for
+**Status after external replay (12 December 2026): not final / not ACL-main-ready.**
+The authored 3,168-call panel and external 3,031-call generation panel are complete;
+ICF model judging is partial, and independent semantic/prose-utility annotation
+remains absent. See [ACL_REVIEW.md](ACL_REVIEW.md) for
 what the new evidence fixes and what it does not. A completed package, anonymity
 pass, or green CI is not an acceptance-readiness assessment.
 
@@ -29,15 +30,31 @@ forgetting or superiority over the full published AC3/Self-Refine systems.
 
 The sampling rule and seed were frozen before new inference; analysis software was
 developed before behavioral inspection, and outputs were inspected only after all
-three terminal logs. This is not an external benchmark or a public preregistration.
+three authored-panel terminal logs. That panel is not an external benchmark or a public preregistration.
 The tested output cap and incomplete parsing materially affect interpretation.
 
+The separate external protocol was also frozen before inference and inspected only
+after four terminal logs. It adds 48 LiC math and 24 ICF revision tasks, eight policies
+and two configurations. Rebuild and AC3 Reset tie in aggregate marker accuracy, not
+equivalence; GPT's rebuild-over-full-context difference is extractor-sensitive.
+AC3 core final-turn stages and bounded Self-Refine are present, but original-system
+code/prompts, full benchmark protocols and all SOTA methods are not reproduced.
+Compute differs. GPT judging stops at 338/384; 19/384 DeepSeek judgments fail parsing.
+All missing/invalid labels remain unknown; 94/323 jointly valid judgments disagree.
+
 **Exact outstanding annotation:** two independent qualified raters must each review
-576 outputs (1,152 item reviews). There are no extra hit-census items or missing slots.
-Each person records relevance, stance, artifact usefulness and required evidence/reasons.
+**960 outputs (1,920 item reviews)**: 576 authored plus 384 external ICF outputs.
+There are no missing final-answer slots. The authored rubric requires relevance,
+stance and artifact usefulness; the external rubric requires common/new task success,
+all-obsolete and any-obsolete retention. Both require evidence and rationale.
 Save independent files, measure agreement, then adjudicate disagreements; do not invent
 completed labels. See [HUMAN_ANNOTATION.md](HUMAN_ANNOTATION.md) for the handoff, validation
 command, sampling caveats and human recruitment/consent/compensation responsibilities.
+
+**Budget status:** all-stage known charges $6.390764404; conservative debit
+$18.052080808 of the original $25 total, including the old ceiling and new unknown
+request. Do not clear the unknown reservation or launch another paid batch without
+reconciliation and a separately justified protocol. Invoice reconciliation is incomplete.
 
 ### Earlier pilot scope (not changed by the extension)
 

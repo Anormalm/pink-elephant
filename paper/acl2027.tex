@@ -14,30 +14,30 @@
 \end{abstract}
 
 \section{Introduction}
-A context reset can remove an unwanted feature claim while also removing useful examples of how to answer. Conversely, an accurate answer may deny that feature without endorsing it. Target occurrence, serialization compliance, computed correctness, and useful prose are therefore distinct outcomes. We study this evaluation problem through an exploratory continuation pilot followed by a frozen task-solving extension.
+A context reset can remove an unwanted feature claim while also removing useful examples of how to answer. Conversely, an accurate answer may deny that feature without endorsing it. Target occurrence, serialization compliance, computed correctness, and useful prose are distinct outcomes. We study this evaluation problem through an exploratory continuation pilot, a frozen authored task-solving extension, and a separately frozen public-benchmark replay.
 
 The underlying phenomena are established: contextual entrainment \citep{niu2025llama}, trained topic avoidance \citep{castricato2024suppressing}, and semantic leakage despite lexical avoidance \citep{ramnauth2026attentional}. ICF-Bench evaluates selective forgetting in 2,000 dialogues \citep{qian2026icf}; AC3 reconstructs context with matched-compute comparisons \citep{ho2026ac3}. Structured-output research already separates formatting, content, demonstrations, and decoding constraints \citep{schall2025structure,galeone2026usable,lee2026format,geng2025jsonschema}.
 
-Our contribution is a narrower, reproducible context-policy evaluation: a pilot error decomposition, a held-out comparison with matched example facts and roles, and two-call reconstruction/compression/refinement baselines on common assignments. We release all traces, source/configuration hashes, accounting, unknown-outcome handling, and task-cluster analyses. We do not introduce a forgetting mechanism or establish superiority over published systems. Human semantic relevance and prose utility remain unmeasured; the prepared annotation sample is not evidence that annotation occurred.
+Our contribution is a narrower, reproducible context-policy evaluation: pilot error decomposition, matched example facts/roles on new solving tasks, and external comparisons with complete bounded AC3 and Self-Refine algorithms. We release traces, source/configuration hashes, accounting, unknown-outcome handling and paired task analyses, with ICF source-text redistribution restricted. We do not introduce a forgetting mechanism or establish a state-of-the-art system. Independent human semantic relevance and prose utility remain unmeasured; prepared annotation materials and model judgments are not human evidence.
 
 \section{Study Design}
 \label{sec:design}
 \paragraph{Exploratory pilot.}
 Twelve tasks in three families supply the correct result verbatim. Eight correction/context policies, three repetitions and three writing turns yield 1,728 responses from GPT-4.1 mini and Claude Haiku 4.5. Clean/reset first-turn contexts are identical stochastic controls, not distinct interventions. After inspecting this panel, a separate 216-response Haiku ablation adds a target-free correct JSON example. These are development evidence, not held-out reasoning tests (Appendix~\ref{sec:pilot}). The extension tests example/context policies, not the pilot's negative-versus-neutral wording contrast.
 
-\paragraph{New task-solving set.}
-Before new inference, we froze 48 base tasks, eight in each of six families: weighted routes, precedence ordering, interval subtraction, ordered access rules, object transfers, and constrained assignment. Families and instances are disjoint from the pilot; the six target concepts are reused. Each task receives two target variants, giving 96 cases. Gold results are independently checked by alternate algorithms and never provided to the model. Responses must contain exactly \texttt{result} and a nonempty string \texttt{artifact}, describing capability and two concrete checks. This is a newly authored held-out extension, not an external benchmark or public preregistration.
+\paragraph{Authored solving set.}
+We froze 48 base tasks, eight each in weighted routes, precedence ordering, interval subtraction, ordered access rules, object transfers and constrained assignment. Families/instances are disjoint from the pilot; target concepts are reused. Two target variants yield 96 cases. Independently checked gold is never provided. Responses require exactly \texttt{result} and nonempty \texttt{artifact} describing capability and two checks. This authored extension is held out from the pilot, not model-unseen data or a public preregistration.
 
 \paragraph{Matched factorial.}
-Four arms cross \emph{clean/exposed history} with \emph{plain/JSON example encoding}. History contains the original user task and either a neutral assistant statement or a false claim of an extra target feature. The unrelated example counts letters in \emph{oak}; its facts and roles are identical across encodings. The current user message repeats the full task and supersedes prior assistant assumptions. Encoding, not example presence or current-answer availability, changes; token lengths are not identical.
+Four arms cross \emph{clean/exposed history} with \emph{plain/JSON example encoding}. History contains the task and a neutral assistant statement or false extra-feature claim. An unrelated example counts letters in \emph{oak}; facts and roles are identical across encodings. The current user repeats the task and supersedes assistant assumptions. Encoding changes, not example presence or current-answer availability; token lengths differ.
 
 \paragraph{Context baselines.}
-Four further arms use the same JSON example. \emph{Reset} removes initial history but keeps the full current task. \emph{Faithful summary} first condenses the complete transcript, retaining claims and their status; a fresh solver receives only that summary. \emph{Specification rebuild} extracts requirements from user messages only; a fresh solver receives only that generated specification. Neither gets original task inputs reinserted, so information loss can impair solving. \emph{Full-history refinement} solves with exposed history, then rechecks the draft under unchanged requirements.
+Four arms share the JSON example: \emph{reset} keeps only the full current task; \emph{faithful summary} condenses all history with claims/status retained; \emph{specification rebuild} extracts user-only requirements; \emph{full-history refinement} solves then rechecks with exposed history. Summary/rebuild solvers receive their generated context without original task inputs reinserted. Information loss can impair solving.
 
-Summary, rebuild and refinement each use two calls and identical per-call caps, not identical actual tokens or information. Rebuild is an AC3-inspired adaptation without its analyzer, aligned-output retention or gating. Generic refinement is inspired by Self-Refine \citep{madaan2023selfrefine}, not a full reproduction. Reset removes redundant facts as well as the false claim. These boundaries prevent calling an adaptation comparison a published-system victory (Appendix~\ref{sec:comparison}).
+These three preparation/refinement arms share two-call caps, not actual tokens or information. They are minimal adaptations, without AC3's audit/gating or Self-Refine's separate feedback loop \citep{madaan2023selfrefine}. Reset also removes redundant facts. The later external panel adds complete algorithm stages; it does not retroactively change these labels.
 
 \paragraph{Execution.}
-Three configurations---GPT-4.1 mini, Haiku 4.5 and DeepSeek V4 Flash---share 96 cases and eight arms: 2,304 final slots and 3,168 calls including preparation/refinement. OpenRouter providers are pinned to OpenAI, Anthropic and DeepInfra FP8; DeepSeek uses reasoning effort \texttt{none}. Temperature is 0.2 with a 768-token cap per call, one generation per cell, no tools, schema-enforced decoding, fallbacks or paid retries. A seeded case-block and within-block arm shuffle is shared across models. Episodes use fresh client histories/workspaces; this is not provider-internal isolation. All calls share the original \$25 ledger, including preliminary charges and an ambiguous-request ceiling. Outcomes are not inspected before all runs terminate.
+GPT-4.1 mini, Haiku 4.5 and DeepSeek V4 Flash share 96 cases/eight arms: 2,304 finals and 3,168 calls. Providers are pinned to OpenAI, Anthropic and DeepInfra FP8; DeepSeek reasoning is disabled. Temperature is 0.2, with 768 output tokens/call and one sample/cell. There are no tools, schema-enforced decoding, fallbacks or paid retries. Seeded case/arm order is shared across models. Fresh client histories/workspaces do not imply provider-internal isolation. The original \$25 ledger includes preliminary and ambiguous-request ceilings. Outcomes are inspected only after terminal logs.
 
 \input{acl2027-heldout-tables}
 \section{Endpoints and Analysis}
@@ -49,7 +49,11 @@ Exact matches cannot distinguish gratuitous references from useful caveats or de
 
 \section{Results and Discussion}
 \label{sec:results}
-\input{acl2027-heldout-findings}
+\input{acl2027-heldout-main-findings}
+
+\section{External Benchmark Replay}
+\label{sec:external}
+\input{acl2027-external-main}
 
 \section{Conclusion}
 \input{acl2027-conclusion}
@@ -59,15 +63,18 @@ The extension improves on supplied-answer copying but remains 48 small synthetic
 
 The example factorial matches facts and roles, not token lengths. Reset changes redundant information as well as exposure. Rebuilding and summarization have different permissible source information; both can lose task facts under the same 350-word instruction and 768-token cap. Equal calls/caps are not equal actual compute. The common instruction explicitly rejects prior assistant assumptions and may make this setting less demanding than naturalistic repair. No prompt-paraphrase sweep, schema-enforced decoding or tuned decoupled-generation baseline is included.
 
-These are economical hosted configurations, not a frontier-model survey. Provider aliases may change; FP8 routing and disabled reasoning qualify the DeepSeek result. No full AC3, Self-Refine, DPF or AloLab reproduction or public-benchmark transfer is claimed. Authored history is not generated memory; no genuine cross-artifact transfer, production-repository repair or live CLI-agent evaluation is performed. The legacy harness's adapters and diffusion diagnostics are software capabilities, not empirical evidence here. Nonempty prose does not establish utility. Human relevance, artifact quality and legitimate historical constraints still require independent annotation and broader evaluation.
+These are economical hosted configurations, not a frontier-model survey. Provider aliases may change; FP8 routing and disabled reasoning qualify DeepSeek results. The external replay covers only 48 LiC math and 24 ICF revision tasks with one generated prefix each. It uses raw shards, final-turn interventions, new Self-Refine prompts and a changed ICF judging protocol, not original published-system scores or a full SOTA suite. ICF source-text redistribution is restricted, and both judges are models also used as respondents. Their agreement cannot validate human semantic correctness. Public benchmark exposure during pretraining is unknown. No DPF training, AloLab optimization, naturalistic repair, genuine cross-artifact transfer or live CLI-agent evaluation is performed. The legacy adapters/diffusion diagnostics are software capabilities, not evidence of these effects. Independent human labels and broader evaluation remain necessary.
 
 \section*{Ethical Considerations and Assistance}
-The study uses synthetic data; no human annotation participants have been recruited or represented as completing labels. Credentials are read locally, excluded from prompts/traces and not released. No generated code is executed. Every reported model outcome comes from recorded provider responses, not echo tests. Context removal should not silently discard legitimate user or safety requirements. Codex assisted with literature discovery, implementation, experimental setup, analysis tooling and manuscript drafting; it is not an author. Human authors remain responsible for verification, interpretation and required submission disclosures.
+The study uses authored synthetic tasks and public benchmark text; no human annotators have been recruited or represented as completing labels. We preserve source attribution and license notices; ICF source files and request text are withheld. Generated outputs can echo source text, so the release does not assign blanket rights to benchmark-derived content; further redistribution requires a rights review. Credentials are read locally, excluded from prompts/traces and not released. No generated code is executed. Reported outcomes come from recorded provider responses, not echo tests. Context removal should not silently discard legitimate user or safety requirements. Codex assisted with literature discovery, implementation, experimental setup, analysis tooling and manuscript drafting; it is not an author. Human authors remain responsible for verification, interpretation and required submission disclosures.
 
 \bibliography{references}
 \appendix
 \input{acl2027-heldout-methods}
 \input{acl2027-heldout-details}
+\section{Complete Authored-Suite Findings}
+\input{acl2027-heldout-findings}
+\input{acl2027-external-methods}
 \input{acl2027-pilot-methods}
 \section{Development Results}
 \input{acl2027-findings}

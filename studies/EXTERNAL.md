@@ -5,6 +5,22 @@ bounded inference-time algorithms, **not full-paper or leaderboard reproductions
 It does not turn the earlier two-call shortcuts into retrospectively valid AC3 or
 Self-Refine results. There is no claim that these are all current SOTA systems.
 
+## Execution status (12 December 2026)
+
+All 3,031 generation calls / 1,152 final answers completed. The two judge panels
+returned 384 DeepSeek and 338 GPT responses; GPT's next request failed with unknown
+cost, leaving 46 assigned slots unknown. DeepSeek has 19 unparseable judgments.
+The frozen no-retry/unknown-charge stop policy was honored; no replacement judge or
+outcome-selected extension ran. The sections below preserve the pre-inference plan,
+including its intended 768 judge calls, rather than rewriting the plan as completed.
+
+All four logs are terminal and replay under the frozen analyzer. New reported charges
+are $1.033946890; all-stage known charges $6.390764404; conservative debit
+$18.052080808, including both ambiguous-request amounts, below the original $25.
+No request is in flight, and unknown accounting still blocks further paid dispatch.
+The paper reports null/endpoint-sensitive math comparisons, incomplete judging and
+independent human validation as outstanding, not a full SOTA or forgetting result.
+
 ## Fixed sampling and history
 
 - 48 of 103 Lost in Conversation (LiC) math tasks; original GSM8K-derived questions,
@@ -95,6 +111,10 @@ Primary contrast: rebuild minus AC3 Reset math marker accuracy, separately by mo
 Secondary contrasts include rewrite, refinement, summary and full context; no
 cross-benchmark pooled score. Paired task bootstrap: 10,000 draws, seed 17, marginal
 exploratory intervals, no multiplicity-adjusted significance or equivalence claims.
+The shared statistics helper retains a generic method-label string mentioning two
+targets and family stratification. External rows instead have one case per task and
+one family per benchmark; the recorded task differences and actual resampling use
+48 math or 24 revision tasks, with no target averaging or cross-benchmark pooling.
 All assigned items count; missing outcomes remain unknown with bounds. One generated
 prefix and one sample per cell do not measure rollout or generation variance.
 

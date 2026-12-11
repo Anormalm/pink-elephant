@@ -1,6 +1,6 @@
 \section{Comparison with Prior Methods and Benchmarks}
 \label{sec:comparison}
-Table~\ref{tab:related} compares study scope, not cross-paper performance. No common leaderboard spans these objectives. The held-out extension compares minimal inspired adaptations on common assignments; it does not reproduce the full published systems. Their published scores cannot be compared with our task accuracy or lexical incidence. Three economical hosted configurations are not a survey of current frontier models.
+Table~\ref{tab:related} compares study scope, not cross-paper performance. No common leaderboard spans these objectives. The authored extension compares minimal inspired adaptations; the separate public-data replay adds complete bounded core algorithms. Neither reproduces the original published-system scores. Different datasets, extraction, prompts, models and budgets prohibit cross-paper score rankings. Economical hosted configurations are not a frontier-model survey.
 
 \begin{table*}[t]
 \centering\small
@@ -10,10 +10,10 @@ Table~\ref{tab:related} compares study scope, not cross-paper performance. No co
 Prior work & Relevant evidence or method & Boundary of the present study \\
 \midrule
 DPF \citep{castricato2024suppressing} & Trains topic avoidance from critiques and revisions. & Prompt policies are not a reproduction of its trained method. \\
-ICF-Bench \citep{qian2026icf} & 2,000 dialogues; 11 models in its main table; paired forgetting/retention evaluation. & Our 48 new authored tasks do not establish dialogue-benchmark transfer. \\
+ICF-Bench \citep{qian2026icf} & 2,000 dialogues; 11 models in its main table; paired forgetting/retention evaluation. & 24 sampled revision tasks, two-turn histories and final-only rubric judging; not its full/conditional metric. \\
 Attentional White Bear \citep{ramnauth2026attentional} & Hidden-state probing and behavioral leakage with semantic controls. & Exact target matching neither tests representations nor excludes semantic leakage. \\
-AC3 \citep{ho2026ac3} & Reconstructs specifications; compares context operators and matched-compute condensation. & User-only rebuild and faithful summary share two-call caps; no analyzer, aligned-output retention or gating. \\
-Self-Refine \citep{madaan2023selfrefine} & Iterative feedback and refinement without new training. & A generic second-pass recheck, not its separate feedback/refinement procedure or full iterations. \\
+AC3 \citep{ho2026ac3} & Reconstructs specifications; compares context operators and matched-compute condensation. & External Reset/Rewrite include audit, gating and aligned-work retention; independent serialization, final-turn replay, no optional memory. \\
+Self-Refine \citep{madaan2023selfrefine} & Iterative feedback and refinement without new training. & External loop includes separate feedback/revision and history for up to four cycles; zero-shot prompts, not original Codex/PAL implementation. \\
 Source revocation \citep{xu2026revocation} & Generated notes, paired memory operators, human content labels and downstream reuse. & Authored notes do not establish generated-artifact transmission. \\
 Hidden Cost of Structure \citep{schall2025structure} & Tests task/format interactions and few-shot demonstrations across 11 models. & Benefits from examples are not a new phenomenon here. \\
 AloLab \citep{galeone2026usable} & Separates task correctness and JSON compliance; optimizes prompts on disjoint splits. & New families are held out from our pilot; no prompt optimizer is reproduced. \\
@@ -25,4 +25,4 @@ JSONSchemaBench \citep{geng2025jsonschema} & 10,000 real-world schemas; evaluate
 \label{tab:related}
 \end{table*}
 
-The extension addresses matched assignments, example encoding with identical facts/roles, and equal-call comparisons among reconstruction, faithful condensation and refinement. It does not isolate an example-presence effect or equalize actual token consumption. Provider-enforced decoding remains a separate untested factor, not a post-processing repair. Published methods require faithful implementations and their original assumptions; inspired variants must retain that label. Independent relevance and artifact-utility judgments, public-benchmark transfer, tuned prompting and full-system reproductions remain missing. Adding a citation or an inspired baseline does not establish a state-of-the-art result.
+The authored extension matches example facts/roles and uses equal-call preparation baselines; it does not equalize actual tokens. The external panel addresses public-task transfer and missing algorithm stages, but complete methods have different compute costs. Provider-enforced decoding remains untested. Independent semantic/utility labels, tuned prompting, original-system reproductions and broad external coverage remain missing. Neither citations nor complete algorithm stages alone establish a state-of-the-art result.

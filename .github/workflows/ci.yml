@@ -58,3 +58,14 @@ jobs:
         run: |
           python -m scripts.export_heldout_annotations --output runs/human-packets
           node tests/annotation_viewer.cjs
+          node tests/revision_annotation_viewer.cjs
+      - name: Fetch pinned public benchmark sources without inference
+        run: python -m scripts.prepare_external --fetch
+      - name: Audit complete external algorithms and reproduce their scores
+        run: |
+          python -m scripts.analyze_external results/acl2027-external/generation-openai.events.jsonl.gz results/acl2027-external/generation-deepseek.events.jsonl.gz results/acl2027-external/judge-openai.events.jsonl.gz results/acl2027-external/judge-deepseek.events.jsonl.gz --output runs/reproduced-external
+          cmp results/acl2027-external/summary.json runs/reproduced-external/summary.json
+          cmp results/acl2027-external/outcomes.tex runs/reproduced-external/outcomes.tex
+          python -m scripts.render_external_tables --summary runs/reproduced-external/summary.json --output runs/external-display-tables
+          cmp results/acl2027-external/costs.tex runs/external-display-tables/costs.tex
+          cmp results/acl2027-external/math-contrasts.tex runs/external-display-tables/math-contrasts.tex

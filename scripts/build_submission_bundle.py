@@ -42,6 +42,7 @@ def main():
         [*Path("src").rglob("*.py"), *Path("tests").glob("*.py"), *Path("tests").glob("*.cjs"),
          *Path("scripts").glob("*.py"), *Path("scripts").glob("*.html"), *Path("studies").glob("*.json"),
          Path("studies/HELDOUT.md"), Path("studies/ANNOTATION_TRAINING.md"),
+         Path("studies/EXTERNAL.md"), Path("studies/THIRD_PARTY_NOTICES.md"),
          Path("paper/HUMAN_ANNOTATION.md"),
          *Path("examples").glob("*.json"), Path("MANIFEST.in")]
     )
@@ -57,6 +58,7 @@ def main():
         add_file(archive, "README.md", Path("paper/anonymous-README.md").read_bytes())
     with ZipFile(args.output / "acl2027-anonymous-data.zip", "x") as archive:
         add_file(archive, "results/README.md", Path("results/README.md").read_bytes())
+        add_file(archive, "studies/THIRD_PARTY_NOTICES.md", Path("studies/THIRD_PARTY_NOTICES.md").read_bytes())
         for path in sorted(Path("results").glob("acl2027*/*")):
             if path.is_file():
                 add_file(archive, path.as_posix(), path.read_bytes())
@@ -66,7 +68,8 @@ def main():
                  *Path("results/acl2027").glob("*.tex"),
                  Path("results/acl2027-format-ablation/table.tex"),
                  *Path("results/acl2027-review-audit").glob("*.tex"),
-                 *Path("results/acl2027-heldout").glob("*.tex")]
+                 *Path("results/acl2027-heldout").glob("*.tex"),
+                 *Path("results/acl2027-external").glob("*.tex")]
         for path in sorted(files):
             add_file(archive, path.as_posix(), path.read_bytes())
     print(f"Created three separate archives in {args.output}")

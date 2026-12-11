@@ -32,6 +32,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+The underlying GSM8K portions carry **Copyright (c) 2021 OpenAI**, under the same
+MIT permission and warranty terms quoted above. Original notice:
+https://github.com/openai/grade-school-math/blob/master/LICENSE.
+
 ## AC3
 
 Specification, audit and rewrite prompts in `src/pink_elephant/external.py` adapt
@@ -49,6 +53,9 @@ ac8149951516cf5770d78edaacc3435bb089417c. No license file was found in that revi
 Raw ICF source data and upstream source-code/prompts are not redistributed here.
 Our loader fetches exact source bytes at the user's initiative and verifies hashes.
 The judge prompt is independently authored around the published rubric dimensions.
+Generated outputs may echo source text; retaining those outputs does not assign a
+new license to underlying third-party material. Human authors must review reuse
+rights before any broader data redistribution or conference release.
 
 Self-Refine source inspected: https://github.com/madaan/self-refine at
 9a206d41e5d2d0c241bb441f41eeadb945afaa55 (Apache-2.0). No source code or few-shot

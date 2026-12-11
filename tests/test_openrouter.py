@@ -24,6 +24,27 @@ class Response:
 
 
 class OpenRouterTests(unittest.TestCase):
+    def test_tighter_caps_reserve_full_context_and_reach_provider_payload(self):
+        caps = {"prompt": 0.5, "completion": 2.0, "request": 0.0}
+        catalog = {"data": [{"id": "vendor/model", "context_length": 1000000}]}
+        response = {"choices": [{"message": {"content": "answer"}, "finish_reason": "stop"}],
+                    "usage": {"cost": 0.001}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            adapter = OpenRouterChatAdapter("vendor/model", api_key="fake", provider="specific-host",
+                max_output_tokens=2048, max_price=caps, budget_ledger=root / "budget.sqlite",
+                approved_budget_usd=25)
+            with patch("urllib.request.urlopen", return_value=Response(catalog)):
+                preflight = adapter.check_local_budget()
+            self.assertAlmostEqual(preflight["per_request_reservation_usd"], 1.008192)
+            with patch("urllib.request.urlopen", return_value=Response(response)) as call:
+                adapter.run(AdapterRequest("s", "p", (), root, root, "i", "s", 1))
+            payload = json.loads(call.call_args.args[0].data)
+            self.assertEqual(payload["provider"]["max_price"], caps)
+            self.assertFalse(payload["provider"]["allow_fallbacks"])
+            self.assertTrue(payload["provider"]["require_parameters"])
+            self.assertEqual(adapter.ledger.snapshot()["charges"]["settled"]["debit_usd"], .001)
+
     def test_http_errors_do_not_persist_account_identifiers(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

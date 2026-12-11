@@ -1,0 +1,11 @@
+{
+  "items_per_rater": 384,
+  "raters": 2,
+  "item_reviews": 768,
+  "judgments_per_review": 4,
+  "completed_human_labels": 0,
+  "planned_slots": 384,
+  "missing_slots": 0,
+  "sample": "all observed ICF finals, not selected by success or judge disagreement",
+  "scope": "external revision/judge validation; separate from held-out relevance/utility packets"
+}

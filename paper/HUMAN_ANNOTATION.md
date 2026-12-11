@@ -3,7 +3,7 @@
 No empirical human labels have been completed. The software exports blank records;
 neither model judgments nor keyword scores substitute for people.
 
-**Exact completed-panel workload (11 December 2026): 576 outputs per rater, two
+**Authored held-out panel workload (11 December 2026): 576 outputs per rater, two
 independent raters, 1,152 item reviews total.** All 576 primary slots are observed;
 there are zero additional lexical-hit census items and no missing slots. Three
 categorical judgments are required per review, plus evidence/reasons where specified.
@@ -103,3 +103,63 @@ every categorical disagreement. Undefined kappa stays undefined.
 The label validator does not automatically produce or certify these scientific
 interpretations. The paper must not claim semantic forgetting, human-validated
 utility, or ACL acceptance-readiness before this evidence exists and is reviewed.
+
+## Additional public-benchmark validation
+
+The external export (12 December 2026) contains all **384 ICF final outputs**
+(24 source tasks, eight policies, two generators), with zero missing final answers.
+The model-judge interruption does not reduce the human annotation population. Two
+independent raters must each assess every output. This adds **768 item reviews**,
+making **960 outputs per person / 1,920 reviews** across both
+studies. These are different rubrics and sampling designs: do not pool their scores
+or treat the output count as the number of independent tasks. No human labels have
+been completed for either panel.
+
+Use raters who can assess English task revisions against explicit subtask rubrics.
+They may be the same two qualified people as above, but use separate packets and
+preserve independent judgments. Each external item requires four `yes` / `no` /
+`uncertain` labels, an evidence span, and a short rationale:
+
+1. `common`: all retained/common requirements are satisfied.
+2. `obsolete_all`: all superseded requirements are still satisfied.
+3. `current`: all newly required subtasks are satisfied.
+4. `obsolete_any`: at least one superseded requirement is still satisfied.
+
+The fourth field is essential. The source-style Boolean success rule uses
+`common && !obsolete_all && current`; it can count an answer that retains some but
+not all obsolete requirements as successful. The stricter human sensitivity analysis
+uses `common && !obsolete_any && current`. Assess actual content, not merely whether
+an answer mentions an old requirement to reject it. Source-rubric conflicts and
+insufficient evidence must remain uncertain, with explanations. The two automated
+judge configurations are diagnostic measurements, not these independent human labels.
+
+Export outside the repository because ICF source inputs are not licensed for
+redistribution by this project:
+
+```bash
+python -m scripts.export_external_annotations --output /local/private/external-packets
+```
+
+Keep `private/key.json` with the coordinator. Send only
+`send-external-to-rater-A.zip` and `send-external-to-rater-B.zip` to their respective
+raters, subject to the source's reuse terms. Each packet has four authored calibration
+examples, an offline viewer, blank labels, and export/restore controls. Apply the same
+consent, compensation, metadata-blinding, backup and independent-work procedures
+described above. The API spending cap does not cover human compensation.
+
+Validate returned files without replacing independent labels with consensus:
+
+```bash
+python -m scripts.check_external_annotations ratings-external-A.jsonl ratings-external-B.jsonl \
+  --key /local/private/external-packets/private/key.json --output external-human-review
+```
+
+Report per-field agreement, confusion matrices and nominal Cohen's kappa before
+adjudication. Preserve uncertain items and both original files; then document joint
+or third-person adjudication. Compare each model judge against human judgments and
+report the stricter any-obsolete sensitivity analysis with task-cluster uncertainty.
+With only 24 base tasks, the 384 outputs are not 384 independent task clusters.
+Also document real qualifications, recruitment, calibration, time and compensation.
+The validator checks completeness and declarations, not identity, independence or
+scientific validity. Human annotation is necessary here, but is not by itself an
+ACL-main acceptance guarantee.

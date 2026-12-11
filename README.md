@@ -38,10 +38,63 @@ No human semantic annotations are available.
 identifies remaining scientific blockers. The revised manuscript is a measurement case study,
 not a state-of-the-art mitigation result. Formatting the PDF and passing CI do not resolve
 limited external coverage, missing semantic labels, or the gap between inspired baselines and
-full published-system reproductions. The held-out extension below addresses matched examples
-and independent task solving, but does not establish a SOTA mitigation.
+full published-system reproductions. The extensions below address matched examples,
+independent task solving and public-data replay, but do not establish a SOTA mitigation.
 
 ## Empirical release
+
+### Public benchmarks and complete bounded baselines (12 December 2026)
+
+The [external replay](results/acl2027-external/summary.json) evaluates 48 LiC math
+tasks and 24 ICF instruction-revision tasks on two model configurations and eight
+policies. AC3 Reset/Rewrite include specification extraction, audit, gating and
+aligned-work retention; Self-Refine includes separate feedback/revision with up to
+four cycles. These are complete bounded algorithm stages, **not full original-system,
+leaderboard or exhaustive SOTA reproductions**. See [protocol and fidelity boundaries](studies/EXTERNAL.md).
+
+- All **3,031 generation calls / 1,152 final answers** completed. Rebuild and AC3 Reset
+  both score 43/48 on GPT and 44/48 on DeepSeek. The primary paired differences are
+  0.0 pp with intervals [-8.3, 8.3] and [-6.3, 6.3], not equivalence evidence.
+- GPT rebuild versus full context changes from +18.8 pp on marker accuracy to +4.2 pp
+  on the separately frozen last-number diagnostic. This is not a demonstrated intrinsic
+  reasoning gain. Simple assistant omission scores 44/48; original-task controls
+  score 47/48 and 48/48 but are information-design oracles, not recovery methods.
+- **Judging is partial:** DeepSeek returned 384 judgments, 19 unparseable; GPT returned
+  338 valid judgments before an ambiguously billed API failure. Its remaining 46 slots
+  stay unknown. Judges disagree on 94/323 jointly valid items (29.1%). No retry,
+  judge substitution or model-vote adjudication was used.
+- Actual calls/tokens/costs, fallback counts and all assigned-outcome bounds are released.
+  The core protocol and analysis were frozen before inference; outcomes were inspected
+  only after all four logs terminated. This is not a public preregistration.
+
+New reported charges: **$1.033946890**. All project stages: **9,419 received responses**,
+**$6.390764404 known reported charges**, **$18.052080808 conservative ledger debit**,
+below the original **$25 total**. The latter includes the old $4.214784 ceiling and a
+new $1.055768 unknown-request reservation. No request is in flight; further paid
+dispatch is blocked until the unknown charge is reconciled. These are not final invoice totals.
+
+**Human work still required:** two independent qualified raters, **960 outputs each /
+1,920 item reviews** across the two separate annotation protocols: 576 authored-suite
+outputs plus all 384 external ICF outputs per person. Zero labels are complete. The
+[exact handoff](paper/HUMAN_ANNOTATION.md) covers labels, evidence, uncertainty,
+agreement, adjudication and recruitment/consent/compensation responsibilities.
+
+Reproduce external results without paid inference (initial source retrieval needs network):
+
+```bash
+python -m scripts.prepare_external --fetch
+python -m scripts.analyze_external \
+  results/acl2027-external/generation-openai.events.jsonl.gz \
+  results/acl2027-external/generation-deepseek.events.jsonl.gz \
+  results/acl2027-external/judge-openai.events.jsonl.gz \
+  results/acl2027-external/judge-deepseek.events.jsonl.gz --output runs/reproduced-external
+```
+
+ICF source files and request text are withheld; pinned source hashes permit replay
+verification. Generated outputs may echo source text. See [third-party notices](studies/THIRD_PARTY_NOTICES.md)
+before redistribution. No blanket data license is assigned.
+
+### Earlier authored held-out extension
 
 The completed [held-out extension](results/acl2027-heldout/summary.json) adds **3,168 calls
 and 2,304 final answers** across GPT-4.1 mini, Haiku 4.5 and DeepSeek V4 Flash (DeepInfra
@@ -64,12 +117,11 @@ completed without retries, missing finals or additional outcome-driven experimen
   finals. Extra prose and token truncation are retained, not silently repaired or
   mislabeled as known-wrong content. Results are conditional on the 768-token cap.
 
-New reported charges are **$3.238663114**. All project stages total **$5.356817514** in
-known reported charges and **$14.928419028** in conservative ledger debit, including
-the earlier ambiguous request's full ceiling and potentially doubled upstream fees.
-The original $25 total cap was respected; there are no pending reservations.
+This earlier panel reported **$3.238663114**. Its historical all-stage accounting,
+before external replay, was **$5.356817514** known charges and **$14.928419028**
+conservative debit. The current project totals are given above.
 
-**Human work still required:** two independent raters, **576 outputs each / 1,152 item
+**Authored-panel human work:** two independent raters, **576 outputs each / 1,152 item
 reviews**, with relevance, stance, artifact usefulness, evidence and rationale, followed
 by disagreement adjudication. No human labels exist. See the exact
 [annotation handoff](paper/HUMAN_ANNOTATION.md). Blank offline packets can be generated
