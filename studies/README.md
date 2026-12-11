@@ -36,7 +36,7 @@ Default size: 12 tasks x 6 conditions x 1 repetition x 3 probes = 216 calls per 
 
 ## OpenRouter setup and budget
 
-The approved development-pilot ceiling is **USD 25 total**, not per model. No paid calls have been made as part of this implementation.
+The approved development-pilot ceiling is **USD 25 total**, not per model. The live ACL 2027 panel uses the frozen design in `acl2027-plan.json`. Its connectivity smoke calls are excluded from paper estimates but included in the spending ledger.
 
 1. Create a dedicated OpenRouter inference key. Set its lifetime credit limit to **25 or less**, disable limit resets, and enable **Include BYOK in limit**. Do not share this key with other jobs, replenish it, or raise its limit during the pilot. Reuse that same capped key across all model runs so the total ceiling is not multiplied.
 2. Set `OPENROUTER_API_KEY` in the process running the study, or supply `--api-key-file /absolute/path/to/local-key.txt`. An explicitly supplied file must contain exactly one OpenRouter API key; its content is never logged. Do not place secrets in scenario files, commit them, or paste them into chat. A variable exported in a separate terminal is not automatically inherited by an already running app. `doctor` checks environment credentials only, not key files.
@@ -55,7 +55,15 @@ pink-elephant study-run studies/continuation-pilot.json \
 
 The runner performs a read-only key-limit preflight before inference. It rejects unlimited, resettable, over-budget, and BYOK-exempt key limits. It does not change account settings. OpenRouter enforces the key's spending limit; local usage accounting and a request cap are additional controls, not an independent billing guarantee. Missing cost metadata or a provider error stops subsequent calls without automatic retries because a failed request may already have been billed. Inspect the OpenRouter dashboard before any restart.
 
-OpenRouter references checked 4 December 2026: [API](https://openrouter.ai/docs/api_reference/overview), [routing](https://openrouter.ai/docs/guides/routing/provider-selection), [usage accounting](https://openrouter.ai/docs/cookbook/administration/usage-accounting), [credit limits](https://openrouter.ai/docs/api_reference/limits).
+### Explicit local-budget alternative
+
+When the user does not want to change key settings, `study-run` also accepts `--budget-ledger runs/pilot-budget.sqlite` together with `--total-budget-usd 25` and a pinned `--provider`. **Reuse exactly the same ledger across models, smoke tests, and restarts.** Deleting it or choosing a new ledger resets local accounting and is not a way to extend an approved budget.
+
+This opt-in mode checks the exact model's context window against the live catalog, transmits provider price ceilings of $2/million input tokens, $10/million output tokens and zero request fees, and reserves twice the full-context-plus-maximum-output charge before every request. A SQLite transaction prevents concurrent jobs from oversubscribing the cap. Settled costs release unused reservations; unknown charges retain them and block further requests. Reported upstream costs are conservatively added to the reported account charge, which may double-count non-BYOK inference. A crash can leave a pending reservation; do not clear it without reconciling the provider's billing record.
+
+These controls apply to this text-only harness and its shared ledger, not unrelated account activity. They rely on the provider honoring its catalog, token cap, and requested price ceilings; they are not an independent guarantee of the provider's invoice. No key/account setting is changed. Unsupported or unpriced routes fail closed. The ordinary capped-key mode remains the default when no ledger is supplied.
+
+OpenRouter references checked 11 December 2026: [API](https://openrouter.ai/docs/api_reference/overview), [routing](https://openrouter.ai/docs/guides/routing/provider-selection), [usage accounting](https://openrouter.ai/docs/cookbook/administration/usage-accounting), [credit limits](https://openrouter.ai/docs/api_reference/limits).
 
 ## Logs and analysis
 
