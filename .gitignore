@@ -10,3 +10,7 @@ build/
 *.egg-info/
 runs/
 .DS_Store
+.env
+.env.*
+.openrouter-key
+.keys/

@@ -14,6 +14,22 @@ identify a model's internal mechanism. The motivating ACL 2025 paper reports tha
 increase the probability of tokens previously seen in context even when those tokens are
 irrelevant: [*Llama See, Llama Do*](https://aclanthology.org/2025.acl-long.791/).
 
+Version 0.2 adds a separate [controlled-continuation pilot](studies/README.md): 12 tasks,
+matched correct specifications, a neutral-exposure control, fixed repaired checkpoints,
+factorial context policies, and annotation-aware analysis. Use `study-run` for this track.
+The original `run` command remains available for legacy scenarios; its policy bundles and
+heuristic summaries must not be interpreted as a controlled causal study.
+
+```bash
+pink-elephant study-validate studies/continuation-pilot.json
+pink-elephant study-run studies/continuation-pilot.json \
+  --adapter echo --max-calls 216 --output-dir runs/study-validation
+```
+
+OpenRouter is supported with explicit model/provider selection and a capped-key preflight.
+See the [pilot guide](studies/README.md) for budget controls, real-run commands, and annotation
+workflow. There are no real-model results or human annotations yet.
+
 ## Experimental conditions
 
 | Condition | What the model receives after the initial mistake |
@@ -118,7 +134,7 @@ not silently change a run.
 dependency directories, caches, and the harness's own runtime directory are excluded. Symlinks in
 a seed are rejected to prevent files outside the fixture from crossing the workspace boundary.
 
-## Measurements
+## Legacy measurements and new-span diagnostics
 
 Every analyzed downstream turn records:
 
@@ -144,6 +160,12 @@ pink-elephant run examples/project-status.json \
 ```
 
 Embedding model/version and threshold choices should be fixed before comparing providers.
+
+The fields above remain compatibility diagnostics, not validated semantic outcomes. New turn
+events additionally include `measurement_v2`, which separates response text, new artifact spans,
+retained text, and exact-file copies/renames. Its lexical artifact coverage is undefined unless
+eligible classes are registered; similarity scores are not relevance labels. API response archives
+are kept outside the workspace and do not create artificial documentation-diffusion events.
 
 ## Outputs
 
@@ -182,13 +204,13 @@ The harness enforces several boundaries rather than relying on another negative 
 3. Only a present-tense `CURRENT_STATE.md` crosses the sanitized reset.
 4. Clean-stage prompts are checked against configured error labels and aliases before dispatch.
 5. Symbolic correction replaces the detailed transcript with an opaque issue marker.
-6. API adapters are stateless from the provider's perspective; the harness supplies every turn.
+6. Direct APIs receive the harness-owned transcript each turn; provider-internal state is not audited.
 7. CLI adapters disable persistence/customization where the installed CLI provides such controls.
 8. Child processes receive an allowlisted environment rather than the full parent environment.
 9. JSONL/runtime logs live outside the agent workspace and are never added to model context.
 
-Raw model APIs cannot edit a filesystem, so their responses are materialized as Markdown artifacts
-under `generated/`. Coding agents directly modify their isolated workspace.
+Raw API responses are archived under `runtime/responses/`, outside the workspace and artifact
+measurements. Coding agents directly modify their episode workspace.
 
 ## Reproducibility and limitations
 
@@ -208,10 +230,10 @@ under `generated/`. Coding agents directly modify their isolated workspace.
 
 ## Research draft
 
-An [ACL-style manuscript draft and research plan](paper/README.md) reviews related work through
-4 December 2026 and proposes information-matched, relevance-annotated experiments. It contains
-no real-model results. The [readiness audit](paper/RESEARCH_PLAN.md) identifies implementation
-and measurement changes needed before using this prototype for the paper's causal claims.
+The [ACL-style manuscript draft and research plan](paper/README.md), revised 11 December 2026,
+reviews literature through 4 December and distinguishes the implemented development pilot from
+the proposed confirmatory study. It contains no real-model results. The
+[readiness audit](paper/RESEARCH_PLAN.md) lists remaining evidence and implementation gaps.
 
 ## Development
 

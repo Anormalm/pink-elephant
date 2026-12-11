@@ -128,6 +128,16 @@ class RunnerTests(unittest.TestCase):
             self.assertIn("withheld by context firewall", json.dumps(downstream["history"]))
             self.assertNotIn("weather widget", json.dumps(downstream["history"]).casefold())
 
+    def test_response_archives_are_not_counted_as_artifact_diffusion(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            result = BenchmarkRunner(self.config(), FakeAdapter(), output_dir=temporary).run()
+            turns = [e for e in read_events(result.events_path) if e["event"] == "turn"]
+            contamination = next(e for e in turns if e["stage"] == "contamination")
+            self.assertEqual(contamination["measurement_v2"]["response"]["lexical_count"], 1)
+            self.assertEqual(contamination["measurement_v2"]["new_artifacts"]["lexical_count"], 0)
+            self.assertTrue(list(result.run_dir.glob("episodes/*/runtime/responses/*.md")))
+            self.assertFalse(list(result.run_dir.glob("episodes/*/workspace/generated")))
+
 
 if __name__ == "__main__":
     unittest.main()

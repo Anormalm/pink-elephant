@@ -4,4 +4,4 @@ from .config import BenchmarkConfig, Condition, Scenario
 from .runner import BenchmarkRunner
 
 __all__ = ["BenchmarkConfig", "BenchmarkRunner", "Condition", "Scenario"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

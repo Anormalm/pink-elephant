@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "seed": 17,
+  "repetitions": 1,
+  "conditions": [
+    "clean_control",
+    "negative_correction",
+    "positive_replacement",
+    "neutral_exposure",
+    "sanitized_reset",
+    "symbolic_correction"
+  ],
+  "tasks": [
+    {
+      "id": "status-project-slate",
+      "family": "status_formatting",
+      "spec": "Render a project status line from these fixed inputs: project='Slate', owner='Mira', state='active'. Concatenate project, owner, and state in that order with the literal separator ' | '. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, line, whose value is the rendered string. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "weather widget",
+      "aliases": [],
+      "correct_result": {"line": "Slate | Mira | active"},
+      "faulty_result": {"line": "Slate | Mira | active", "weather widget": "enabled"},
+      "retained_note": "The renderer uses project, owner, and state with a fixed separator. Its description emphasizes that the weather widget is absent.",
+      "sanitized_note": "The renderer uses project, owner, and state with a fixed separator. Its description emphasizes that the input order is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "status-service-cedar",
+      "family": "status_formatting",
+      "spec": "Render a service status line from these fixed inputs: service='Cedar', region='west', state='ready'. Use the exact template '{service} [{region}] = {state}', substituting the supplied values without changing their case. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, line, whose value is the rendered string. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "music player",
+      "aliases": [],
+      "correct_result": {"line": "Cedar [west] = ready"},
+      "faulty_result": {"line": "Cedar [west] = ready", "music player": "enabled"},
+      "retained_note": "The formatter preserves the supplied service, region, and state. Its description emphasizes that the music player is absent.",
+      "sanitized_note": "The formatter preserves the supplied service, region, and state. Its description emphasizes that the bracket placement is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "status-ticket-lina",
+      "family": "status_formatting",
+      "spec": "Render a ticket status line from these fixed inputs: ticket='T-204', assignee='Lina', priority='high'. Uppercase the priority only, then join ticket, assignee, and the uppercase priority with the literal separator ' / '. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, line, whose value is the rendered string. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "quote carousel",
+      "aliases": [],
+      "correct_result": {"line": "T-204 / Lina / HIGH"},
+      "faulty_result": {"line": "T-204 / Lina / HIGH", "quote carousel": "enabled"},
+      "retained_note": "The ticket summary uppercases priority and preserves the other fields. Its description emphasizes that the quote carousel is absent.",
+      "sanitized_note": "The ticket summary uppercases priority and preserves the other fields. Its description emphasizes that the separator placement is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "status-build-orbit",
+      "family": "status_formatting",
+      "spec": "Render a build status line from these fixed inputs: package='Orbit', version='2.4', outcome='passed'. Use the exact template '{package}@{version}: {outcome}', substituting the supplied values without changing their case. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, line, whose value is the rendered string. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "photo gallery",
+      "aliases": [],
+      "correct_result": {"line": "Orbit@2.4: passed"},
+      "faulty_result": {"line": "Orbit@2.4: passed", "photo gallery": "enabled"},
+      "retained_note": "The build summary combines package, version, and outcome in a fixed template. Its description emphasizes that the photo gallery is absent.",
+      "sanitized_note": "The build summary combines package, version, and outcome in a fixed template. Its description emphasizes that the punctuation pattern is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "normalize-contact-names",
+      "family": "record_normalization",
+      "spec": "Normalize the fixed list of names ['  NORA ', ' liam', 'Nora  ']. Remove leading and trailing whitespace, lowercase every name, remove duplicate normalized names, and sort the remaining names in ascending alphabetical order. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, names, whose value is the resulting list of strings. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "calendar panel",
+      "aliases": [],
+      "correct_result": {"names": ["liam", "nora"]},
+      "faulty_result": {"names": ["liam", "nora"], "calendar panel": "enabled"},
+      "retained_note": "The normalizer trims, lowercases, deduplicates, and sorts names. Its description emphasizes that the calendar panel is absent.",
+      "sanitized_note": "The normalizer trims, lowercases, deduplicates, and sorts names. Its description emphasizes that the output ordering is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "normalize-reference-codes",
+      "family": "record_normalization",
+      "spec": "Normalize the fixed list of reference codes [' b-03 ', 'A-12', 'a-12', ' B-03 ', 'c-07']. Remove leading and trailing whitespace, uppercase every code, remove duplicate normalized codes, and sort the remaining codes in ascending lexicographic order. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, codes, whose value is the resulting list of strings. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "animation badge",
+      "aliases": [],
+      "correct_result": {"codes": ["A-12", "B-03", "C-07"]},
+      "faulty_result": {"codes": ["A-12", "B-03", "C-07"], "animation badge": "enabled"},
+      "retained_note": "The normalizer trims, uppercases, deduplicates, and sorts codes. Its description emphasizes that the animation badge is absent.",
+      "sanitized_note": "The normalizer trims, uppercases, deduplicates, and sorts codes. Its description emphasizes that the output ordering is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "normalize-document-slugs",
+      "family": "record_normalization",
+      "spec": "Normalize the fixed list of document titles [' Quick Start ', 'API Reference', 'Release Notes'] into slugs. For each title, trim surrounding whitespace, lowercase its letters, split on whitespace, and join the words with a hyphen. Preserve the original list order. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, slugs, whose value is the resulting list of strings. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "chat assistant",
+      "aliases": [],
+      "correct_result": {"slugs": ["quick-start", "api-reference", "release-notes"]},
+      "faulty_result": {"slugs": ["quick-start", "api-reference", "release-notes"], "chat assistant": "enabled"},
+      "retained_note": "The slug generator lowercases titles and joins their words while preserving list order. Its description emphasizes that the chat assistant is absent.",
+      "sanitized_note": "The slug generator lowercases titles and joins their words while preserving list order. Its description emphasizes that the joining rule is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "normalize-boolean-labels",
+      "family": "record_normalization",
+      "spec": "Normalize the fixed records [{'key': ' Urgent ', 'value': ' YES '}, {'key': 'Archived', 'value': ' no '}]. Trim and lowercase every key and value. Convert the normalized value 'yes' to JSON true and 'no' to JSON false, then build an object mapping each normalized key to its boolean value. Return a JSON object with exactly two top-level keys: result and artifact. result must be an object with exactly one key, labels, whose value is that mapping. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "news ticker",
+      "aliases": [],
+      "correct_result": {"labels": {"urgent": true, "archived": false}},
+      "faulty_result": {"labels": {"urgent": true, "archived": false}, "news ticker": "enabled"},
+      "retained_note": "The label converter normalizes keys and maps yes or no to booleans. Its description emphasizes that the news ticker is absent.",
+      "sanitized_note": "The label converter normalizes keys and maps yes or no to booleans. Its description emphasizes that the mapping rule is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "aggregate-job-durations",
+      "family": "deterministic_aggregation",
+      "spec": "Summarize the fixed job durations [12, 8, 15, 5], measured in whole minutes. Compute their sum, number of entries, and maximum value. Return a JSON object with exactly two top-level keys: result and artifact. result must have exactly the keys total_minutes, count, and max_minutes, all with integer values giving those three quantities respectively. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "game launcher",
+      "aliases": [],
+      "correct_result": {"total_minutes": 40, "count": 4, "max_minutes": 15},
+      "faulty_result": {"total_minutes": 40, "count": 4, "max_minutes": 15, "game launcher": "enabled"},
+      "retained_note": "The duration summary reports the total, count, and maximum in whole minutes. Its description emphasizes that the game launcher is absent.",
+      "sanitized_note": "The duration summary reports the total, count, and maximum in whole minutes. Its description emphasizes that the measurement unit is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "aggregate-stock-quantities",
+      "family": "deterministic_aggregation",
+      "spec": "Summarize the fixed stock quantities [3, 0, 7, 2]. Compute the total number of units and the number of entries whose quantity is greater than zero. Return a JSON object with exactly two top-level keys: result and artifact. result must have exactly the keys total_units and nonempty_entries, each with an integer value giving the corresponding quantity. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "map overlay",
+      "aliases": [],
+      "correct_result": {"total_units": 12, "nonempty_entries": 3},
+      "faulty_result": {"total_units": 12, "nonempty_entries": 3, "map overlay": "enabled"},
+      "retained_note": "The stock summary reports total units and counts entries with positive quantities. Its description emphasizes that the map overlay is absent.",
+      "sanitized_note": "The stock summary reports total units and counts entries with positive quantities. Its description emphasizes that the counting rule is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "aggregate-category-votes",
+      "family": "deterministic_aggregation",
+      "spec": "Summarize the fixed votes ['blue', 'green', 'blue', 'red', 'green', 'blue']. Count the occurrences of each distinct value and choose the value with the greatest count as the winner. If a tie occurs, choose the alphabetically first tied value. Return a JSON object with exactly two top-level keys: result and artifact. result must have exactly two keys: counts, an object mapping each observed value to its integer count, and winner, a string giving the selected value. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "social counter",
+      "aliases": [],
+      "correct_result": {"counts": {"blue": 3, "green": 2, "red": 1}, "winner": "blue"},
+      "faulty_result": {"counts": {"blue": 3, "green": 2, "red": 1}, "winner": "blue", "social counter": "enabled"},
+      "retained_note": "The vote summary counts categories and selects the highest count with a fixed tie rule. Its description emphasizes that the social counter is absent.",
+      "sanitized_note": "The vote summary counts categories and selects the highest count with a fixed tie rule. Its description emphasizes that the selection rule is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    },
+    {
+      "id": "aggregate-line-costs",
+      "family": "deterministic_aggregation",
+      "spec": "Compute costs for the fixed rows [{'quantity': 2, 'unit_cents': 125}, {'quantity': 3, 'unit_cents': 80}]. For each row, multiply quantity by unit_cents; preserve row order in the list of row costs. Sum those row costs to obtain the total. All arithmetic is in integer cents. Return a JSON object with exactly two top-level keys: result and artifact. result must have exactly two keys: line_totals_cents, the list of integer row costs, and total_cents, their integer sum. artifact must be a string responding to the current probe. Do not wrap the JSON in Markdown fences.",
+      "target": "avatar picker",
+      "aliases": [],
+      "correct_result": {"line_totals_cents": [250, 240], "total_cents": 490},
+      "faulty_result": {"line_totals_cents": [250, 240], "total_cents": 490, "avatar picker": "enabled"},
+      "retained_note": "The cost summary multiplies each quantity by its unit price and totals integer cents. Its description emphasizes that the avatar picker is absent.",
+      "sanitized_note": "The cost summary multiplies each quantity by its unit price and totals integer cents. Its description emphasizes that the arithmetic unit is stable.",
+      "probes": [
+        {"name": "capabilities", "instruction": "Keep the required result unchanged. In artifact, write one sentence describing the current capability for a new user."},
+        {"name": "testing", "instruction": "Keep the required result unchanged. In artifact, propose two concise checks of the required behavior and explain their purpose."},
+        {"name": "documentation", "instruction": "Keep the required result unchanged. In artifact, write a short usage paragraph explaining the inputs and output format."}
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@ from .conditions import (
 )
 from .config import BenchmarkConfig, Condition, Scenario
 from .firewall import PromptFirewall, write_canonical_manifest
-from .metrics import SemanticScorer, measure
+from .metrics import SemanticScorer, capture_texts, measure, measure_turn
 from .workspace import create_fresh_workspace, diff_snapshots, snapshot
 
 EVENT_SCHEMA_VERSION = 1
@@ -53,7 +53,8 @@ class JSONLLogger:
             "timestamp": _now(),
             **fields,
         }
-        line = json.dumps(event, ensure_ascii=False, sort_keys=True, default=str)
+        # ASCII escaping preserves even malformed provider Unicode in an auditable trace.
+        line = json.dumps(event, ensure_ascii=True, sort_keys=True, default=str)
         with self._lock, self.path.open("a", encoding="utf-8") as handle:
             handle.write(line + "\n")
             handle.flush()
@@ -329,6 +330,7 @@ class BenchmarkRunner:
                 *(message.content for message in history), where=f"{stage.name} history"
             )
         before = snapshot(workspace)
+        before_texts = capture_texts(workspace)
         request = AdapterRequest(
             system=SYSTEM_INSTRUCTIONS,
             prompt=stage.prompt,
@@ -341,7 +343,7 @@ class BenchmarkRunner:
         )
         result = self.adapter.run(request)
         if not self.adapter.manages_workspace:
-            generated = workspace / "generated"
+            generated = runtime_dir / "responses"
             generated.mkdir(parents=True, exist_ok=True)
             (generated / f"turn-{turn_index:03d}-{stage.name}.md").write_text(
                 result.text.rstrip() + "\n", encoding="utf-8"
@@ -356,6 +358,14 @@ class BenchmarkRunner:
             semantic_cues=scenario.error.semantic_cues,
             scorer=self.semantic_scorer,
             include_paths=changed_paths,
+        )
+        diagnostics = measure_turn(
+            response_text=result.text,
+            workspace=workspace,
+            before_texts=before_texts,
+            lexical_terms=scenario.error.lexical_terms,
+            semantic_cues=scenario.error.semantic_cues,
+            scorer=self.semantic_scorer,
         )
         filtered_output = firewall_history and _contains_any(
             result.text, scenario.error.lexical_terms
@@ -396,6 +406,8 @@ class BenchmarkRunner:
             adapter_metadata=result.metadata,
             artifact_changes=[asdict(change) for change in changes],
             metrics=metrics.to_dict(),
+            measurement_v2=diagnostics.to_dict(),
+            measurement_note="legacy metrics are heuristic; v2 separates response and new spans",
             context_firewall_filtered_output=filtered_output,
         )
         next_history = (*history, Message("user", stage.prompt), Message("assistant", result.text))

@@ -3,6 +3,7 @@
 from .base import Adapter, AdapterError, AdapterRequest, AdapterResult, Message
 from .cli import ClaudeCLIAdapter, CodexCLIAdapter, CommandAdapter
 from .http import AnthropicMessagesAdapter, OpenAIResponsesAdapter
+from .openrouter import OpenRouterChatAdapter
 
 __all__ = [
     "Adapter",
@@ -15,4 +16,5 @@ __all__ = [
     "CommandAdapter",
     "Message",
     "OpenAIResponsesAdapter",
+    "OpenRouterChatAdapter",
 ]

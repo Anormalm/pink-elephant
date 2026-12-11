@@ -2,7 +2,7 @@
 
 **After the Fix: Testing Semantic Persistence in LLM Workflows**
 
-Research draft dated 4 December 2026. This is an ACL-style manuscript and experimental protocol, not a completed empirical paper. No model results, participant data, or mitigation gains have been invented. The author field remains anonymous; actual authors and affiliations are not assigned.
+Research draft revised 11 December 2026, with related work reviewed through 4 December. This is an ACL-style manuscript with an implemented development pilot, not a completed empirical paper. No model results, participant data, or mitigation gains have been invented. The author field remains anonymous; actual authors and affiliations are not assigned.
 
 ## Contents
 
@@ -12,7 +12,7 @@ Research draft dated 4 December 2026. This is an ACL-style manuscript and experi
 - `RESEARCH_PLAN.md`: implementation gaps, experiment gates, and claims the eventual results must support.
 - `acl.sty`, `acl_natbib.bst`: unmodified official ACL formatting files.
 
-The runnable harness is in the parent directory. This paper intentionally distinguishes what that prototype implements from the stronger controls proposed for a study. Adding these documents does not implement the proposed experiments or correct the harness's measurement confounds.
+The runnable harness is in the parent directory. Version 0.2 now includes a separate controlled-text study, a 12-task suite, OpenRouter support, annotation-aware analysis, and new-span diagnostics. See [the pilot guide](../studies/README.md). The manuscript distinguishes these implemented components from naturalistic repair, genuine artifact handoffs, and empirical results that remain unavailable.
 
 ## Build
 
@@ -34,6 +34,6 @@ Retrieved 4 December 2026 at commit `d5adc823ff0f80f98c80405ca0ab66c68e684409`. 
 
 ## Reproducibility status
 
-The inspected harness baseline is `17374169c7d2c2d5c42a6d7b76c08aff208bb6d6`. Only echo smoke traces were available during drafting. Echo results and unit tests are software checks, not empirical evidence about language models. See `RESEARCH_PLAN.md` before collecting data or interpreting existing summaries.
+The original audit used baseline `17374169c7d2c2d5c42a6d7b76c08aff208bb6d6`; the controlled pilot is in version 0.2. Only echo smoke traces are available. Echo results and unit tests are software checks, not empirical evidence about language models. See `RESEARCH_PLAN.md` before collecting data or interpreting existing summaries.
 
-Draft validation on 4 December 2026: the nine-page PDF compiled, all pages were visually inspected, and the log contained no unresolved citations, missing-character notices, or overfull boxes. Tectonic emitted underfull-box warnings and an encoding warning from its bundled `lineno.sty`; no corresponding missing glyph was found in the rendered document. The unchanged harness passed all 28 unit tests and Ruff checks.
+Validation on 11 December 2026: all 91 unit tests and Ruff checks pass; the full 216-call offline panel completed; the version 0.2 wheel builds and installs in a fresh environment. The expanded ten-page PDF compiles, has no unresolved citations or overfull boxes, and all pages were visually inspected. The compiler still emits underfull-box warnings and a bundled `lineno.sty` encoding warning, with no corresponding missing glyph observed. These software checks are not model-performance results.

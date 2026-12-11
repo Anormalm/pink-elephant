@@ -7,7 +7,7 @@ import os
 import urllib.error
 import urllib.request
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from .base import AdapterError, AdapterRequest, AdapterResult
@@ -16,7 +16,7 @@ from .base import AdapterError, AdapterRequest, AdapterResult
 @dataclass
 class _JSONHTTPAdapter:
     model: str
-    api_key: str | None
+    api_key: str | None = field(repr=False)
     base_url: str
     timeout: float = 120.0
     max_output_tokens: int = 2048

@@ -1,14 +1,18 @@
 # From prototype to empirical paper
 
-Status: proposed work, 4 December 2026. No paid experiments or human annotation were run for the draft.
+Status: implemented development pilot, revised 11 December 2026. No paid experiments or human annotation have been run. A USD 25 OpenRouter pilot budget is available. Authentication has been verified, but the supplied key lacks the required lifetime cap and BYOK-inclusive limit; paid execution remains blocked on those settings.
 
 ## What exists
 
 At inspected baseline `1737416`, the Python harness has five policy labels, fresh episode directories, direct API and CLI adapters, JSONL traces, lexical/cue/optional embedding diagnostics, context checks, unit tests, packaging, and CI. The available runs are deterministic echo smoke tests. They are not model-performance results.
 
-## What must change before data collection
+Version 0.2 adds a separate controlled study (`study-run`) with 12 tasks in three families, equal current specifications, externally fixed repaired results, a target-matched neutral-exposure control, four transcript/note factorial cells, and paired rotating probes. An OpenRouter adapter verifies capped-key settings and records routing/usage. All planned assignments are logged, unknown-cost failures stop future calls, and analysis preserves missing outcomes. Annotation export/import and task-cluster bootstrap are implemented. New-span metrics separate responses, retained stock, and exact-file copies/renames; response archives are no longer stored in workspaces.
 
-| Current implementation | Risk to the paper | Required change |
+Validated offline: 91 passing tests, a full 216-call echo panel, Ruff, and a built wheel. None of these is evidence for the behavioral hypothesis. Authored note exposure is not natural artifact propagation; exact JSON contract checks are not general task-quality or programming-competence tests.
+
+## Original audit and remaining requirements
+
+| Original baseline behavior | Risk to the paper | Required change |
 | --- | --- | --- |
 | `conditions.py` gives positive replacement the full clean specification but negative correction only the correction text | Wording is confounded with task information | Give every relevant arm the same full correct facts; freeze reviewed prompt templates. |
 | The initial prompt explicitly asks for the irrelevant feature | Tests requirement withdrawal rather than repair of an unintended mistake | Seed a faulty draft under an invariant correct specification; separately validate naturally occurring errors. |
@@ -22,7 +26,7 @@ At inspected baseline `1737416`, the Python harness has five policy labels, fres
 | New directories and CLI flags are treated as the practical isolation layer | Evaluator files or ambient state may still be accessible | Test an actual restricted execution boundary; keep registry/logs outside the visible mount. |
 | Summary averages over observed analysis turns | Failures and missing turns can bias comparisons | Preserve all assigned runs, report failure reasons, and use task-clustered episode-level analysis. |
 
-These are an audit and implementation plan, not claims that the code has already been changed.
+This table records the original audit, not the current state of every module. The new controlled track addresses matched facts, fixed structured checkpoints, a neutral system prompt, context policy separation, probe rotation, all-assigned logging, and clustered analysis. Archive placement and new-span diagnostics are also repaired in the legacy workflow. Remaining gates are live-model evidence, multiple prompt/target variants, independent human annotations and agreement, held-out calibration, naturalistic repairs, actual generated-artifact handoffs, and audited coding-agent isolation. The legacy `run` policy comparison still should not be used as the paper's causal experiment.
 
 ## Experimental sequence
 
@@ -33,7 +37,7 @@ These are an audit and implementation plan, not claims that the code has already
 5. **Naturalistic repair.** Run actual repair attempts on seeded faulty drafts. Analyze all assigned runs. Success-conditioned summaries are descriptive, not a causal treatment estimate.
 6. **Mitigation and utility.** Compare positive specification, canonical reset, symbolic handoff, and relevant context-management baselines under matched information/budgets. Evaluate errorful sanitization and loss of useful context as well as target recurrence.
 
-The pilot determines a justified sample size and utility margin. Freeze the final protocol, models, repetitions, retry policy, annotation rubric, primary analysis, and comparison family before held-out collection. There is no selected budget or powered sample size yet.
+The USD 25 development pilot is intended to inform, not replace, a powered study. Freeze the final protocol, models, repetitions, retry policy, annotation rubric, primary analysis, and comparison family before held-out collection. A powered confirmatory sample size and utility margin have not yet been selected.
 
 ## Outcomes and interpretation
 

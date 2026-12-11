@@ -28,3 +28,10 @@ jobs:
         run: python -m compileall -q src
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Validate controlled study fixtures
+        run: pink-elephant study-validate studies/continuation-pilot.json
+      - name: Offline controlled-study smoke test
+        run: >-
+          pink-elephant study-run studies/continuation-pilot.json
+          --adapter echo --task status-project-slate --max-calls 18
+          --output-dir runs/ci-study
