@@ -291,7 +291,8 @@ class StudyRunner:
         # Read-only preflight happens before any inference, and fails closed.
         credit = None
         if isinstance(self.adapter, OpenRouterChatAdapter):
-            credit = self.adapter.check_credit_limit(self.budget)
+            credit = (self.adapter.check_local_budget() if self.adapter.ledger
+                      else self.adapter.check_credit_limit(self.budget))
         study_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
         root = self.output_dir / study_id
         root.mkdir(parents=True, exist_ok=False)
@@ -414,6 +415,10 @@ class StudyRunner:
                     result.text, encoding="utf-8", errors="backslashreplace",
                 )
                 history = (*history, Message("user", prompt), Message("assistant", result.text))
+                if result.metadata.get("budget_accounting_error"):
+                    stop_reason = "local_budget_accounting_error"
+                    failure = stop_reason
+                    break
                 if isinstance(self.adapter, OpenRouterChatAdapter) and not known_cost:
                     stop_reason = "missing_cost_metadata"
                     failure = stop_reason

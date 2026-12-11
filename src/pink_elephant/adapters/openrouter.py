@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from ..budget import BudgetError, BudgetLedger
 from .base import AdapterError, AdapterRequest, AdapterResult
 from .http import _JSONHTTPAdapter
 
@@ -33,6 +34,8 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         max_output_tokens: int = 1024,
         temperature: float = 0.2,
         provider: str | None = None,
+        budget_ledger: str | Path | None = None,
+        approved_budget_usd: float | None = None,
     ) -> None:
         if not model or "/" not in model or model.startswith("openrouter/"):
             raise ValueError("use an explicit author/model id, not an automatic model router")
@@ -52,6 +55,42 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         )
         self.temperature = temperature
         self.provider = provider
+        if budget_ledger is not None and approved_budget_usd is None:
+            raise ValueError("local budget ledger requires an approved total cap")
+        self.ledger = BudgetLedger(budget_ledger, approved_budget_usd) if budget_ledger else None
+        self.local_budget_metadata = None
+
+    def check_local_budget(self) -> dict[str, Any]:
+        """Reserve a doubled full-context charge at request-enforced price caps.
+
+        Text only, no tools/plugins, no retries. Model catalog context size is
+        checked live; reported BYOK upstream cost is conservatively added to cost.
+        This bounds this harness, not unrelated activity on the same API key.
+        """
+        if not self.ledger or not self.provider:
+            raise AdapterError("local budget mode requires a shared ledger and pinned provider")
+        self._headers()  # Check credentials without exposing them.
+        request = urllib.request.Request(f"{self.base_url.rstrip('/')}/models", method="GET")
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                models = json.loads(response.read().decode("utf-8"))["data"]
+            model = next(m for m in models if m.get("id") == self.model)
+            context = model["context_length"]
+            if type(context) is not int or not 0 < context <= 2_000_000:
+                raise ValueError("unsupported context window")
+        except (OSError, ValueError, KeyError, StopIteration, TypeError) as exc:
+            raise AdapterError("cannot verify exact model context window for local reservation") from exc
+        # These ceilings are also transmitted on every request. No paid request
+        # may occur before this preflight. No search/audio/image/tool inputs exist.
+        self.price_ceiling = {"prompt": 2.0, "completion": 10.0, "request": 0.0}
+        self.reservation_usd = 2 * (context * 2.0 + self.max_output_tokens * 10.0) / 1_000_000
+        self.local_budget_metadata = {
+            "mode": "local_reservation", "context_window_tokens": context,
+            "per_request_reservation_usd": self.reservation_usd,
+            "max_price": self.price_ceiling, "ledger": self.ledger.snapshot(),
+            "scope": "this shared ledger only; account settings unchanged",
+        }
+        return self.local_budget_metadata
 
     def _headers(self) -> dict[str, str]:
         if not self.api_key:
@@ -101,6 +140,12 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         routing: dict[str, Any] = {"allow_fallbacks": False, "require_parameters": True}
         if self.provider:
             routing["only"] = [self.provider]
+        reservation = None
+        if self.ledger:
+            if self.local_budget_metadata is None:
+                raise AdapterError("local budget preflight required before inference")
+            routing["max_price"] = self.price_ceiling
+            reservation = self.ledger.reserve(self.reservation_usd, self.model)
         payload = {
             "model": self.model,
             "messages": [
@@ -116,20 +161,44 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         try:
             data = self._post("chat/completions", payload, self._headers())
         except AdapterError as exc:
+            if reservation:
+                self.ledger.settle(reservation, None)
             message = str(exc).replace(self.api_key, "[REDACTED]") if self.api_key else str(exc)
             raise AdapterError(message) from None
         if data.get("error"):
+            if reservation:
+                self.ledger.settle(reservation, None)
             # Error metadata may echo request details; do not persist it blindly.
             raise AdapterError("OpenRouter returned an error envelope; inspect provider dashboard")
         choices = data.get("choices")
         if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            if reservation:
+                self.ledger.settle(reservation, None)
             raise AdapterError("OpenRouter response has no choices (cost may be unknown)")
         choice = choices[0]
         message = choice.get("message", {})
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str):
+            if reservation:
+                self.ledger.settle(reservation, None)
             raise AdapterError("OpenRouter response has no text content (cost may be unknown)")
         usage = data.get("usage", {})
+        accounting_error = None
+        if reservation:
+            debit = None
+            if isinstance(usage, dict) and _finite_number(usage.get("cost")) and usage["cost"] >= 0:
+                details = usage.get("cost_details") or {}
+                upstream = details.get("upstream_inference_cost") if isinstance(details, dict) else None
+                # This may double-count upstream fees; conservative accounting is
+                # intentional. Missing BYOK upstream cost remains unknown.
+                if usage.get("is_byok") is not True or _finite_number(upstream):
+                    debit = usage["cost"] + (upstream if _finite_number(upstream) and upstream >= 0 else 0)
+            try:
+                self.ledger.settle(reservation, debit)
+            except BudgetError as exc:
+                accounting_error = str(exc)
+            if debit is None:
+                accounting_error = "missing cost breakdown; local ledger blocks subsequent calls"
         return AdapterResult(
             text=content,
             provider_request_id=data.get("id") if isinstance(data.get("id"), str) else None,
@@ -143,6 +212,8 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
                 "temperature": self.temperature,
                 "max_output_tokens": self.max_output_tokens,
                 "routing": routing,
+                "budget_reservation_id": reservation,
+                "budget_accounting_error": accounting_error,
             },
         )
 

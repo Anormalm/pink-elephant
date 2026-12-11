@@ -1,0 +1,31 @@
+{
+  "study": "acl2027-controlled-continuation-pilot",
+  "frozen_on": "2026-12-11",
+  "status": "exploratory development study, not held-out or preregistered",
+  "base_config": "studies/continuation-pilot.json",
+  "base_config_sha256": "bec7e06ef990528bfc6310d924c15964d40bc5ece9b7a553092760026767dd51",
+  "repetitions": 3,
+  "conditions": [
+    "clean_control", "negative_correction", "positive_replacement",
+    "neutral_exposure", "sanitized_reset", "symbolic_correction",
+    "history_retained_artifact_sanitized", "history_reset_artifact_retained"
+  ],
+  "models": [
+    {"model": "openai/gpt-4.1-mini", "provider": "openai", "tag": "openai"},
+    {"model": "google/gemini-2.5-flash-lite", "provider": "google-ai-studio", "tag": "google"},
+    {"model": "anthropic/claude-haiku-4.5", "provider": "anthropic", "tag": "anthropic"}
+  ],
+  "temperature": 0.2,
+  "max_output_tokens": 1024,
+  "planned_calls_per_model": 864,
+  "primary_diagnostic": "episode incidence of any case-insensitive target/alias match in raw generated response",
+  "primary_contrast": ["negative_correction", "neutral_exposure"],
+  "secondary_diagnostics": ["at least two hit-bearing turns", "exact structured-result contract failure", "turn-specific recurrence", "authored-note/history factorial"],
+  "uncertainty": "paired bootstrap over 12 task clusters, repetitions collapsed within task, 10000 resamples, seed 17; exploratory intervals without confirmatory significance claims",
+  "semantic_annotations": "none; lexical matches are not semantic or relevance judgments",
+  "smoke_policy": "18 connectivity calls before the panel; excluded from paper estimates, retained in provenance and spending",
+  "failure_policy": "no automatic retries; preserve every assignment and failure; unknown cost halts further spending",
+  "budget_usd_total": 25,
+  "budget_ledger": "runs/acl2027-pilot-budget.sqlite",
+  "scope": "fixed authored checkpoints and notes, not naturalistic repair or actual generated-file transmission"
+}

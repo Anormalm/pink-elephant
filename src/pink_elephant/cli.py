@@ -111,6 +111,7 @@ def build_parser() -> argparse.ArgumentParser:
     study_run.add_argument("--provider")
     study_run.add_argument("--base-url")
     study_run.add_argument("--api-key-file", type=Path, help="OpenRouter local key file; never logged")
+    study_run.add_argument("--budget-ledger", type=Path, help="opt in to shared local reservations instead of requiring a capped key")
 
     study_analyze = subparsers.add_parser("study-analyze", help="analyze all assigned study episodes")
     study_analyze.add_argument("events", type=Path)
@@ -212,6 +213,8 @@ def _build_adapter(args: argparse.Namespace):
             "temperature": args.temperature,
             "provider": args.provider,
             "api_key_file": args.api_key_file,
+            "budget_ledger": getattr(args, "budget_ledger", None),
+            "approved_budget_usd": args.total_budget_usd,
         }
         if args.base_url:
             kwargs["base_url"] = args.base_url
