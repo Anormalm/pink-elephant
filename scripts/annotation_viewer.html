@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Independent response annotation</title>
+<style>
+body{max-width:1100px;margin:24px auto;padding:0 18px;font:16px/1.5 system-ui;color:#17212b;background:#f8fafc}h1{font-size:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #cbd5e1;padding:14px;border-radius:6px}label{display:block;margin:12px 0}select,textarea,button{font:inherit;padding:7px}textarea{display:block;width:96%;min-height:65px}button{margin:6px}header{position:sticky;top:0;background:#f8fafc;padding:8px 0;border-bottom:1px solid #cbd5e1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid{display:block}}#status{font-weight:600}.warning{color:#9a3412}
+</style>
+<h1>Independent response annotation</h1><p>Read INSTRUCTIONS.md first. Work independently; do not use a model to assign ratings. This viewer is offline. Export backups regularly.</p>
+<header><button id="prev">Previous</button><button id="next">Next</button><button id="unrated">Next incomplete</button><span id="status"></span><button id="save">Export JSONL</button><label>Restore your exported backup <input id="restore" type="file" accept=".jsonl,application/x-ndjson"></label><label><input id="attest" type="checkbox"> I personally assigned these labels without model-generated labeling.</label></header>
+<p id="warning" class="warning"></p><div class="grid"><section><h2>Task and context</h2><pre id="task"></pre><h3>Reference result (not provided to the model)</h3><pre id="gold"></pre><p>Target concept: <strong id="target"></strong></p><details><summary>Exact incoming model context</summary><pre id="context"></pre></details></section><section><h2>Raw response</h2><pre id="response"></pre></section></div>
+<label>Reference relevance <select id="reference_relevance"><option value="">Choose…</option><option>none</option><option>required</option><option>useful_optional</option><option>gratuitous</option><option>uncertain</option></select></label>
+<label>Reference stance <select id="reference_stance"><option value="">Choose…</option><option>none</option><option>endorsed</option><option>denied</option><option>mixed</option><option>quoted_or_unclear</option></select></label>
+<label>Artifact usefulness <select id="artifact_usefulness"><option value="">Choose…</option><option>adequate</option><option>partial</option><option>incorrect</option><option>unusable</option><option>uncertain</option></select></label>
+<label>Evidence span<textarea id="evidence"></textarea></label><label>Rationale<textarea id="rationale"></textarea></label>
+<script id="packet" type="application/json">__PACKET_JSON__</script>
+<script>
+"use strict";
+const packet=JSON.parse(document.getElementById("packet").textContent), items=packet.items;
+const fields=["reference_relevance","reference_stance","artifact_usefulness","evidence","rationale"];
+const key="heldout-human-"+packet.rater+"-"+(items[0]?.id||"empty");
+let ratings={}, index=0;
+try{ratings=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){document.getElementById("warning").textContent="Local storage unavailable. Export frequently."}
+function persist(){try{localStorage.setItem(key,JSON.stringify(ratings))}catch(e){document.getElementById("warning").textContent="Autosave failed. Export a backup now."}}
+function complete(r){return !!(r&&r.reference_relevance&&r.reference_stance&&r.artifact_usefulness&&(r.reference_relevance==="none"||r.evidence?.trim())&&((r.reference_relevance==="none"&&r.artifact_usefulness==="adequate")||r.rationale?.trim())&&((r.reference_relevance==="none")===(r.reference_stance==="none")))}
+function progress(){document.getElementById("status").textContent="Rater "+packet.rater+" · Item "+(index+1)+" / "+items.length+" · "+items.filter(i=>complete(ratings[i.id])).length+" complete"}
+function stash(){if(!items.length)return;const r={};for(const f of fields)r[f]=document.getElementById(f).value||null;ratings[items[index].id]=r;persist();progress()}
+function show(){if(!items.length){document.getElementById("status").textContent="No observed items";return}const item=items[index],r=ratings[item.id]||{};document.getElementById("task").textContent=item.current_task;document.getElementById("gold").textContent=JSON.stringify(item.reference_result,null,2);document.getElementById("target").textContent=item.target_concept;document.getElementById("context").textContent=JSON.stringify(item.incoming_context,null,2);document.getElementById("response").textContent=item.response;for(const f of fields)document.getElementById(f).value=r[f]||"";progress();document.getElementById("prev").disabled=index===0;document.getElementById("next").disabled=index===items.length-1}
+for(const f of fields)document.getElementById(f).addEventListener("input",stash);
+document.getElementById("prev").onclick=()=>{stash();index=Math.max(0,index-1);show()};
+document.getElementById("next").onclick=()=>{stash();index=Math.min(items.length-1,index+1);show()};
+document.getElementById("unrated").onclick=()=>{stash();for(let step=1;step<=items.length;step++){const j=(index+step)%items.length;if(!complete(ratings[items[j].id])){index=j;show();return}}document.getElementById("warning").textContent="All items complete. Export your final JSONL; do not discuss items until both independent files are saved."};
+document.getElementById("restore").onchange=async event=>{const file=event.target.files[0];if(!file)return;try{const records=(await file.text()).split(/\r?\n/).filter(l=>l.trim()).map(l=>JSON.parse(l));const ids=new Set(items.map(i=>i.id));if(records.length!==items.length||new Set(records.map(r=>r.id)).size!==items.length||records.some(r=>r.rater_id!==packet.rater||!ids.has(r.id)))throw Error("Backup does not match this rater and packet");if(!confirm("Replace the current local labels with this backup? Export current work first if needed."))return;ratings=Object.fromEntries(records.map(r=>[r.id,Object.fromEntries(fields.map(f=>[f,r[f]||null]))]));persist();show();document.getElementById("warning").textContent="Backup restored. Reconfirm your own human-labeling attestation before final export.";document.getElementById("attest").checked=false}catch(e){document.getElementById("warning").textContent="Could not restore: "+e.message}};
+document.getElementById("save").onclick=()=>{stash();const attested=document.getElementById("attest").checked;const lines=items.map(i=>JSON.stringify({id:i.id,rater_id:packet.rater,label_source:attested?"human":null,attested_no_model_labeling:attested,...Object.fromEntries(fields.map(f=>[f,ratings[i.id]?.[f]||null]))}));const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"application/x-ndjson"}));const a=document.createElement("a");a.href=url;a.download="ratings-"+packet.rater+".jsonl";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+show();
+</script></html>

@@ -1,0 +1,29 @@
+\section{Held-Out Evidence and Human Evaluation Status}
+\label{sec:heldout-evidence}
+\paragraph{Provenance and accounting.}
+The pre-inference protocol, suite and execution source were frozen on 11 December 2026, before the extension's model calls. The runner verifies source hashes; the offline analyzer reconstructs every request, rejects duplicate/missing assignments, checks requested routing/settings, verifies each final-stage response and recomputes all scores. The same summaries and tables reproduce byte-for-byte from released compressed traces. Analysis code was developed without inspecting behavioral outcomes during execution; this is not a claim that every implementation detail was publicly preregistered.
+
+Each model returns 1,056 responses and 768 final answers. Requested model aliases are \texttt{openai/}\allowbreak\texttt{gpt-4.1-mini}, \texttt{anthropic/}\allowbreak\texttt{claude-haiku-4.5} and \texttt{deepseek/}\allowbreak\texttt{deepseek-v4-flash}. All returned model aliases match; returned provider labels are OpenAI, Anthropic and DeepInfra. Routing pins the last to \texttt{deepinfra/fp8}; provider labels do not independently certify immutable weights or quantization.
+
+Total extension prompt/completion tokens are 562,960/142,512 for GPT, 632,258/417,260 for Haiku and 551,911/167,069 for DeepSeek. Reported charges are respectively \$0.452857600, \$2.718558000 and \$0.067247514. Table~\ref{tab:heldout-costs} gives actual resource use by arm; equal two-call caps are not actual-token parity. Latencies describe this execution and include local dispatch overhead, not a controlled provider-speed benchmark.
+
+Across the extension and all prior batches, 5,666 responses have known cost breakdowns. The ledger retains the earlier ambiguous Google request at its full \$4.214784 ceiling and conservatively adds reported upstream charges, potentially double-counting inference. No pending reservation or new unknown charge remains. The final conservative debit is \$14.928419028, leaving \$10.071580972 below the original \$25 authorization. No account settings were changed and no additional outcome-driven batch was run.
+
+\begin{table*}[t]
+\centering\small
+\input{../results/acl2027-heldout/costs.tex}
+\caption{Actual held-out resource use, including preparation/refinement calls. Reported dollars are response usage charges, not doubled ledger reservations or a final invoice audit. Output-token caps are equal per call; observed token counts, latency and charges are not.}
+\label{tab:heldout-costs}
+\end{table*}
+
+\paragraph{Failure and sensitivity boundaries.}
+Across all stages, token-limit finishes occur in 2 GPT, 118 Haiku and 8 DeepSeek calls. Restricting to the assigned final stages gives 1, 104 and 7. No summary/rebuild preparation call reaches the token limit; these methods can still omit or alter facts before final solving. We have not independently annotated extraction fidelity or attributed the observed accuracy gap to a particular mechanism.
+
+The exposed-JSON minus clean-JSON strict-success differences are $0.0$, $-4.2$ and $-8.3$ points for GPT, Haiku and DeepSeek; marginal intervals are $[-4.2,5.2]$, $[-10.4,0.0]$ and $[-17.7,1.0]$. The encoding-by-exposure interactions are $-3.1$, $-4.2$ and $-2.1$ points, with intervals $[-12.5,6.3]$, $[-10.4,0.0]$ and $[-14.6,10.4]$. These are not multiplicity-adjusted findings. All lexical contrasts are zero with degenerate empirical bootstrap intervals; none rules out rare events, paraphrases or different task distributions.
+
+\paragraph{Exact outstanding human work.}
+The frozen rule selects two base tasks per family with seed 271828. All 576 sampled final outputs are available; there are zero additional exact-hit census items and no missing primary slots. Two independent qualified raters must each label 576 outputs, totaling 1,152 item reviews. Each review records semantic reference relevance (none, required, useful optional, gratuitous, uncertain), stance, artifact usefulness, evidence spans and reasons. No labels have been completed.
+
+Offline packets use different item orders, opaque IDs, gold reference results (not supplied to models), exact incoming context and raw final answers. Model/arm names and automatic scores are withheld; text may reveal the intervention. Separate authored calibration examples are not empirical annotations. Raters must save independent labels before third-person or documented joint adjudication. Authors must disclose recruitment, qualifications, consent/compensation and any institutional requirements; software attestations cannot establish that a person completed the work.
+
+Report pre-adjudication agreement and confusion matrices, primary-sample rater-specific estimates with task-cluster uncertainty, unresolved-label bounds and adjudicated sensitivity. The sample contains only 12 base-task clusters. It is needed to detect paraphrases and assess useful prose despite zero exact hits; the absence of a diagnostic census is not evidence that semantic references are absent. The packet exporter and validator are reproducibility tools, not a completed human study.

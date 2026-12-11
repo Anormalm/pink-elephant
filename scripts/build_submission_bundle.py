@@ -39,8 +39,10 @@ def main():
     if not all(path.is_file() for path in required):
         raise ValueError("completed results and compiled manuscript are required")
     code_files = sorted(
-        [*Path("src").rglob("*.py"), *Path("tests").glob("*.py"),
-         *Path("scripts").glob("*.py"), *Path("studies").glob("*.json"),
+        [*Path("src").rglob("*.py"), *Path("tests").glob("*.py"), *Path("tests").glob("*.cjs"),
+         *Path("scripts").glob("*.py"), *Path("scripts").glob("*.html"), *Path("studies").glob("*.json"),
+         Path("studies/HELDOUT.md"), Path("studies/ANNOTATION_TRAINING.md"),
+         Path("paper/HUMAN_ANNOTATION.md"),
          *Path("examples").glob("*.json"), Path("MANIFEST.in")]
     )
     with ZipFile(args.output / "acl2027-anonymous-code.zip", "x") as archive:
@@ -63,7 +65,8 @@ def main():
                  Path("paper/acl.sty"), Path("paper/acl_natbib.bst"),
                  *Path("results/acl2027").glob("*.tex"),
                  Path("results/acl2027-format-ablation/table.tex"),
-                 *Path("results/acl2027-review-audit").glob("*.tex")]
+                 *Path("results/acl2027-review-audit").glob("*.tex"),
+                 *Path("results/acl2027-heldout").glob("*.tex")]
         for path in sorted(files):
             add_file(archive, path.as_posix(), path.read_bytes())
     print(f"Created three separate archives in {args.output}")

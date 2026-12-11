@@ -35,3 +35,26 @@ jobs:
           pink-elephant study-run studies/continuation-pilot.json
           --adapter echo --task status-project-slate --max-calls 18
           --output-dir runs/ci-study
+
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: python -m pip install -e . ruff==0.16.4
+      - name: Lint source and analysis tools
+        run: ruff check .
+      - name: Reproduce held-out evidence without inference
+        run: |
+          python -m scripts.analyze_heldout results/acl2027-heldout/openai.events.jsonl.gz results/acl2027-heldout/anthropic.events.jsonl.gz results/acl2027-heldout/deepseek.events.jsonl.gz --output runs/reproduced-heldout
+          cmp results/acl2027-heldout/summary.json runs/reproduced-heldout/summary.json
+          cmp results/acl2027-heldout/outcomes.tex runs/reproduced-heldout/outcomes.tex
+          cmp results/acl2027-heldout/contrasts.tex runs/reproduced-heldout/contrasts.tex
+          cmp results/acl2027-heldout/costs.tex runs/reproduced-heldout/costs.tex
+      - name: Export blank human packets and test viewer
+        run: |
+          python -m scripts.export_heldout_annotations --output runs/human-packets
+          node tests/annotation_viewer.cjs

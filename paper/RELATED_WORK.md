@@ -4,6 +4,38 @@ Checked through **11 December 2026** (original review 4 December; targeted updat
 
 ## 11 December update
 
+### Held-out baseline implementation map
+
+The budget-constrained extension freezes a common 48-task/96-case suite before new
+inference. It compares full context, reset, faithful condensation, user-only
+specification rebuilding, and full-history refinement. The last three use two calls
+with equal output caps; their actual tokens, dollars and information differ. A
+clean/exposed × plain/JSON example factorial matches the example's facts and roles,
+not token length or presence/absence.
+
+- **AC3-inspired reconstruction:** the source's user-only specification extraction
+  motivates the rebuilding prompt. AC3's analyzer, retention of aligned assistant
+  outputs and gating are omitted. This is a minimal adaptation, not AC3 reproduced.
+- **Faithful condensation:** a competing two-call context-compression baseline that
+  retains assertions and their attribution/status rather than silently adjudicating
+  them. The final solver sees only that generated context and a shared example.
+- **Self-Refine-inspired recheck:** a second solve/check call retains full history
+  and the draft. It does not implement the published separate feedback/refinement
+  procedure or repeated iterations. Call it generic refinement, not Self-Refine's
+  published system performance.
+- **Still not implemented:** DPF training, AloLab optimization, schema enforcement,
+  decoupled generation, original AC3/Self-Refine pipelines and external benchmark
+  transfer. The manuscript's ten-work comparison must retain these distinctions.
+
+The relevant primary sources are [AC3](https://arxiv.org/html/2611.00518v1) and
+[Self-Refine](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html).
+AC3's selected specification-construction and comparator sections were inspected
+when defining the adaptation. A subsequent fidelity check of Self-Refine's Algorithm
+1 and generic-feedback ablation confirms that our two-call recheck omits the separate
+feedback-generation step; the published method must not be used as its result label.
+No cross-paper score ranking is valid without a common
+protocol. The earlier review below describes the pre-extension state.
+
 ### Skeptical-review extension: the missing structured-output literature
 
 The earlier search was too concentrated on persistence/forgetting. It missed work directly overlapping the eventual formatting result. The review now checks primary records and selected methods/results sections for the following:

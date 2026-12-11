@@ -1,6 +1,10 @@
 # ACL 2027 submission handoff
 
-**Status after skeptical review: not final / not scientifically submission-ready.** See [ACL_REVIEW.md](ACL_REVIEW.md) for the reject-level weaknesses, completed offline repairs, and evidence required before another readiness decision. A completed package, anonymity pass, or green CI is not an acceptance-readiness assessment.
+**Status after held-out extension: not final / not yet ACL-main-ready.** The 3,168-call
+held-out panel and matched-assignment baselines are complete; independent semantic
+and prose-utility annotation remains absent. See [ACL_REVIEW.md](ACL_REVIEW.md) for
+what the new evidence fixes and what it does not. A completed package, anonymity
+pass, or green CI is not an acceptance-readiness assessment.
 
 Target: **ACL 2027 main-conference short paper**, submitted through the January 2027 ARR cycle. This choice reflects the narrow controlled-pilot contribution; it is not an acceptance prediction. A long-paper main-track claim would require substantially broader evidence.
 
@@ -15,6 +19,27 @@ Official requirements checked 11 December 2026:
 - Choose and verify any code/data reuse license before making an open-licensing claim; this work does not assign one on the author's behalf.
 
 ## Scientific scope to preserve during final author review
+
+The extension has 48 base tasks in six families, two target variants, eight arms and
+three economical configurations. All 2,304 finals have zero exact target hits, while
+strict success and parser-conditioned content outcomes vary. DeepSeek's primary
+encoding gain disappears after the frozen fence normalization; specification rebuilding
+does not dominate equal-call refinement. Do not market these findings as semantic
+forgetting or superiority over the full published AC3/Self-Refine systems.
+
+The sampling rule and seed were frozen before new inference; analysis software was
+developed before behavioral inspection, and outputs were inspected only after all
+three terminal logs. This is not an external benchmark or a public preregistration.
+The tested output cap and incomplete parsing materially affect interpretation.
+
+**Exact outstanding annotation:** two independent qualified raters must each review
+576 outputs (1,152 item reviews). There are no extra hit-census items or missing slots.
+Each person records relevance, stance, artifact usefulness and required evidence/reasons.
+Save independent files, measure agreement, then adjudicate disagreements; do not invent
+completed labels. See [HUMAN_ANNOTATION.md](HUMAN_ANNOTATION.md) for the handoff, validation
+command, sampling caveats and human recruitment/consent/compensation responsibilities.
+
+### Earlier pilot scope (not changed by the extension)
 
 The panel is an exploratory development study of 12 authored task/target pairs. Three repetitions and three probes do not increase the number of independent task clusters. The supplied correct answer makes the contract outcome a continuation/preservation check, not independent reasoning accuracy. Authored notes are repeated prompt material, not naturally generated artifacts. Exact lexical recurrence is not semantic fixation, irrelevance, or repair failure. The note itself emphasizes the target's absence, so repeating it can be contextually responsive.
 

@@ -1,0 +1,13 @@
+\begin{table*}[t]
+\centering\small
+\input{../results/acl2027-heldout/outcomes.tex}
+\caption{Held-out final answers: \textbf{strict success / fence-normalized success / exact target hits}, each out of 96. GPT is GPT-4.1 mini; DeepSeek is V4 Flash on DeepInfra FP8 with reasoning disabled. Nonempty artifacts are required, but their usefulness is not rated. Calls include preparation/refinement, not additional independent samples.}
+\label{tab:heldout-outcomes}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{../results/acl2027-heldout/contrasts.tex}
+\caption{Paired differences in strict success (percentage points), with marginal 95\% task-bootstrap intervals. Example format is exposed-JSON minus exposed-plain, the primary contrast. Other rows are secondary; three model estimates are not a pooled population claim. Degenerate intervals do not establish equivalence.}
+\label{tab:heldout-contrasts}
+\end{table*}

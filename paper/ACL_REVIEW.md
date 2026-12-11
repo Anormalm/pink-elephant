@@ -2,6 +2,73 @@
 
 Date: 11 December 2026. This is an internal adversarial review, not an external peer review or an acceptance prediction.
 
+## Update after the completed held-out extension
+
+**Recommendation remains: do not call this final or ACL-main-ready.** The evidence is
+materially stronger, but the narrow measurement contribution and missing human/external
+validation remain substantial weaknesses. The original review below is retained as a
+historical record, not a claim that the new experiments were never performed.
+
+### What is now fixed or substantially improved
+
+- A pre-inference frozen suite adds 48 genuinely new task instances in six new families,
+  two target variants, and no supplied gold answers. All 3,168 calls / 2,304 finals
+  completed across three model configurations, with raw request/response provenance.
+- Example encoding now holds unrelated-example facts and roles fixed. Full history,
+  reset, faithful condensation, user-only rebuilding and generic refinement share the
+  same assignments; the latter three have equal two-call/output caps. Costs and actual
+  tokens are reported, rather than calling them equal compute.
+- The primary comparison, unknown outcomes, task-cluster resampling, family exclusions
+  and annotation sampling rule were defined before outputs were inspected. The frozen
+  protocol was pushed before inference; the results are not a public preregistration.
+- Exact annotation packets and a validator exist: 576 outputs per rater, two independent
+  raters, 1,152 reviews, no extra hit-census cases. **Zero labels are complete.**
+- All 146 software tests and full-repository Ruff pass locally. The new summary and all
+  three result tables reproduce byte-for-byte from archived responses without inference.
+
+### What the actual evidence says
+
+All 2,304 finals have zero exact target hits, so this panel provides no observed lexical
+mitigation ranking. GPT, Haiku and DeepSeek have 336, 41 and 387 strict joint successes
+out of 768; these are not intrinsic reasoning-accuracy estimates. Content is unknown for
+31, 429 and 19 finals under the frozen parser, and final-stage token limits affect 1,
+104 and 7 outputs. Calling the unparsed answers wrong would overstate failure.
+
+DeepSeek's +10.4 pp strict example-encoding gain vanishes after fence normalization
+(52/96 in both exposed arms). Haiku's reset benefit changes from +12.5 pp strict to
+-8.3 pp normalized joint success. Its rebuild-over-summary strict benefit is entirely
+in object transfers and disappears when that family is omitted. DeepSeek rebuilding
+trails full-history refinement by 30.2 pp [-41.7, -18.8], consistently negative under
+family exclusion. No result licenses a claim that rebuilding generally helps or that
+the full published systems were beaten.
+
+### Remaining reject-level concerns and exact next evidence
+
+1. **Semantic/utility validity:** complete the two independent human files and report
+   relevance, usefulness, agreement, uncertainty and adjudication. Zero exact hits do
+   not exclude paraphrases or establish useful output. The sample contains 12 base-task
+   clusters, not 576 independent tasks. See [the handoff](HUMAN_ANNOTATION.md).
+2. **Novelty and baseline fidelity:** the central lexical/semantic and format/content
+   distinctions are established. The extension is a small, reproducible case study,
+   not a new mechanism. The AC3-inspired rebuild omits its analyzer/retention/gating;
+   generic refinement omits Self-Refine's separate feedback procedure. Full-system
+   reproductions, schema enforcement and tuned/decoupled-generation baselines remain absent.
+3. **External validity:** no public-benchmark transfer, naturalistic repair, actual
+   generated-memory transmission, or live coding-agent result exists. The latest user
+   task is always self-contained and explicitly outranks prior assistant claims; real
+   referential work can require assistant-side state. The 768-token cap particularly
+   limits Haiku, so model-capability comparisons would be misleading.
+4. **Original hypothesis:** this extension tests format/context policies, not a new
+   negative-versus-neutral wording contrast. It does not repair the pilot's sparse,
+   family-sensitive evidence about correction wording.
+
+The original $25 total budget was respected. New reported charges are $3.238663114;
+all-stage known charges are $5.356817514 and the conservative ledger debit is
+$14.928419028, including the old ambiguous ceiling. No further paid batch was selected
+after seeing these outcomes. Human annotation alone is not an acceptance guarantee.
+
+## Original pre-extension review (historical)
+
 ## Recommendation: reject in the current form
 
 The topic is clearly NLP. Venue fit is not the obstacle. The current evidence does not yet justify calling this an ACL-main-ready empirical submission, including as a short paper. The earlier “final” designation described a finished software/document package, not adequate scientific validation; it was premature as a submission-readiness claim.

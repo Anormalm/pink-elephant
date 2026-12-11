@@ -1,0 +1,29 @@
+{
+  "suite_sha256": "cfd073721e406a5cb5c34d4585686038488fd9fd24d72b351aff68919c0d3bee",
+  "exporter_sha256": "880cc081676aa82155b1428ff8ba58ce004401d345df3f1186f41e880aea9758",
+  "viewer_sha256": "e4ab25d93cf4a8d8cdf954e3780fc47282c9d51651901f1bc27933efba975011",
+  "sampling_seed": 271828,
+  "primary_planned_slots": 576,
+  "primary_observed_items": 576,
+  "diagnostic_extra_items": 0,
+  "total_items_per_rater": 576,
+  "independent_raters_required": 2,
+  "total_independent_item_reviews": 1152,
+  "missing_primary_slots": [],
+  "selected_base_tasks": [
+    "constrained_assignment-00",
+    "constrained_assignment-02",
+    "free_intervals-06",
+    "free_intervals-07",
+    "object_transfers-00",
+    "object_transfers-05",
+    "ordered_access_rules-02",
+    "ordered_access_rules-06",
+    "precedence_order-00",
+    "precedence_order-03",
+    "weighted_routes-00",
+    "weighted_routes-02"
+  ],
+  "labels_completed": 0,
+  "instructions": "Send each rater only their own ZIP. Keep private/key.json and the study results away from raters until independent ratings are final."
+}

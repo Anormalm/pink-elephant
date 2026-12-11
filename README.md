@@ -37,9 +37,55 @@ No human semantic annotations are available.
 **Research status: not yet ACL-main-ready.** The [skeptical review and revision record](paper/ACL_REVIEW.md)
 identifies remaining scientific blockers. The revised manuscript is a measurement case study,
 not a state-of-the-art mitigation result. Formatting the PDF and passing CI do not resolve
-limited task coverage, missing semantic labels, confounded examples, or absent competitive baselines.
+limited external coverage, missing semantic labels, or the gap between inspired baselines and
+full published-system reproductions. The held-out extension below addresses matched examples
+and independent task solving, but does not establish a SOTA mitigation.
 
 ## Empirical release
+
+The completed [held-out extension](results/acl2027-heldout/summary.json) adds **3,168 calls
+and 2,304 final answers** across GPT-4.1 mini, Haiku 4.5 and DeepSeek V4 Flash (DeepInfra
+FP8, reasoning disabled). Forty-eight new task instances in six new families require
+solving without seeing the answer; two target variants and eight matched-assignment
+arms cover example encoding, reset, condensation, rebuilding and refinement. The
+[protocol](studies/HELDOUT.md) was frozen and pushed before inference. All assignments
+completed without retries, missing finals or additional outcome-driven experiments.
+
+- Every final answer has **zero exact target hits**. This is not semantic forgetting;
+  contract/content failures remain substantial.
+- The exposed JSON-minus-plain strict-success differences are -7.3 pp (GPT), 0.0 pp
+  (Haiku) and +10.4 pp (DeepSeek). DeepSeek's two arms both have 52/96 successes after
+  the frozen boundary-fence normalization.
+- DeepSeek specification rebuilding achieves 38/96 strict successes versus 67/96 for
+  equal-call full-history refinement: -30.2 pp, with marginal task-bootstrap interval
+  [-41.7, -18.8]. This compares documented minimal adaptations, not AC3 or Self-Refine
+  reproduced. Haiku's strict reset advantage reverses on normalized joint success.
+- Content remains unknown under the fixed parser for 31 GPT, 429 Haiku and 19 DeepSeek
+  finals. Extra prose and token truncation are retained, not silently repaired or
+  mislabeled as known-wrong content. Results are conditional on the 768-token cap.
+
+New reported charges are **$3.238663114**. All project stages total **$5.356817514** in
+known reported charges and **$14.928419028** in conservative ledger debit, including
+the earlier ambiguous request's full ceiling and potentially doubled upstream fees.
+The original $25 total cap was respected; there are no pending reservations.
+
+**Human work still required:** two independent raters, **576 outputs each / 1,152 item
+reviews**, with relevance, stance, artifact usefulness, evidence and rationale, followed
+by disagreement adjudication. No human labels exist. See the exact
+[annotation handoff](paper/HUMAN_ANNOTATION.md). Blank offline packets can be generated
+with `python -m scripts.export_heldout_annotations --output runs/human-packets`.
+
+Reproduce without API access:
+
+```bash
+python -m scripts.analyze_heldout \
+  results/acl2027-heldout/openai.events.jsonl.gz \
+  results/acl2027-heldout/anthropic.events.jsonl.gz \
+  results/acl2027-heldout/deepseek.events.jsonl.gz \
+  --output runs/reproduced-heldout
+```
+
+### Earlier development evidence (preserved separately)
 
 The completed [ACL 2027 primary panel](results/acl2027/summary.json) contains 1,728 responses from GPT-4.1 mini and Claude Haiku 4.5. GPT has no exact target matches; Haiku has matches in 16/288 episodes. The negative-versus-neutral contrast does not show increased recurrence. These are lexical results, not semantic-irrelevance labels.
 

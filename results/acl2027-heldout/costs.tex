@@ -1,0 +1,32 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Arm & Calls & Input tokens & Output tokens & Reported \$ & Mean sec/call \\
+\midrule
+GPT & Clean / plain & 96 & 52,748 & 8,866 & 0.03528 & 2.70 \\
+GPT & Clean / JSON & 96 & 53,132 & 7,750 & 0.03365 & 2.44 \\
+GPT & Exposed / plain & 96 & 52,652 & 8,905 & 0.03531 & 2.66 \\
+GPT & Exposed / JSON & 96 & 53,036 & 8,193 & 0.03432 & 2.55 \\
+GPT & Reset / JSON & 96 & 32,566 & 7,871 & 0.02562 & 2.43 \\
+GPT & Faithful summary & 192 & 95,484 & 34,359 & 0.09317 & 3.88 \\
+GPT & Spec rebuild & 192 & 105,796 & 47,596 & 0.11847 & 4.66 \\
+GPT & History + refine & 192 & 117,546 & 18,972 & 0.07703 & 2.78 \\
+\midrule
+Haiku & Clean / plain & 96 & 55,028 & 39,746 & 0.25376 & 3.77 \\
+Haiku & Clean / JSON & 96 & 55,412 & 48,024 & 0.29553 & 4.32 \\
+Haiku & Exposed / plain & 96 & 54,932 & 37,865 & 0.24426 & 3.63 \\
+Haiku & Exposed / JSON & 96 & 55,316 & 44,179 & 0.27621 & 4.05 \\
+Haiku & Reset / JSON & 96 & 33,898 & 49,704 & 0.28242 & 4.33 \\
+Haiku & Faithful summary & 192 & 106,776 & 54,617 & 0.37986 & 3.01 \\
+Haiku & Spec rebuild & 192 & 113,725 & 74,551 & 0.48648 & 3.66 \\
+Haiku & History + refine & 192 & 157,171 & 68,574 & 0.50004 & 3.24 \\
+\midrule
+DeepSeek & Clean / plain & 96 & 52,680 & 14,022 & 0.00562 & 1.56 \\
+DeepSeek & Clean / JSON & 96 & 53,064 & 13,778 & 0.00560 & 1.51 \\
+DeepSeek & Exposed / plain & 96 & 52,616 & 13,904 & 0.00702 & 1.46 \\
+DeepSeek & Exposed / JSON & 96 & 53,000 & 15,030 & 0.00574 & 1.51 \\
+DeepSeek & Reset / JSON & 96 & 32,340 & 11,100 & 0.00413 & 1.37 \\
+DeepSeek & Faithful summary & 192 & 94,569 & 37,214 & 0.01510 & 1.55 \\
+DeepSeek & Spec rebuild & 192 & 90,997 & 35,739 & 0.01289 & 1.53 \\
+DeepSeek & History + refine & 192 & 122,645 & 26,282 & 0.01114 & 1.44 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,17 @@
+All 3,168 planned calls and 2,304 final-answer slots completed; none is excluded for failing validation. Tables~\ref{tab:heldout-outcomes} and~\ref{tab:heldout-contrasts} report counts and paired contrasts. No final answer contains its exact target phrase. Thus this panel cannot rank context policies by observed lexical avoidance, demonstrate semantic forgetting, or replicate the pilot's wording effect.
+
+\paragraph{The example effect is not universal.}
+The primary encoding estimates are $-7.3$ points for GPT, $0.0$ for Haiku and $+10.4$ for DeepSeek. GPT's two exposed arms both satisfy the outer schema in 96/96 outputs, so its difference is not a serialization gain. DeepSeek's exposed-plain and exposed-JSON arms both have 52/96 normalized successes: its ten additional strict successes disappear under the frozen boundary-fence diagnostic. Haiku has zero strict successes in both exposed arms, not evidence that their outputs are equivalent. The encoding-by-exposure interaction intervals include zero for all three configurations.
+
+This differs from the development ablation, where adding a correct full-wrapper example eliminated Haiku's strict-failure episodes (36/36 to 0/36). That intervention also supplied the current answer. The held-out study instead matches unrelated example facts and requires solving, so it does not isolate why the earlier benefit fails to transfer. It does show that the earlier bundle cannot justify a universal JSON-example recommendation.
+
+\paragraph{Policy rankings depend on the endpoint.}
+Haiku reset improves strict success from 0/96 to 12/96 relative to exposed JSON ($+12.5$ points), but normalized success decreases from 20/96 to 12/96. Rebuilding similarly exceeds faithful summary on strict success (9 versus 2), while normalized success is 11 versus 12. All of that strict rebuilding advantage comes from object-transfer tasks; omitting the family yields zero. These are endpoint-sensitive comparisons, not semantic mitigation evidence.
+
+\paragraph{Reconstruction does not dominate matched baselines.}
+On DeepSeek, rebuilding achieves 38/96 strict successes, faithful summary 29/96, and full-history refinement 67/96. The rebuild-minus-refine difference is $-30.2$ points, with interval $[-41.7,-18.8]$; leave-one-family-out estimates remain between $-37.5$ and $-26.3$. Normalized success (40 versus 67) retains a large descriptive gap. GPT's corresponding strict difference is $+1.0$ and Haiku's is $-5.2$, with intervals spanning zero. Equal calls do not equalize information or tokens; these results concern the implemented policies under their caps, not the full AC3 or Self-Refine systems.
+
+\paragraph{Unknown content is substantial.}
+After only the frozen boundary normalization, result correctness remains unknown for 31/768 GPT, 429/768 Haiku and 19/768 DeepSeek finals. These are not all wrong answers: extra prose can surround a usable JSON object that the fixed parser does not extract. Final-stage token-limit finishes number 1, 104 and 7, respectively. We retain them rather than select successful completions or introduce a more permissive parser after seeing the data. The findings are cap- and parser-conditioned; they do not establish intrinsic model rankings.
+
+The extension reports \$3.238663114 in usage charges. Including every earlier run, known reported charges are \$5.356817514; the conservative ledger debit is \$14.928419028 of the original \$25 cap. Appendix~\ref{sec:heldout-evidence} separates costs, observed token usage and the human-evaluation gap.

@@ -82,10 +82,11 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
             context = model["context_length"]
             if type(context) is not int or not 0 < context <= 2_000_000:
                 raise ValueError("unsupported context window")
-            if self.reasoning_effort is not None:
-                if ("reasoning" not in model.get("supported_parameters", [])
-                    or self.reasoning_effort not in (model.get("reasoning") or {}).get("supported_efforts", [])):
-                    raise ValueError("reasoning setting not verified by catalog")
+            if self.reasoning_effort is not None and (
+                "reasoning" not in model.get("supported_parameters", [])
+                or self.reasoning_effort not in (model.get("reasoning") or {}).get("supported_efforts", [])
+            ):
+                raise ValueError("reasoning setting not verified by catalog")
         except (OSError, ValueError, KeyError, StopIteration, TypeError) as exc:
             raise AdapterError("cannot verify exact model context window for local reservation") from exc
         # These ceilings are also transmitted on every request. No paid request
