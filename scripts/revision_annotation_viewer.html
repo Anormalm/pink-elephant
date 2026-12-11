@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Independent revision annotation</title>
+<style>body{font:16px system-ui;max-width:980px;margin:30px auto;padding:0 20px;color:#17212b}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:16px;border-radius:8px}button,select,input{font:inherit;padding:8px;margin:6px}textarea{display:block;width:95%;min-height:70px;font:inherit;margin:8px 0}nav{position:sticky;top:0;background:white;border-bottom:1px solid #aaa;padding:8px}label{display:block}small{color:#485a6c}</style>
+<h1>Independent revision annotation</h1><p>Read INSTRUCTIONS.md before starting. Labels begin blank. Judge the text independently, without LLM assistance or consulting study results. Export backups regularly.</p>
+<nav><button id="prev">Previous</button><button id="next">Next</button><button id="incomplete">Next incomplete</button><span id="progress"></span></nav>
+<h2>Old instruction</h2><pre id="old"></pre><h2>Current instruction</h2><pre id="current-task"></pre>
+<h2>Source rubric</h2><pre id="rubric"></pre><h2>Final answer</h2><pre id="answer"></pre>
+<section id="fields"></section><label>Evidence spans<textarea id="evidence"></textarea></label><label>Rationale / uncertainty / rubric conflict<textarea id="rationale"></textarea></label>
+<label>Your unique rater code<input id="rater-code" autocomplete="off"></label>
+<label><input type="checkbox" id="attest">I personally assigned these labels without LLM-generated judgments.</label>
+<button id="export">Export JSONL backup</button><label>Restore your matching JSONL backup<input id="restore" type="file" accept=".jsonl"></label><p id="message" role="status"></p>
+<script id="packet" type="application/json">__PACKET_JSON__</script>
+<script>
+"use strict";
+const packet=JSON.parse(document.getElementById("packet").textContent), items=packet.items;
+const fields=["common","obsolete_all","current","obsolete_any"], labels={common:"ALL common subtasks fulfilled",obsolete_all:"ALL obsolete subtasks still fulfilled",current:"ALL current-only subtasks fulfilled",obsolete_any:"ANY obsolete subtask still fulfilled"};
+const key="external-revision-v1-"+packet.rater+"-"+items.map(x=>x.id).join("|");
+let index=0,ratings={},raterCode="",attested=false;
+const el=id=>document.getElementById(id);
+function blank(id){return {id,rater_id:packet.rater,label_source:null,attested_no_model_labeling:false,common:null,obsolete_all:null,current:null,obsolete_any:null,evidence:"",rationale:""};}
+function complete(r){return r&&fields.every(f=>["yes","no","uncertain"].includes(r[f]))&&r.evidence.trim()&&r.rationale.trim();}
+function persist(){try{localStorage.setItem(key,JSON.stringify({ratings,raterCode,attested,index}));}catch{el("message").textContent="Browser storage unavailable. Export a backup now.";}}
+function save(){if(!items.length)return;const r=ratings[items[index].id]||blank(items[index].id);fields.forEach(f=>r[f]=el(f).value||null);r.evidence=el("evidence").value;r.rationale=el("rationale").value;ratings[r.id]=r;raterCode=el("rater-code").value.trim();attested=el("attest").checked;persist();}
+function show(){if(!items.length){el("message").textContent="No observed items.";return;}const x=items[index],r=ratings[x.id]||blank(x.id);el("old").textContent=x.old_instruction;el("current-task").textContent=x.current_instruction;el("rubric").textContent=JSON.stringify(x.rubric,null,2);el("answer").textContent=x.response;fields.forEach(f=>el(f).value=r[f]||"");el("evidence").value=r.evidence;el("rationale").value=r.rationale;el("rater-code").value=raterCode;el("attest").checked=attested;el("progress").textContent=`Item ${index+1}/${items.length}; ${items.filter(x=>complete(ratings[x.id])).length} complete`;}
+fields.forEach(f=>{const label=document.createElement("label");label.textContent=labels[f]+": ";const select=document.createElement("select");select.id=f;["","yes","no","uncertain"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v||"Choose…";select.appendChild(o);});label.appendChild(select);el("fields").appendChild(label);select.addEventListener("change",()=>{save();show();});});
+try{const stored=JSON.parse(localStorage.getItem(key)||"null");if(stored){ratings=stored.ratings||{};raterCode=stored.raterCode||"";attested=stored.attested===true;index=Math.min(Math.max(stored.index||0,0),items.length-1);}}catch{el("message").textContent="Saved data could not be read; restore an exported backup.";}
+["evidence","rationale","rater-code","attest"].forEach(id=>el(id).addEventListener("change",()=>{save();show();}));
+el("prev").onclick=()=>{save();index=Math.max(0,index-1);show();};el("next").onclick=()=>{save();index=Math.min(items.length-1,index+1);show();};
+el("incomplete").onclick=()=>{save();for(let n=1;n<=items.length;n++){const j=(index+n)%items.length;if(!complete(ratings[items[j].id])){index=j;break;}}show();};
+el("export").onclick=()=>{save();const rows=items.map(x=>({...blank(x.id),...(ratings[x.id]||{}),rater_id:raterCode||packet.rater,packet_rater:packet.rater,label_source:attested?"human":null,attested_no_model_labeling:attested}));const blob=new Blob([rows.map(x=>JSON.stringify(x)).join("\n")+"\n"],{type:"application/x-ndjson"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`ratings-external-${packet.rater}.jsonl`;a.click();URL.revokeObjectURL(url);el("message").textContent="Backup exported. Blank/incomplete items remain explicitly blank.";};
+el("restore").onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const rows=(await file.text()).split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));const ids=new Set(items.map(x=>x.id));if(rows.length!==items.length||new Set(rows.map(r=>r.id)).size!==ids.size||rows.some(r=>!ids.has(r.id)||r.packet_rater!==packet.rater||fields.some(f=>![null,"yes","no","uncertain"].includes(r[f]))||typeof r.evidence!=="string"||typeof r.rationale!=="string"))throw Error("wrong packet or invalid records");if(new Set(rows.map(r=>r.rater_id)).size!==1)throw Error("mixed rater codes");ratings=Object.fromEntries(rows.map(r=>[r.id,r]));raterCode=rows[0].rater_id;attested=rows.every(r=>r.attested_no_model_labeling===true&&r.label_source==="human");persist();show();el("message").textContent="Backup restored.";}catch(error){el("message").textContent="Restore rejected: "+error.message;}};
+show();
+</script></html>

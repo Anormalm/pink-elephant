@@ -22,6 +22,8 @@ Self-Refine results. There is no claim that these are all current SOTA systems.
   instruction. Upstream `answer.py` reads `insert_conv`, which is absent in this
   source file; its separate `conversation` field is therefore not inserted here.
   This is a two-turn revision setting, not long-context ICF coverage.
+  We present raw old/new instructions with a grammatical helpful-assistant system
+  message, rather than copying the upstream generation wrapper and its typos.
 - No gold or rubric appears in generation. Every policy has a fresh client history
   and workspace. Prefix replay is deliberate; there is no cross-task state/memory.
 
@@ -85,6 +87,9 @@ independently authored. These model labels are **not human annotation**; report 
 judges separately and their disagreement, without majority-vote adjudication.
 Malformed judge output remains unknown. Rater metadata blinding cannot hide textual
 clues to intervention or model origin.
+The all-obsolete Boolean conjunction permits partial retention of obsolete subtasks;
+it is not a guarantee that every obsolete requirement is suppressed. Separate human
+validation should additionally label any-obsolete retention.
 
 Primary contrast: rebuild minus AC3 Reset math marker accuracy, separately by model.
 Secondary contrasts include rewrite, refinement, summary and full context; no
