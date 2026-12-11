@@ -38,6 +38,17 @@ class BudgetTests(unittest.TestCase):
                 ledger.settle(token, 0)
             ledger.reserve(24, "other-model")
 
+    def test_explicit_unknown_reconciliation_never_refunds_reservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = BudgetLedger(Path(tmp) / "ledger", 25)
+            token = ledger.reserve(4, "unavailable-route")
+            ledger.settle(token, None)
+            ledger.charge_unknown_at_ceiling(token)
+            self.assertEqual(ledger.snapshot()["charges"]["charged_ceiling"]["debit_usd"], 4)
+            ledger.reserve(21, "accessible-route")
+            with self.assertRaises(BudgetError):
+                ledger.reserve(0.01, "accessible-route")
+
     def test_unknown_and_excess_cost_stop_future_calls(self):
         for cost in (None, float("nan"), -1, True, 4):
             with self.subTest(cost=cost), tempfile.TemporaryDirectory() as tmp:

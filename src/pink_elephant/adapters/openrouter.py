@@ -163,7 +163,11 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         except AdapterError as exc:
             if reservation:
                 self.ledger.settle(reservation, None)
-            message = str(exc).replace(self.api_key, "[REDACTED]") if self.api_key else str(exc)
+            # HTTP envelopes can contain account identifiers and request data.
+            # Preserve the status, not the provider's unsanitized error body.
+            status = re.match(r"HTTP (\d{3})", str(exc))
+            message = (f"HTTP {status.group(1)} from OpenRouter; inspect private provider dashboard"
+                       if status else "OpenRouter request failed; cost may be unknown")
             raise AdapterError(message) from None
         if data.get("error"):
             if reservation:

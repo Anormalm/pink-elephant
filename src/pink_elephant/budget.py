@@ -69,3 +69,16 @@ class BudgetLedger:
         with self._connect() as db:
             rows = db.execute("SELECT status,COUNT(*),SUM(COALESCE(actual,reserved)) FROM charges GROUP BY status").fetchall()
         return {"limit_usd": self.limit_usd, "charges": {s: {"count": n, "debit_usd": c} for s, n, c in rows}}
+
+    def charge_unknown_at_ceiling(self, token: str) -> None:
+        """Keep the entire reserved upper bound; never refund an ambiguous call.
+
+        Explicit operator action only. This is not confirmation of a provider
+        invoice, and must not be used to retry a restricted/failed route.
+        """
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT status FROM charges WHERE id=?", (token,)).fetchone()
+            if row is None or row[0] != "unknown":
+                raise BudgetError("only an unknown reservation can be charged at its ceiling")
+            db.execute("UPDATE charges SET actual=MAX(COALESCE(actual,0),reserved),status='charged_ceiling' WHERE id=?", (token,))
