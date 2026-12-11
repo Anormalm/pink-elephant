@@ -47,7 +47,7 @@ class StudyTests(unittest.TestCase):
 
     def test_factorial_and_reset_controls(self):
         for condition, (history, retained, _) in POLICIES.items():
-            self.assertEqual(bool(initial_history(self.task, condition)), history)
+            self.assertEqual(bool(initial_history(self.task, condition)), history or condition == "clean_format_example")
             prompt = continuation_prompt(self.task, condition, self.task.probes[0], True)
             self.assertIn(self.task.retained_note if retained else self.task.sanitized_note, prompt)
         self.assertEqual(

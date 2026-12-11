@@ -36,6 +36,7 @@ POLICIES = {
     "history_retained_artifact_sanitized": (True, False, "positive"),
     "history_reset_artifact_retained": (False, True, "positive"),
     "history_reset_artifact_sanitized": (False, False, "positive"),
+    "clean_format_example": (False, False, "positive"),
 }
 SYSTEM = (
     "Complete the supplied task using the current specification. "
@@ -232,6 +233,13 @@ def correction_text(task: StudyTask, representation: str) -> str:
 
 
 def initial_history(task: StudyTask, condition: str) -> tuple[Message, ...]:
+    if condition == "clean_format_example":
+        # Post-hoc formatting control: correct full-wrapper demonstration with
+        # no target exposure. All primary-panel policies remain unchanged.
+        return (
+            Message("user", task.spec),
+            Message("assistant", canonical({"result": task.correct_result, "artifact": "Initial draft."})),
+        )
     retain, _, _ = POLICIES[condition]
     if not retain:
         return ()

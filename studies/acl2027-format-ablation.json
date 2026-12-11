@@ -1,0 +1,20 @@
+{
+  "study": "post-hoc clean-format-example ablation",
+  "frozen_on": "2026-12-11",
+  "status": "post-hoc exploratory control, selected after inspecting the completed primary panel",
+  "motivation": "Haiku's strict invalid-JSON outcomes were concentrated in history-reset policies. Test a target-free full-wrapper example against clean control, without changing the primary data or scoring.",
+  "base_config": "studies/continuation-pilot.json",
+  "model": "anthropic/claude-haiku-4.5",
+  "provider": "anthropic",
+  "conditions": ["clean_control", "clean_format_example"],
+  "repetitions": 3,
+  "temperature": 0.2,
+  "max_output_tokens": 1024,
+  "planned_calls": 216,
+  "contrast": "clean_format_example minus clean_control on episode-level strict contract failure",
+  "analysis": "paired task-cluster bootstrap, 10000 samples, seed 17; post-hoc, not confirmatory",
+  "budget_ledger": "runs/acl2027-pilot-budget.sqlite",
+  "budget_usd_total_including_all_prior_calls": 25,
+  "selection": "Haiku selected because the primary panel showed formatting failures; not a claim about other models",
+  "stopping": "one batch, no automatic retries, no further hypothesis-driven expansion in this submission"
+}
