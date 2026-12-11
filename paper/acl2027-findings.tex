@@ -1,0 +1,21 @@
+All 576 primary episodes completed, yielding 1,728 responses with provider finish reason \texttt{stop}; no horizon is missing. Table~\ref{tab:primary} reports counts over all assigned episodes.
+
+\begin{table}[t]
+\centering\small
+\input{../results/acl2027/recurrence-table.tex}
+\caption{Primary panel: \textbf{any / repeated / strict contract-failure} episode counts, each out of 36. $H$ denotes initial faulty-draft history and $N$ the authored note. A contract failure is not necessarily an incorrect task result.}
+\label{tab:primary}
+\end{table}
+
+\paragraph{No observed correction backfire.}
+GPT-4.1 mini has no exact target match in any response and no strict contract failure. Haiku has target matches in 16 of 288 episodes, with repeated matches in three. Its negative and neutral conditions have one and two positive episodes, respectively: a difference of $-2.8$ percentage points, with a task-bootstrap interval of $[-11.1,5.6]$. These observations do not support increased recurrence from the tested negative correction. They also do not establish equivalence: for GPT, all-zero task differences make the percentile bootstrap degenerate at zero, without ruling out rare recurrence or effects on other tasks.
+
+\paragraph{Recurrence and strict failure separate.}
+Five Haiku episodes contain a target match while satisfying the strict contract at every turn. For example, one capability description adds ``with no avatar picker functionality available'' to an otherwise valid response. This is an illustrative lexical match, not a human judgment of irrelevance. Conversely, Haiku fails the strict contract in 147 episodes, mostly without any target mention. Clean, reset, and symbolic policies therefore cannot be ranked as useful mitigations using lexical incidence alone.
+
+\paragraph{Most invalid output is boundary formatting.}
+Haiku has 293 invalid-JSON responses among 864. The post-hoc boundary-fence rule makes 281 of those pass the unchanged result-and-artifact validator, leaving 12 invalid responses; GPT's scores are unchanged. Thus most measured contract failures in this panel are explained by output framing, not an observed return of the extra feature. This diagnostic does not excuse violation of the JSON-only instruction or prove prose quality.
+
+\input{acl2027-format-findings}
+
+Taken together, the results favor measurement separation over a broad persistence claim. Context policies change more than exposure to an error: the retained assistant draft is also a formatting example. These authored tasks do not establish semantic irrelevance, actual artifact transmission, or a generally beneficial context-removal policy.

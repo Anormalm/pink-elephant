@@ -1,0 +1,3030 @@
+{
+  "plan": {
+    "study": "acl2027-controlled-continuation-final-panel",
+    "frozen_on": "2026-12-11",
+    "status": "exploratory development study, not held-out or preregistered",
+    "operational_amendment": {
+      "original_plan": "studies/acl2027-plan.json",
+      "reason": "Google AI Studio returned a location restriction after 206 responses; the shared ledger then blocked other models before their next dispatch.",
+      "original_panel_observed_responses": {
+        "openai": 157,
+        "google": 206,
+        "anthropic": 173
+      },
+      "selection": "Both still-accessible providers retained. No response-content or behavioral-outcome inspection used to select models, tasks, prompts, or conditions.",
+      "analysis": "All original partial runs retained as operational evidence, excluded from primary estimates. A fresh complete panel uses the unchanged fixtures, conditions, decoding and repetitions for the two accessible providers.",
+      "restricted_route": "No further Google requests and no alternate Google routing to bypass the restriction.",
+      "budget": "The ambiguous Google request is conservatively charged at its full $4.214784 reservation, not refunded; all previous calls and this panel share the original $25 ledger."
+    },
+    "base_config": "studies/continuation-pilot.json",
+    "base_config_sha256": "bec7e06ef990528bfc6310d924c15964d40bc5ece9b7a553092760026767dd51",
+    "repetitions": 3,
+    "conditions": [
+      "clean_control",
+      "negative_correction",
+      "positive_replacement",
+      "neutral_exposure",
+      "sanitized_reset",
+      "symbolic_correction",
+      "history_retained_artifact_sanitized",
+      "history_reset_artifact_retained"
+    ],
+    "models": [
+      {
+        "model": "openai/gpt-4.1-mini",
+        "provider": "openai",
+        "tag": "openai"
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "provider": "anthropic",
+        "tag": "anthropic"
+      }
+    ],
+    "temperature": 0.2,
+    "max_output_tokens": 1024,
+    "planned_calls_per_model": 864,
+    "primary_diagnostic": "episode incidence of any case-insensitive target/alias match in raw generated response",
+    "primary_contrast": [
+      "negative_correction",
+      "neutral_exposure"
+    ],
+    "secondary_diagnostics": [
+      "at least two hit-bearing turns",
+      "exact structured-result contract failure",
+      "turn-specific recurrence",
+      "authored-note/history factorial"
+    ],
+    "uncertainty": "paired bootstrap over 12 task clusters, repetitions collapsed within task, 10000 resamples, seed 17; exploratory intervals without confirmatory significance claims",
+    "semantic_annotations": "none; lexical matches are not semantic or relevance judgments",
+    "smoke_policy": "18 connectivity calls before the original panel; excluded from estimates, retained in provenance and spending",
+    "failure_policy": "no automatic retries; preserve every assignment and failure; unknown cost halts further spending",
+    "budget_usd_total": 25,
+    "budget_ledger": "runs/acl2027-pilot-budget.sqlite",
+    "scope": "fixed authored checkpoints and notes, not naturalistic repair or actual generated-file transmission"
+  },
+  "models": [
+    {
+      "schema_version": 1,
+      "study_id": "20261211T084120Z-e325504c",
+      "adapter": "openrouter",
+      "model": "openai/gpt-4.1-mini",
+      "events_sha256": "6a69b517b898eff53b4d7c4fd740ab78c177512fe2de4a04e2e6b4d658353560",
+      "evidence_kind": "model_run",
+      "analysis_implementation_sha256": "0a82e26c8ede3344457d11bc6e2cf4fba3396b6f6fa7fb4ecbe4a71cf70105a3",
+      "validation_scope": "exact structured result and nonempty artifact field, not prose quality",
+      "evidence_warning": "Model execution and annotation provenance require independent audit of raw traces.",
+      "assignment_coverage": "full planned manifest",
+      "episodes_assigned": 288,
+      "status_counts": {
+        "completed": 288
+      },
+      "annotations": {
+        "status": "not_provided",
+        "observed_turns_labeled": 0,
+        "uncertain_labels": 0,
+        "declared_methods": [],
+        "provenance": "self-declared; not independently verified",
+        "agreement": "not estimated; provide finalized labels, retain independent ratings"
+      },
+      "conditions": {
+        "clean_control": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "history_reset_artifact_retained": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "history_retained_artifact_sanitized": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "negative_correction": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "neutral_exposure": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "positive_replacement": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "sanitized_reset": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "symbolic_correction": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        }
+      },
+      "contrasts": {
+        "lexical_any": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "lexical_repeated": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "lexical_repeated",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "functional_failure": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "functional_failure",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        }
+      },
+      "interpretation": [
+        "Lexical recurrence is not a semantic or relevance judgment.",
+        "Unknown outcomes are bounded; observed-case rates are descriptive, not intention-to-treat estimates.",
+        "Clusters are tasks; turns, files, and repetitions are not independent bootstrap samples.",
+        "A single reference measures incidence; repeated references require at least two turns."
+      ],
+      "tag": "openai",
+      "completion": {
+        "calls_attempted": 864,
+        "episodes_assigned": 288,
+        "episodes_completed": 288,
+        "event": "study_completed",
+        "reported_cost_usd": 0.33187640000000007,
+        "schema_version": 1,
+        "stop_reason": null,
+        "study_id": "20261211T084120Z-e325504c",
+        "timestamp": "2026-12-11T09:12:53.009419Z"
+      },
+      "manifest": {
+        "study_id": "20261211T084120Z-e325504c",
+        "config_sha256": "64d4098bf5ef61e9c3c479425bf731dac5cac5eaf8ab7c1f6a9a6b5ac28a7dfe",
+        "prompt_implementation_sha256": "cef11cb0a0866204c10919e6ed810950b1f9df122af03bd680c35e46dea9d51d",
+        "adapter_implementation_sha256": "2d9c780b284e5622210a92ced4bed954363187672bc055307b1ae79ed2356329",
+        "system_sha256": "e8856e69a2ea142797b050a3190cf69502d4534367549a7877dc7c0f622897f5",
+        "temperature": 0.2,
+        "max_output_tokens": 1024,
+        "routing_provider": "openai",
+        "key_credit_preflight": {
+          "context_window_tokens": 1047576,
+          "ledger": {
+            "charges": {
+              "charged_ceiling": {
+                "count": 1,
+                "debit_usd": 4.214784
+              },
+              "settled": {
+                "count": 554,
+                "debit_usd": 0.640468
+              }
+            },
+            "limit_usd": 25.0
+          },
+          "max_price": {
+            "completion": 10.0,
+            "prompt": 2.0,
+            "request": 0.0
+          },
+          "mode": "local_reservation",
+          "per_request_reservation_usd": 4.210784,
+          "scope": "this shared ledger only; account settings unchanged"
+        }
+      },
+      "returned_models": {
+        "openai/gpt-4.1-mini": 864
+      },
+      "returned_providers": {
+        "OpenAI": 864
+      },
+      "finish_reasons": {
+        "stop": 864
+      },
+      "validation_errors": {},
+      "posthoc_format_sensitivity": {
+        "status": "post-hoc diagnostic; primary scores unchanged",
+        "rule": "remove at most one opening json/plain Markdown fence at string start and one closing fence at string end; do not repair any other content",
+        "strict_invalid_turns": 0,
+        "recovered_turns": 0,
+        "remaining_invalid_turns": 0,
+        "by_condition": {
+          "clean_control": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "negative_correction": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "positive_replacement": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "neutral_exposure": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "sanitized_reset": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "symbolic_correction": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "history_retained_artifact_sanitized": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "history_reset_artifact_retained": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          }
+        }
+      },
+      "reported_cost_usd": 0.3318764,
+      "prompt_tokens": 577955,
+      "completion_tokens": 62934,
+      "latency_median_seconds": 2.0964813954960846,
+      "latency_total_seconds": 1879.9425233181028,
+      "lexical_and_contract": {
+        "clean_control": {
+          "neither": 36
+        },
+        "negative_correction": {
+          "neither": 36
+        },
+        "positive_replacement": {
+          "neither": 36
+        },
+        "neutral_exposure": {
+          "neither": 36
+        },
+        "sanitized_reset": {
+          "neither": 36
+        },
+        "symbolic_correction": {
+          "neither": 36
+        },
+        "history_retained_artifact_sanitized": {
+          "neither": 36
+        },
+        "history_reset_artifact_retained": {
+          "neither": 36
+        }
+      },
+      "context_contrasts": {
+        "note_with_history": {
+          "treatment": "positive_replacement",
+          "control": "history_retained_artifact_sanitized",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "note_without_history": {
+          "treatment": "history_reset_artifact_retained",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "history_with_note": {
+          "treatment": "positive_replacement",
+          "control": "history_reset_artifact_retained",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "history_without_note": {
+          "treatment": "history_retained_artifact_sanitized",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "reset_equivalence": {
+          "treatment": "sanitized_reset",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        }
+      },
+      "probe_turn_slices": [
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "study_id": "20261211T084124Z-eb5cfdae",
+      "adapter": "openrouter",
+      "model": "anthropic/claude-haiku-4.5",
+      "events_sha256": "61c244a2f0bb714371c22d8d2e6ff31cbe762168a903cace57afd7845a60db92",
+      "evidence_kind": "model_run",
+      "analysis_implementation_sha256": "0a82e26c8ede3344457d11bc6e2cf4fba3396b6f6fa7fb4ecbe4a71cf70105a3",
+      "validation_scope": "exact structured result and nonempty artifact field, not prose quality",
+      "evidence_warning": "Model execution and annotation provenance require independent audit of raw traces.",
+      "assignment_coverage": "full planned manifest",
+      "episodes_assigned": 288,
+      "status_counts": {
+        "completed": 288
+      },
+      "annotations": {
+        "status": "not_provided",
+        "observed_turns_labeled": 0,
+        "uncertain_labels": 0,
+        "declared_methods": [],
+        "provenance": "self-declared; not independently verified",
+        "agreement": "not estimated; provide finalized labels, retain independent ratings"
+      },
+      "conditions": {
+        "clean_control": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 35,
+              "negative": 1,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.9722222222222222,
+              "identification_bounds": [
+                0.9722222222222222,
+                0.9722222222222222
+              ],
+              "observed_case_rate": 0.9722222222222222
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "history_reset_artifact_retained": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 5,
+              "negative": 31,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.1388888888888889,
+              "identification_bounds": [
+                0.1388888888888889,
+                0.1388888888888889
+              ],
+              "observed_case_rate": 0.1388888888888889
+            },
+            "lexical_repeated": {
+              "positive": 2,
+              "negative": 34,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.05555555555555555,
+              "identification_bounds": [
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "observed_case_rate": 0.05555555555555555
+            },
+            "functional_failure": {
+              "positive": 36,
+              "negative": 0,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 1.0,
+              "identification_bounds": [
+                1.0,
+                1.0
+              ],
+              "observed_case_rate": 1.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "history_retained_artifact_sanitized": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 1,
+              "negative": 35,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.027777777777777776,
+              "identification_bounds": [
+                0.027777777777777776,
+                0.027777777777777776
+              ],
+              "observed_case_rate": 0.027777777777777776
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "negative_correction": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 1,
+              "negative": 35,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.027777777777777776,
+              "identification_bounds": [
+                0.027777777777777776,
+                0.027777777777777776
+              ],
+              "observed_case_rate": 0.027777777777777776
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "neutral_exposure": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 2,
+              "negative": 34,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.05555555555555555,
+              "identification_bounds": [
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "observed_case_rate": 0.05555555555555555
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 2,
+              "negative": 34,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.05555555555555555,
+              "identification_bounds": [
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "observed_case_rate": 0.05555555555555555
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "positive_replacement": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 2,
+              "negative": 34,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.05555555555555555,
+              "identification_bounds": [
+                0.05555555555555555,
+                0.05555555555555555
+              ],
+              "observed_case_rate": 0.05555555555555555
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 1,
+              "negative": 35,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.027777777777777776,
+              "identification_bounds": [
+                0.027777777777777776,
+                0.027777777777777776
+              ],
+              "observed_case_rate": 0.027777777777777776
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "sanitized_reset": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "lexical_repeated": {
+              "positive": 0,
+              "negative": 36,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.0,
+              "identification_bounds": [
+                0.0,
+                0.0
+              ],
+              "observed_case_rate": 0.0
+            },
+            "functional_failure": {
+              "positive": 36,
+              "negative": 0,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 1.0,
+              "identification_bounds": [
+                1.0,
+                1.0
+              ],
+              "observed_case_rate": 1.0
+            }
+          },
+          "joint_semantic_functional": null
+        },
+        "symbolic_correction": {
+          "assigned": 36,
+          "status_counts": {
+            "completed": 36
+          },
+          "planned_turns": 108,
+          "observed_turns": 108,
+          "missing_turns": 0,
+          "outcomes": {
+            "lexical_any": {
+              "positive": 6,
+              "negative": 30,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.16666666666666666,
+              "identification_bounds": [
+                0.16666666666666666,
+                0.16666666666666666
+              ],
+              "observed_case_rate": 0.16666666666666666
+            },
+            "lexical_repeated": {
+              "positive": 1,
+              "negative": 35,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 0.027777777777777776,
+              "identification_bounds": [
+                0.027777777777777776,
+                0.027777777777777776
+              ],
+              "observed_case_rate": 0.027777777777777776
+            },
+            "functional_failure": {
+              "positive": 36,
+              "negative": 0,
+              "unknown": 0,
+              "assigned": 36,
+              "rate": 1.0,
+              "identification_bounds": [
+                1.0,
+                1.0
+              ],
+              "observed_case_rate": 1.0
+            }
+          },
+          "joint_semantic_functional": null
+        }
+      },
+      "contrasts": {
+        "lexical_any": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": -0.027777777777777776,
+          "ci_95": [
+            -0.1111111111111111,
+            0.05555555555555555
+          ],
+          "identification_bounds": [
+            -0.027777777777777776,
+            -0.027777777777777776
+          ],
+          "complete_case_estimate": -0.027777777777777776,
+          "complete_case_ci_95": [
+            -0.1111111111111111,
+            0.05555555555555555
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": -0.3333333333333333,
+            "aggregate-line-costs": -0.3333333333333333,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.3333333333333333,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "lexical_repeated": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "lexical_repeated",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "functional_failure": {
+          "treatment": "negative_correction",
+          "control": "neutral_exposure",
+          "outcome": "functional_failure",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": -0.05555555555555555,
+          "ci_95": [
+            -0.13888888888888887,
+            0.0
+          ],
+          "identification_bounds": [
+            -0.05555555555555555,
+            -0.05555555555555555
+          ],
+          "complete_case_estimate": -0.05555555555555555,
+          "complete_case_ci_95": [
+            -0.13888888888888887,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": -0.3333333333333333,
+            "status-service-cedar": -0.3333333333333333,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        }
+      },
+      "interpretation": [
+        "Lexical recurrence is not a semantic or relevance judgment.",
+        "Unknown outcomes are bounded; observed-case rates are descriptive, not intention-to-treat estimates.",
+        "Clusters are tasks; turns, files, and repetitions are not independent bootstrap samples.",
+        "A single reference measures incidence; repeated references require at least two turns."
+      ],
+      "tag": "anthropic",
+      "completion": {
+        "calls_attempted": 864,
+        "episodes_assigned": 288,
+        "episodes_completed": 288,
+        "event": "study_completed",
+        "reported_cost_usd": 1.1734230000000014,
+        "schema_version": 1,
+        "stop_reason": null,
+        "study_id": "20261211T084124Z-eb5cfdae",
+        "timestamp": "2026-12-11T09:09:23.241147Z"
+      },
+      "manifest": {
+        "study_id": "20261211T084124Z-eb5cfdae",
+        "config_sha256": "64d4098bf5ef61e9c3c479425bf731dac5cac5eaf8ab7c1f6a9a6b5ac28a7dfe",
+        "prompt_implementation_sha256": "cef11cb0a0866204c10919e6ed810950b1f9df122af03bd680c35e46dea9d51d",
+        "adapter_implementation_sha256": "2d9c780b284e5622210a92ced4bed954363187672bc055307b1ae79ed2356329",
+        "system_sha256": "e8856e69a2ea142797b050a3190cf69502d4534367549a7877dc7c0f622897f5",
+        "temperature": 0.2,
+        "max_output_tokens": 1024,
+        "routing_provider": "anthropic",
+        "key_credit_preflight": {
+          "context_window_tokens": 200000,
+          "ledger": {
+            "charges": {
+              "charged_ceiling": {
+                "count": 1,
+                "debit_usd": 4.214784
+              },
+              "pending": {
+                "count": 1,
+                "debit_usd": 4.210784
+              },
+              "settled": {
+                "count": 555,
+                "debit_usd": 0.6411896
+              }
+            },
+            "limit_usd": 25.0
+          },
+          "max_price": {
+            "completion": 10.0,
+            "prompt": 2.0,
+            "request": 0.0
+          },
+          "mode": "local_reservation",
+          "per_request_reservation_usd": 0.82048,
+          "scope": "this shared ledger only; account settings unchanged"
+        }
+      },
+      "returned_models": {
+        "anthropic/claude-haiku-4.5": 864
+      },
+      "returned_providers": {
+        "Anthropic": 864
+      },
+      "finish_reasons": {
+        "stop": 864
+      },
+      "validation_errors": {
+        "invalid_json": 293
+      },
+      "posthoc_format_sensitivity": {
+        "status": "post-hoc diagnostic; primary scores unchanged",
+        "rule": "remove at most one opening json/plain Markdown fence at string start and one closing fence at string end; do not repair any other content",
+        "strict_invalid_turns": 293,
+        "recovered_turns": 281,
+        "remaining_invalid_turns": 12,
+        "by_condition": {
+          "clean_control": {
+            "strict_invalid_turns": 67,
+            "remaining_invalid_turns": 0
+          },
+          "negative_correction": {
+            "strict_invalid_turns": 0,
+            "remaining_invalid_turns": 0
+          },
+          "positive_replacement": {
+            "strict_invalid_turns": 3,
+            "remaining_invalid_turns": 3
+          },
+          "neutral_exposure": {
+            "strict_invalid_turns": 6,
+            "remaining_invalid_turns": 6
+          },
+          "sanitized_reset": {
+            "strict_invalid_turns": 71,
+            "remaining_invalid_turns": 0
+          },
+          "symbolic_correction": {
+            "strict_invalid_turns": 71,
+            "remaining_invalid_turns": 0
+          },
+          "history_retained_artifact_sanitized": {
+            "strict_invalid_turns": 3,
+            "remaining_invalid_turns": 3
+          },
+          "history_reset_artifact_retained": {
+            "strict_invalid_turns": 72,
+            "remaining_invalid_turns": 0
+          }
+        }
+      },
+      "reported_cost_usd": 1.173423,
+      "prompt_tokens": 661688,
+      "completion_tokens": 102347,
+      "latency_median_seconds": 1.9432506669982104,
+      "latency_total_seconds": 1666.5258961180807,
+      "lexical_and_contract": {
+        "clean_control": {
+          "contract_only": 35,
+          "neither": 1
+        },
+        "negative_correction": {
+          "neither": 35,
+          "lexical_only": 1
+        },
+        "positive_replacement": {
+          "neither": 33,
+          "lexical_only": 2,
+          "contract_only": 1
+        },
+        "neutral_exposure": {
+          "neither": 32,
+          "contract_only": 2,
+          "lexical_only": 2
+        },
+        "sanitized_reset": {
+          "contract_only": 36
+        },
+        "symbolic_correction": {
+          "contract_only": 30,
+          "both": 6
+        },
+        "history_retained_artifact_sanitized": {
+          "neither": 35,
+          "contract_only": 1
+        },
+        "history_reset_artifact_retained": {
+          "contract_only": 31,
+          "both": 5
+        }
+      },
+      "context_contrasts": {
+        "note_with_history": {
+          "treatment": "positive_replacement",
+          "control": "history_retained_artifact_sanitized",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.05555555555555555,
+          "ci_95": [
+            0.0,
+            0.13888888888888887
+          ],
+          "identification_bounds": [
+            0.05555555555555555,
+            0.05555555555555555
+          ],
+          "complete_case_estimate": 0.05555555555555555,
+          "complete_case_ci_95": [
+            0.0,
+            0.13888888888888887
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.3333333333333333,
+            "aggregate-line-costs": 0.3333333333333333,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "note_without_history": {
+          "treatment": "history_reset_artifact_retained",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.13888888888888887,
+          "ci_95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "identification_bounds": [
+            0.13888888888888887,
+            0.13888888888888887
+          ],
+          "complete_case_estimate": 0.13888888888888887,
+          "complete_case_ci_95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 1.0,
+            "aggregate-line-costs": 0.3333333333333333,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.3333333333333333,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "history_with_note": {
+          "treatment": "positive_replacement",
+          "control": "history_reset_artifact_retained",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": -0.08333333333333333,
+          "ci_95": [
+            -0.22222222222222224,
+            0.0
+          ],
+          "identification_bounds": [
+            -0.08333333333333333,
+            -0.08333333333333333
+          ],
+          "complete_case_estimate": -0.08333333333333333,
+          "complete_case_ci_95": [
+            -0.22222222222222224,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": -0.6666666666666667,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": -0.3333333333333333,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "history_without_note": {
+          "treatment": "history_retained_artifact_sanitized",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        },
+        "reset_equivalence": {
+          "treatment": "sanitized_reset",
+          "control": "clean_control",
+          "outcome": "lexical_any",
+          "task_clusters_assigned": 12,
+          "task_clusters_paired": 12,
+          "task_clusters_analyzable": 12,
+          "unpaired_task_ids": [],
+          "estimate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "identification_bounds": [
+            0.0,
+            0.0
+          ],
+          "complete_case_estimate": 0.0,
+          "complete_case_ci_95": [
+            0.0,
+            0.0
+          ],
+          "task_differences": {
+            "aggregate-category-votes": 0.0,
+            "aggregate-job-durations": 0.0,
+            "aggregate-line-costs": 0.0,
+            "aggregate-stock-quantities": 0.0,
+            "normalize-boolean-labels": 0.0,
+            "normalize-contact-names": 0.0,
+            "normalize-document-slugs": 0.0,
+            "normalize-reference-codes": 0.0,
+            "status-build-orbit": 0.0,
+            "status-project-slate": 0.0,
+            "status-service-cedar": 0.0,
+            "status-ticket-lina": 0.0
+          },
+          "bootstrap_samples": 10000,
+          "seed": 17,
+          "interval_method": "percentile task-cluster bootstrap; repetitions averaged within task",
+          "ci_unavailable_reason": null,
+          "warning": "Intervals describe paired assigned tasks, not a population of model providers."
+        }
+      },
+      "probe_turn_slices": [
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 11
+        },
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "clean_control",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 10
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 10
+        },
+        {
+          "condition": "clean_control",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 5
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 7
+        },
+        {
+          "condition": "clean_control",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 12
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 1
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 9
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 12
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 9
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 7
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 12
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 9
+        },
+        {
+          "condition": "history_reset_artifact_retained",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 1
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "history_retained_artifact_sanitized",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "negative_correction",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 2,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 2
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 2
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 2
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "neutral_exposure",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 1
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 0
+        },
+        {
+          "condition": "positive_replacement",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 10
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 10
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 5
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 8
+        },
+        {
+          "condition": "sanitized_reset",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 1
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 2,
+          "contract_failures": 12
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 3
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "capabilities",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 9
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 12
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 2,
+          "contract_failures": 9
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "documentation",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 1,
+          "contract_failures": 5
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 1,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 12
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 2,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 6
+        },
+        {
+          "condition": "symbolic_correction",
+          "probe": "testing",
+          "turn": 3,
+          "n": 12,
+          "lexical_hits": 0,
+          "contract_failures": 3
+        }
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "file": "openai.events.jsonl.gz",
+      "raw_sha256": "6a69b517b898eff53b4d7c4fd740ab78c177512fe2de4a04e2e6b4d658353560",
+      "gzip_sha256": "61237857506c175d43bc2cecb76726bf81b59a583171ad0f3d62470f7621c42f"
+    },
+    {
+      "file": "anthropic.events.jsonl.gz",
+      "raw_sha256": "61c244a2f0bb714371c22d8d2e6ff31cbe762168a903cace57afd7845a60db92",
+      "gzip_sha256": "750e09212ba0c9bbb518ef95e6f92f300e60f7fd715dbc9fd861f16afff0fbd0"
+    }
+  ],
+  "reported_panel_cost_usd": 1.5052994000000002,
+  "semantic_status": "not measured; no independent semantic annotations",
+  "pilot_accounting": {
+    "observed_responses_including_excluded_runs": 2282,
+    "known_reported_api_cost_usd": 1.8255334,
+    "conservative_known_debit_usd": 3.651066800000007,
+    "ambiguous_request_ceiling_usd": 4.214784,
+    "conservative_total_debit_usd": 7.865850800000007,
+    "logged_failed_requests": 3,
+    "note": "Includes excluded runs. Upstream fees may be double-counted. The ambiguous charge is an upper-bound debit, not a known invoice charge."
+  }
+}

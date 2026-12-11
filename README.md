@@ -1,13 +1,12 @@
 # Pink Elephant
 
-Pink Elephant is a provider-agnostic experiment harness for **correction-induced error
-reification**: a transient mistake becomes a persistent project theme after it is corrected,
-then spreads into code, comments, test names, filenames, documentation, and later turns.
+Pink Elephant is a provider-agnostic experiment harness for studying whether references to
+an earlier mistake recur after correction, and how supplied context affects that recurrence.
 
-The project turns that observation into a controlled benchmark. It runs the same scenario under
-five correction strategies, gives every episode a fresh workspace, records an auditable JSONL
-trace, and measures lexical recurrence, semantic fixation, artifact diffusion, and persistence
-over later turns.
+It runs scenarios under correction and context policies, gives every episode a fresh workspace,
+and records auditable JSONL traces. Lexical recurrence, exact output contracts, and artifact-diff
+diagnostics are measured separately. Semantic relevance requires independent annotations;
+keyword hits and embedding similarity are not semantic-fixation evidence.
 
 This is an application-level benchmark inspired by contextual entrainment. It does not claim to
 identify a model's internal mechanism. The motivating ACL 2025 paper reports that language models
@@ -26,9 +25,22 @@ pink-elephant study-run studies/continuation-pilot.json \
   --adapter echo --max-calls 216 --output-dir runs/study-validation
 ```
 
-OpenRouter is supported with explicit model/provider selection and a capped-key preflight.
+OpenRouter is supported with explicit model/provider selection, a capped-key preflight, or
+opt-in shared local budget reservations that leave account settings unchanged.
 See the [pilot guide](studies/README.md) for budget controls, real-run commands, and annotation
-workflow. There are no real-model results or human annotations yet.
+workflow. The [ACL 2027 manuscript](paper/acl2027.tex) targets a narrow empirical short paper.
+Its [frozen final-panel design](studies/acl2027-final-plan.json) and
+[submission handoff](paper/SUBMISSION_CHECKLIST.md) distinguish measured lexical outcomes from
+semantic, naturalistic-repair, and production-agent claims that this pilot cannot establish.
+No human semantic annotations are available.
+
+## Empirical release
+
+The completed [ACL 2027 primary panel](results/acl2027/summary.json) contains 1,728 responses from GPT-4.1 mini and Claude Haiku 4.5. GPT has no exact target matches; Haiku has matches in 16/288 episodes. The negative-versus-neutral contrast does not show increased recurrence. These are lexical results, not semantic-irrelevance labels.
+
+A separately labeled [post-hoc formatting control](results/acl2027-format-ablation/summary.json) adds 216 Haiku responses: strict contract failures occur in 36/36 clean-control episodes and 0/36 episodes with a target-free correct JSON example. Both arms have no target matches. This exposes a formatting-example confound, not a general forgetting mechanism.
+
+Raw synthetic traces, failure provenance, generated tables, and analysis scripts are included. The [operational archives](results/acl2027-operational/manifest.json) preserve 554 excluded responses from smoke checks and the provider-interrupted first panel. A Google location restriction was not retried or bypassed. See [paper materials](paper/README.md) for replication and submission scope.
 
 ## Experimental conditions
 

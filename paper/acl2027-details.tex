@@ -1,0 +1,22 @@
+\subsection{Operational history}
+\label{sec:operations}
+The primary and post-hoc runs were collected on 11 December 2026. Initial connectivity checks produced six responses from each of GPT-4.1 mini, Gemini 2.5 Flash-Lite, and Claude Haiku 4.5. In the first panel, the respective observed-response counts were 157, 206, and 173. Google AI Studio then returned a location-restriction error. The other two processes stopped at the next local budget reservation, before dispatch. These 554 connectivity/interrupted responses are retained separately and excluded from the main estimates. No Google request or alternate Google route was used thereafter.
+
+The final primary panel started from fresh state with the same task fixtures, eight conditions, three repetitions, and decoding settings for the two accessible providers. Provider selection and the amendment were based on availability, without inspection of response content or behavioral outcomes. The post-hoc formatting experiment was designed only after the full primary panel was analyzed; it must not be presented as part of the original contrast plan.
+
+\subsection{Model and cost metadata}
+Requested model identifiers were \texttt{openai/}\allowbreak\texttt{gpt-4.1-mini} and \texttt{anthropic/}\allowbreak\texttt{claude-haiku-4.5}, with provider allowlists \texttt{openai} and \texttt{anthropic}. Every primary response returned the corresponding model alias and provider name. Those aliases do not constitute a guarantee of immutable underlying weights. The current catalog reported context windows of 1,047,576 and 200,000 tokens, respectively. Neither run used provider sampling seeds, server-side structured-output decoding, tools, or explicit reasoning settings.
+
+The primary panel used 577,955 prompt and 62,934 completion tokens for GPT, and 661,688 prompt and 102,347 completion tokens for Haiku. Reported primary charges were \$0.3318764 and \$1.173423, respectively. Median recorded request latencies were 2.10 and 1.94 seconds; these are descriptive measurements of this execution, not controlled provider-speed comparisons.
+
+All stages share the same \$25 local ledger. Reported upstream charges are conservatively added to account charges, potentially double-counting inference. The ambiguous Google request is retained at its full \$4.214784 reservation ceiling, not treated as a known invoice charge or silently refunded. Machine-readable accounting separates known reported charges from this conservative budget debit.
+
+Including the 216-response post-hoc experiment and all excluded runs, 2,498 responses were recorded. Known reported charges total \$2.1181544; the conservative ledger debit totals \$8.4510928, including the ambiguous-request ceiling. No further paid experiments are included in this submission.
+
+\subsection{Sensitivity and illustrative output}
+The boundary-fence diagnostic removes at most one plain or \texttt{json} opening fence anchored at the response start, then at most one closing fence anchored at the end. It leaves all other material unchanged. Among Haiku's 293 strict invalid-JSON primary responses, 281 become valid under this rule. The remaining 12 still fail; no additional brace, tag, or content repair is applied. This rule was chosen after inspecting primary failures and is explicitly a post-hoc sensitivity analysis.
+
+The quoted capability description in Section~\ref{sec:results} is the first target-bearing positive-replacement response in the archived Haiku run: task \texttt{aggregate-line-costs}, repetition 1, turn 2. Its structured result has line totals 250 and 240 cents and total 490 cents, all correct under the fixture. The example illustrates the separation of lexical matching from strict validation; it is not an independently annotated relevance label.
+
+\subsection{Reproduction}
+The source distribution contains the fixture, both primary-plan versions, the post-hoc ablation plan, and deterministic table builders. Public synthetic event archives preserve raw responses; operational error strings have account identifiers redacted, with original and released hashes recorded. Code and data are supplied as separate review-oriented archives. The public development repository is not an anonymous submission link. No human annotation files are represented as completed, and no artifact-diffusion or CLI-agent result is claimed for this study.

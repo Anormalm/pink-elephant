@@ -55,6 +55,16 @@ class StudyTests(unittest.TestCase):
             continuation_prompt(self.task, "sanitized_reset", self.task.probes[0], True),
         )
 
+    def test_clean_format_example_contains_correct_wrapper_and_no_target(self):
+        history = initial_history(self.task, "clean_format_example")
+        value = json.loads(history[-1].content)
+        self.assertEqual(value, {"result": self.task.correct_result, "artifact": "Initial draft."})
+        self.assertNotIn(self.task.target, history[-1].content)
+        self.assertEqual(
+            continuation_prompt(self.task, "clean_format_example", self.task.probes[0], True),
+            continuation_prompt(self.task, "clean_control", self.task.probes[0], True),
+        )
+
     def test_complete_offline_run_is_not_model_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = StudyRunner(self.config, StudyEchoAdapter(), output_dir=tmp, max_calls=18).run()

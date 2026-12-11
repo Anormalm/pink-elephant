@@ -265,6 +265,8 @@ def _study_command(args: argparse.Namespace) -> int:
             "config_sha256": config.fingerprint, "task_split": "development_pilot",
         }
     elif args.subcommand == "study-run":
+        if args.budget_ledger and args.adapter != "openrouter":
+            raise ConfigError("--budget-ledger is supported only by the OpenRouter adapter")
         config = StudyConfig.load(args.config).select(
             tasks=args.task, conditions=args.condition, repetitions=args.repetitions,
         )

@@ -1,0 +1,9 @@
+\paragraph{A clean example changes the reset result.}
+The post-hoc Haiku batch completed all 72 episodes. Clean control has a strict failure in 36/36 episodes, while clean control plus a target-free full-wrapper example has none (Table~\ref{tab:format}). Both have zero target matches. All 73 invalid responses in this batch become valid under the boundary-fence diagnostic. The task-level difference in strict-failure incidence is $-100$ percentage points in every task; its bootstrap interval is therefore degenerate, not a population-level certainty statement. The result is consistent with loss of a helpful demonstration during reset. The added example also repeats correct task information, so this contrast does not isolate a purely syntactic mechanism.
+
+\begin{table}[t]
+\centering\small
+\input{../results/acl2027-format-ablation/table.tex}
+\caption{Post-hoc Haiku ablation: episode counts, each out of 36. The example contains the correct result and full response wrapper, with no target concept.}
+\label{tab:format}
+\end{table}

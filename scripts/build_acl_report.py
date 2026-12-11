@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import statistics
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -32,6 +33,12 @@ MODEL_LABELS = {
     "google/gemini-2.5-flash-lite": "Flash-Lite",
     "anthropic/claude-haiku-4.5": "Haiku 4.5",
 }
+
+
+def strip_boundary_fences(text: str) -> str:
+    """Post-hoc syntax sensitivity only; never change primary validation."""
+    value = re.sub(r"\A```(?:json)?\s*", "", text.strip(), count=1, flags=re.IGNORECASE)
+    return re.sub(r"\s*```\Z", "", value, count=1)
 
 
 def model_report(path: Path, plan: dict) -> tuple[dict, bytes]:
@@ -59,7 +66,13 @@ def model_report(path: Path, plan: dict) -> tuple[dict, bytes]:
     for field in ("temperature", "max_output_tokens"):
         if start[field] != plan[field]:
             raise ValueError(f"decoding mismatch: {field}")
-    report = analyze_study(path, bootstrap_samples=10000, seed=17)
+    if path.suffix == ".gz":
+        with tempfile.TemporaryDirectory() as tmp:
+            unpacked = Path(tmp) / "events.jsonl"
+            unpacked.write_bytes(raw)
+            report = analyze_study(unpacked, bootstrap_samples=10000, seed=17)
+    else:
+        report = analyze_study(path, bootstrap_samples=10000, seed=17)
     turns = [e for e in events if e["event"] == "study_turn"]
     tasks = {task.id: task for task in selected.tasks}
     for turn in turns:
@@ -84,6 +97,20 @@ def model_report(path: Path, plan: dict) -> tuple[dict, bytes]:
     report["returned_providers"] = dict(Counter(t["adapter_metadata"].get("provider") for t in turns))
     report["finish_reasons"] = dict(Counter(t["adapter_metadata"].get("finish_reason") for t in turns))
     report["validation_errors"] = dict(Counter(e for t in turns for e in t["validation_errors"]))
+    normalized = {t["annotation_id"]: validate_response(strip_boundary_fences(t["response"]), tasks[t["task_id"]])[0]
+                  for t in turns}
+    report["posthoc_format_sensitivity"] = {
+        "status": "post-hoc diagnostic; primary scores unchanged",
+        "rule": "remove at most one opening json/plain Markdown fence at string start and one closing fence at string end; do not repair any other content",
+        "strict_invalid_turns": sum(not t["valid"] for t in turns),
+        "recovered_turns": sum(not t["valid"] and normalized[t["annotation_id"]] for t in turns),
+        "remaining_invalid_turns": sum(not normalized[t["annotation_id"]] for t in turns),
+        "by_condition": {
+            c: {"strict_invalid_turns": sum(not t["valid"] for t in turns if t["condition"] == c),
+                "remaining_invalid_turns": sum(not normalized[t["annotation_id"]] for t in turns if t["condition"] == c)}
+            for c in plan["conditions"]
+        },
+    }
     report["reported_cost_usd"] = sum(t["reported_cost_usd"] for t in turns)
     report["prompt_tokens"] = sum(t["usage"].get("prompt_tokens", 0) for t in turns)
     report["completion_tokens"] = sum(t["usage"].get("completion_tokens", 0) for t in turns)
@@ -129,7 +156,7 @@ def render_tables(reports: list[dict], conditions: list[str]) -> tuple[str, str]
         cells = []
         for report in reports:
             outcomes = report["conditions"][condition]["outcomes"]
-            cells.append(f"{outcomes['lexical_any']['positive']}/{outcomes['lexical_repeated']['positive']}")
+            cells.append(f"{outcomes['lexical_any']['positive']}/{outcomes['lexical_repeated']['positive']}/{outcomes['functional_failure']['positive']}")
         table.append(CONDITION_LABELS[condition] + " & " + " & ".join(cells) + r" \\")
     table += [r"\bottomrule", r"\end{tabular}"]
     contrast = [r"\begin{tabular}{@{}lrr@{}}", r"\toprule", r"Model & Difference (pp) & 95\% interval \\", r"\midrule"]
@@ -150,7 +177,7 @@ def main():
     plan = json.loads(args.plan.read_text())
     processed = [model_report(path, plan) for path in args.events]
     by_model = {r["model"]: (r, raw) for r, raw in processed}
-    if len(by_model) != len(plan["models"]):
+    if len(processed) != len(plan["models"]) or len(by_model) != len(plan["models"]):
         raise ValueError("each frozen model must appear exactly once")
     ordered = [by_model[m["model"]] for m in plan["models"]]
     reports = [r for r, _ in ordered]
@@ -169,6 +196,36 @@ def main():
     summary = {"plan": plan, "models": reports, "archives": archives,
                "reported_panel_cost_usd": sum(r["reported_cost_usd"] for r in reports),
                "semantic_status": "not measured; no independent semantic annotations"}
+    operational = Path("results/acl2027-operational")
+    if operational.is_dir():
+        all_events = [
+            json.loads(line)
+            for _, raw in ordered for line in raw.decode().splitlines() if line.strip()
+        ]
+        for path in sorted(operational.glob("*.gz")):
+            all_events.extend(json.loads(line) for line in gzip.decompress(path.read_bytes()).decode().splitlines())
+        observed = [e for e in all_events if e["event"] == "study_turn"]
+        conservative_known = 0.0
+        for turn in observed:
+            usage = turn["usage"]
+            upstream = (usage.get("cost_details") or {}).get("upstream_inference_cost") or 0
+            conservative_known += usage["cost"] + upstream
+        failed = [e for e in all_events if e["event"] == "study_request_failed"]
+        restricted_starts = [e for e in all_events if e["event"] == "study_started"
+                             and e["model"] == "google/gemini-2.5-flash-lite"
+                             and e["max_calls"] > 6]
+        # Explicit recorded policy: charge the one ambiguous restricted request
+        # at its full bound; no inference that the provider billed that amount.
+        ceilings = sum(e["key_credit_preflight"]["per_request_reservation_usd"] for e in restricted_starts)
+        summary["pilot_accounting"] = {
+            "observed_responses_including_excluded_runs": len(observed),
+            "known_reported_api_cost_usd": sum(t["reported_cost_usd"] for t in observed),
+            "conservative_known_debit_usd": conservative_known,
+            "ambiguous_request_ceiling_usd": ceilings,
+            "conservative_total_debit_usd": conservative_known + ceilings,
+            "logged_failed_requests": len(failed),
+            "note": "Includes excluded runs. Upstream fees may be double-counted. The ambiguous charge is an upper-bound debit, not a known invoice charge.",
+        }
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     table, contrast = render_tables(reports, plan["conditions"])
     (args.output / "recurrence-table.tex").write_text(table)

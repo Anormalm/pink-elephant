@@ -1,6 +1,14 @@
 # Related work and positioning
 
-Checked through **4 December 2026**. This is a targeted research review, not an exhaustive systematic search. Primary sources were searched around contextual entrainment, correction, negative constraints, error persistence, agent memory, context pollution, and artifact propagation. Venue labels below distinguish proceedings papers from preprints; an under-review claim is not treated as acceptance.
+Checked through **11 December 2026** (original review 4 December; targeted update below). This is a targeted research review, not an exhaustive systematic search. Primary sources were searched around contextual entrainment, correction, negative constraints, error persistence, agent memory, context pollution, and artifact propagation. Venue labels below distinguish proceedings papers from preprints; an under-review claim is not treated as acceptance.
+
+## 11 December update
+
+- [Xu et al., LLM Memory After Source Revocation](https://arxiv.org/abs/2612.12564), submitted 8 December 2026; the primary record states acceptance at TrustAI-BD 2026 at IEEE BigData. Its abstract describes human-labeled persistence and useful-content losses after memory transformations, followed by recovery over stored dependencies. This is a closer setting for genuine generated-note transfer than our authored-note fixture. Only the primary abstract/metadata were inspected in this update; do not infer detailed experimental properties beyond them.
+- [Qian et al., Do LLMs Forget What They Should?](https://proceedings.iclr.cc/paper_files/paper/2026/hash/b13d00a62d438856cfe6fbd13b6b2cb8-Abstract-Conference.html), ICLR 2026 proceedings. ICF-Bench studies selective forgetting across 2,000 annotated multi-turn dialogues. Our small fixed-checkpoint study is not a substitute for that broader benchmark. Primary abstract and author record checked.
+- [Takashiro et al., Answer When Needed, Forget When Not](https://aclanthology.org/2025.findings-acl.1276/), Findings of ACL 2025. The paper fine-tunes models for contextual knowledge withholding and distinguishes output behavior from retained internal information. Primary abstract and bibliographic record checked.
+
+The ACL 2027 manuscript consequently focuses on observable lexical recurrence and exact output contracts. It does not claim to introduce forgetting, establish semantic irrelevance, or demonstrate cross-artifact causal transmission.
 
 ## Bottom line
 
@@ -10,7 +18,7 @@ The most defensible research question is narrower:
 
 > After a common, independently verified functional repair, do correction representations and genuinely generated artifacts cause task-unnecessary semantic references in later work, under matched task information and measured utility?
 
-This remains a proposed contribution. The repository currently provides no real-model evidence that establishes the effect.
+This remains a proposed broader contribution. The controlled-text pilot cannot establish this effect even when real-model lexical results are available: independent relevance judgments and genuine artifact handoffs are different evidence requirements.
 
 ## Closest recent work
 

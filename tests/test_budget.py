@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -9,10 +11,19 @@ from unittest.mock import patch
 
 from pink_elephant.adapters import AdapterError, AdapterRequest, OpenRouterChatAdapter
 from pink_elephant.budget import BudgetError, BudgetLedger
+from pink_elephant.cli import main
 from tests.test_openrouter import Response
 
 
 class BudgetTests(unittest.TestCase):
+    def test_cli_does_not_silently_ignore_ledger_for_another_provider(self):
+        output = io.StringIO()
+        with contextlib.redirect_stderr(output):
+            status = main(["study-run", "not-read.json", "--adapter", "echo",
+                           "--max-calls", "1", "--budget-ledger", "not-created.sqlite"])
+        self.assertEqual(status, 2)
+        self.assertIn("only by the OpenRouter", output.getvalue())
+
     def test_shared_cap_atomic_across_threads(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ledger.sqlite"

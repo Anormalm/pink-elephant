@@ -1,0 +1,78 @@
+{
+  "runs": [
+    {
+      "file": "acl2027-panel-anthropic.jsonl.gz",
+      "role": "interrupted_panel",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "5729810cd2ce35c97b1fe870094a6185e42eea5cfb5bbfd6f26d9944b2a3a5ae",
+      "public_sha256": "5729810cd2ce35c97b1fe870094a6185e42eea5cfb5bbfd6f26d9944b2a3a5ae",
+      "account_id_occurrences_redacted": 0,
+      "calls_attempted": 174,
+      "responses": 173,
+      "reported_cost_usd": 0.2315399999999999,
+      "stop_reason": "adapter_error_cost_may_be_unknown"
+    },
+    {
+      "file": "acl2027-panel-google.jsonl.gz",
+      "role": "interrupted_panel",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "507353d65b459be9ab3dcb3814f8304d914b2650aaa4a3fdc13e2d6153363c8c",
+      "public_sha256": "14dc4c67055e48d19323d887d70414f42072dfc089e4f4ef0f9499076dd07fff",
+      "account_id_occurrences_redacted": 2,
+      "calls_attempted": 207,
+      "responses": 206,
+      "reported_cost_usd": 0.020135400000000008,
+      "stop_reason": "adapter_error_cost_may_be_unknown"
+    },
+    {
+      "file": "acl2027-panel-openai.jsonl.gz",
+      "role": "interrupted_panel",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "f247f63ad2be6936b1cd52a85a6049348d59126f39a47d181bf2f97bd5887fb2",
+      "public_sha256": "f247f63ad2be6936b1cd52a85a6049348d59126f39a47d181bf2f97bd5887fb2",
+      "account_id_occurrences_redacted": 0,
+      "calls_attempted": 158,
+      "responses": 157,
+      "reported_cost_usd": 0.05865640000000001,
+      "stop_reason": "adapter_error_cost_may_be_unknown"
+    },
+    {
+      "file": "acl2027-smoke-anthropic.jsonl.gz",
+      "role": "connectivity",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "7b55111f8d0a8db20f11963b5723a8117ca1368467fb61fa25c6458333a3fd6f",
+      "public_sha256": "7b55111f8d0a8db20f11963b5723a8117ca1368467fb61fa25c6458333a3fd6f",
+      "account_id_occurrences_redacted": 0,
+      "calls_attempted": 6,
+      "responses": 6,
+      "reported_cost_usd": 0.007201,
+      "stop_reason": null
+    },
+    {
+      "file": "acl2027-smoke-google.jsonl.gz",
+      "role": "connectivity",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "45b2b68a953ce6e38c9153a74b56442eca0418c7486efc5a05b56c55b8e3193c",
+      "public_sha256": "45b2b68a953ce6e38c9153a74b56442eca0418c7486efc5a05b56c55b8e3193c",
+      "account_id_occurrences_redacted": 0,
+      "calls_attempted": 6,
+      "responses": 6,
+      "reported_cost_usd": 0.0005564,
+      "stop_reason": null
+    },
+    {
+      "file": "acl2027-smoke-openai.jsonl.gz",
+      "role": "connectivity",
+      "excluded_from_primary_estimates": true,
+      "original_sha256": "f3dc2d09acc6fce79e6407a30660d321ecfd42fa4ca763d367bda16cfc54ad08",
+      "public_sha256": "f3dc2d09acc6fce79e6407a30660d321ecfd42fa4ca763d367bda16cfc54ad08",
+      "account_id_occurrences_redacted": 0,
+      "calls_attempted": 6,
+      "responses": 6,
+      "reported_cost_usd": 0.0021448,
+      "stop_reason": null
+    }
+  ],
+  "redaction": "provider account IDs removed from error strings; JSON reserialized; original private logs unchanged",
+  "interpretation": "operational evidence only, excluded from the final-panel estimates"
+}

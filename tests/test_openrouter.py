@@ -24,6 +24,18 @@ class Response:
 
 
 class OpenRouterTests(unittest.TestCase):
+    def test_http_errors_do_not_persist_account_identifiers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            adapter = OpenRouterChatAdapter("vendor/model", api_key="secret")
+            with patch.object(adapter, "_post", side_effect=AdapterError(
+                'HTTP 400 from provider: {"user_id":"user_Example123","key":"secret"}'
+            )), self.assertRaises(AdapterError) as caught:
+                adapter.run(AdapterRequest("s", "p", (), root, root, "id", "stage", 1))
+            self.assertIn("HTTP 400", str(caught.exception))
+            self.assertNotIn("user_Example123", str(caught.exception))
+            self.assertNotIn("secret", str(caught.exception))
+
     def test_local_key_file_is_used_without_exposing_contents(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "key.txt"

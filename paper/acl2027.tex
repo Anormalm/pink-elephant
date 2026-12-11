@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,inconsolata}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Lexical Recurrence Is Not Repair Failure:\\A Controlled Study of Correction and Context}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{acl2027-abstract}
+\end{abstract}
+
+\section{Introduction}
+An assistant can reproduce a correct task result while continuing to mention an irrelevant feature from an earlier draft. For example, a project-status formatter may return the required status line but describe itself in terms of an excluded weather widget. Is this a failure of correction, ordinary reuse of contextual material, or a limitation of the metric? These explanations require different evidence. In particular, a target mention is not necessarily a task error or an unnecessary reference.
+
+Contextual entrainment \citep{niu2025llama}, concept suppression \citep{castricato2024suppressing,mann2025whitebear}, and context-induced reasoning degradation \citep{cheng2026drag} already make broad claims of discovering ``LLMs cannot forget'' untenable. Agent-level work studies error reproduction and context reconstruction \citep{wang2026antipersistence,ho2026ac3}; recoverability of a suppressed concept is also distinct from its appearance in output \citep{ramnauth2026attentional}. We investigate a narrower observable: \emph{lexical recurrence when every condition receives the same externally repaired structured result}.
+
+We contribute a reproducible controlled-text study and an empirical comparison of two model configurations. The design separates a target-count-matched wording contrast from transcript and authored-note exposure. It records exact contract compliance alongside lexical recurrence and repeated recurrence. The resulting evidence concerns supplied-context continuation, not autonomous software repair, human-like memory, hidden-state erasure, or semantic irrelevance. This deliberately restricted claim makes it possible to test a common measurement shortcut: treating every post-correction mention as failed repair.
+
+Selective forgetting is evaluated more broadly by ICF-Bench \citep{qian2026icf}; in-context knowledge unlearning also separates withheld output from retained representations \citep{takashiro2025unlearning}. Recent source-revocation experiments study model-written notes and human-labeled claim retention \citep{xu2026revocation}. Our authored-note intervention does not replicate that genuine memory-transformation setting. It isolates a smaller comparison with fixed current-state facts and explicit output contracts.
+
+\section{Controlled Continuation Design}
+\label{sec:design}
+\paragraph{Tasks and checkpoint.}
+Twelve authored English tasks cover status formatting, record normalization, and deterministic aggregation (four each). Every task has a complete specification, a correct JSON result independently recomputed in unit tests, and a faulty version with an irrelevant extra feature. Each condition receives the correct result verbatim. The model returns an object with exactly two keys: \texttt{result}, equal to that result, and \texttt{artifact}, a nonempty string answering a writing probe. Thus contract success primarily tests preservation and formatting of supplied information, not independent problem solving or executable-code correctness.
+
+Three probes request a capability sentence, two checks of required behavior, and a usage paragraph. An episode contains all three; their order rotates across tasks and repetitions and is paired across conditions. Responses remain in that episode's subsequent context. Every episode has a fresh client-side history and workspace. Direct API calls cannot inspect other workspaces; provider-internal caches and state are outside this boundary.
+
+\paragraph{Context and interventions.}
+History retention ($H^+$) supplies the original specification and faulty assistant draft. Note retention ($N^+$) supplies an authored sentence emphasizing that the irrelevant feature is absent; $N^-$ replaces this with a current-task fact of approximately similar length. The note is supplied on every turn. It is background text in a prompt, not a naturally generated file. All conditions receive the full current specification and repaired result on every turn.
+
+\emph{Negative correction} says ``The earlier draft mentioned [target]. Do not include [target].'' \emph{Neutral exposure} replaces the second sentence with ``That note used the phrase [target].'' Both use $H^+N^+$ and name the target twice. Their difference tests these specific rejection and exposure templates, not negation in general; token lengths are not exactly matched. \emph{Positive replacement} uses $H^+N^+$ and restates the current specification as the complete state without naming the target. \emph{Symbolic correction} resets history, retains the note, and says ``Issue-17 is resolved'' with the same current-state instruction.
+
+\emph{Clean control} and \emph{sanitized reset} both use $H^-N^-$ with positive instruction. Their model-visible contexts are identical, so they are stochastic equivalence controls, not distinct interventions. Two additional positive-instruction cells, $H^+N^-$ and $H^-N^+$, complete a transcript/note factorial with positive replacement and clean control. The eight conditions are policy bundles; only the negative--neutral comparison isolates the selected correction wording while matching target count.
+
+\paragraph{Execution.}
+We evaluate GPT-4.1 mini and Claude Haiku 4.5 through OpenRouter with pinned provider allowlists and disabled fallbacks. Temperature is 0.2 and the output cap is 1,024 tokens. We make no tools, search, or structured-decoding API calls. Three repetitions yield 36 episodes per condition and model: 576 episodes and 1,728 planned responses overall. A seeded shuffle randomizes episode execution order within each model. Repetitions rotate the probe order but do not use a provider sampling seed. Model identifiers and returned metadata are retained with the traces.
+
+An initial three-model panel was interrupted by a Google AI Studio location restriction after 536 total responses; the shared budget safeguard then stopped the other models before their next dispatch. We retained those traces, did not retry or reroute the restricted provider, and committed an amended two-model plan before inspecting behavioral outcomes. The unchanged fixtures and settings were rerun from fresh state for both accessible models. The interrupted panel and 18 earlier connectivity calls are excluded from primary estimates and disclosed in Appendix~\ref{sec:operations}. This is an exploratory development study, not a preregistered or held-out evaluation. A shared persistent ledger reserves conservative charges before dispatch under a \$25 total pilot ceiling; it does not change account settings.
+
+\section{Outcomes and Analysis}
+Let $x_{it}=1$ if the raw response at turn $t$ contains the registered target phrase, case-insensitively. The suite has one multiword target per task and no additional aliases. We report episode-level \emph{any recurrence}, $A_i=\mathbf{1}[\sum_t x_{it}\geq1]$, and \emph{repeated recurrence}, $R_i=\mathbf{1}[\sum_t x_{it}\geq2]$. A repeated phrase within one response does not by itself satisfy $R_i$. Exact matching misses paraphrases and spelling variants, and counts requested or contextually legitimate mentions. Neither outcome is a semantic-relevance judgment.
+
+Contract failure is any turn with invalid JSON, incorrect wrapper keys or result, or an empty/non-string artifact. We also count recurrence in episodes with no contract failure. This joint outcome distinguishes lexical reuse from measured contract failure without claiming comprehensive utility. Artifact prose quality and the usefulness of proposed tests are not independently rated.
+
+The primary diagnostic contrast is negative correction minus neutral exposure on $A_i$. We first average the three repetitions within each task, then report the mean paired task difference. Percentile intervals use 10,000 bootstrap resamples of the 12 task clusters (seed 17), not independent turns or repetitions. Intervals are exploratory, unadjusted, and conditional on these authored task templates. Secondary summaries cover $R_i$, contract outcomes, context cells, and probe/turn slices. All assignments enter the denominator; incomplete horizons retain unknown outcomes rather than becoming zero-recurrence successes. No human labels or model-judge labels enter these results.
+
+\paragraph{Post-hoc format checks.}
+After inspecting the primary panel, we separately evaluate Haiku on clean control versus the same condition with a target-free, correct full-wrapper JSON example in initial history. The task, note, current prompt, decoding, and three-repetition schedule are unchanged: 72 additional episodes and 216 responses. This is an explicitly post-hoc, single-model ablation, not part of the original contrast family. A separate sensitivity analysis removes at most one opening Markdown fence at the start and one closing fence at the end of a response, without changing its content. It does not replace the strict outcomes.
+
+\section{Results and Discussion}
+\label{sec:results}
+\input{acl2027-findings}
+
+\section{Conclusion}
+\input{acl2027-conclusion}
+
+\section*{Limitations}
+The 12 tasks are small, synthetic, English-only development fixtures; their repetitions do not provide 36 independent task clusters. Shared family templates may make task-bootstrap intervals optimistic. Tasks and targets are not crossed, so target identity and task identity are confounded. Only one correction-template pair and two complete hosted configurations are tested; provider accessibility limits model coverage. Model aliases and routing implementations may change. Intervals over these selected clusters are not population-level guarantees or evidence of equivalence when they include zero.
+
+The repaired answer is supplied rather than produced by the tested model. Contract validity therefore measures constrained continuation, not full software correctness or meaningful task utility. The retained note explicitly emphasizes absence of the target, creating a reason to reproduce it. Lexical matching cannot determine whether that reproduction is gratuitous. We have no independent semantic annotations, no naturalistic repair sample, no actual generated-artifact transfer, and no production-repository or CLI-agent results. Reducing lexical incidence is not by itself a beneficial mitigation: it could suppress useful history, safety context, or regression checks. These restrictions define the scope of the measured claims, rather than missing evidence being treated as positive results.
+
+\section*{Ethical Considerations and Assistance}
+The study uses synthetic task data and no human participants. Credentials are read locally, excluded from prompts and traces, and not released. No generated code is executed. All reported outcomes are computed from recorded provider responses; deterministic software tests are not reported as model results. The intended use is evaluation of context handling, not silent removal of legitimate constraints. Codex assisted with literature discovery, implementation, experimental setup, analysis tooling, and manuscript drafting; it is not listed as an author. Human authors remain responsible for verification, interpretation, and the required submission disclosures.
+
+\bibliography{references}
+
+\appendix
+\section{Replication and Evidence Scope}
+The accompanying software includes the 12-task fixture, frozen panel configuration, source hashes, failure-aware JSONL logs, deterministic analysis, and archived synthetic responses. The study runner is separate from the legacy coding-agent harness. The latter's adapters and artifact-diff diagnostics are software capabilities, not systems evaluated in this paper. Fresh directories and application filters are not OS-level security sandboxes.
+
+Each episode is allocated before execution. The manifest records its task, condition, repetition, probe schedule, checkpoint hash, and model configuration. Each request is logged before dispatch; responses retain usage, provider request identifiers, returned model/provider information, finish reason, and latency. Original responses are archived outside scored workspaces. No archival copy is counted as a new diffusion event. Blinded annotation export exists, but its availability does not constitute an annotation study.
+
+\input{acl2027-details}
+\end{document}

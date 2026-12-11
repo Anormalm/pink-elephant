@@ -1,6 +1,6 @@
 # Offline validation record
 
-Date: 11 December 2026. Package version: 0.2.0.
+Pre-inference snapshot: 11 December 2026. Package version: 0.2.0. Later live experimental evidence is recorded separately in the ACL panel release; the zero-inference statement below describes this earlier software-only check.
 
 This record is **software verification only**, not an empirical result about language models.
 
