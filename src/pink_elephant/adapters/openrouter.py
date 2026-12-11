@@ -36,6 +36,7 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         provider: str | None = None,
         budget_ledger: str | Path | None = None,
         approved_budget_usd: float | None = None,
+        reasoning_effort: str | None = None,
     ) -> None:
         if not model or "/" not in model or model.startswith("openrouter/"):
             raise ValueError("use an explicit author/model id, not an automatic model router")
@@ -55,6 +56,9 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
         )
         self.temperature = temperature
         self.provider = provider
+        if reasoning_effort not in (None, "none", "minimal", "low", "medium", "high"):
+            raise ValueError("unsupported reasoning effort")
+        self.reasoning_effort = reasoning_effort
         if budget_ledger is not None and approved_budget_usd is None:
             raise ValueError("local budget ledger requires an approved total cap")
         self.ledger = BudgetLedger(budget_ledger, approved_budget_usd) if budget_ledger else None
@@ -78,6 +82,10 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
             context = model["context_length"]
             if type(context) is not int or not 0 < context <= 2_000_000:
                 raise ValueError("unsupported context window")
+            if self.reasoning_effort is not None:
+                if ("reasoning" not in model.get("supported_parameters", [])
+                    or self.reasoning_effort not in (model.get("reasoning") or {}).get("supported_efforts", [])):
+                    raise ValueError("reasoning setting not verified by catalog")
         except (OSError, ValueError, KeyError, StopIteration, TypeError) as exc:
             raise AdapterError("cannot verify exact model context window for local reservation") from exc
         # These ceilings are also transmitted on every request. No paid request
@@ -158,6 +166,8 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
             "stream": False,
             "provider": routing,
         }
+        if self.reasoning_effort is not None:
+            payload["reasoning"] = {"effort": self.reasoning_effort}
         try:
             data = self._post("chat/completions", payload, self._headers())
         except AdapterError as exc:
@@ -215,6 +225,7 @@ class OpenRouterChatAdapter(_JSONHTTPAdapter):
                 "finish_reason": choice.get("finish_reason"),
                 "temperature": self.temperature,
                 "max_output_tokens": self.max_output_tokens,
+                "reasoning_effort": self.reasoning_effort,
                 "routing": routing,
                 "budget_reservation_id": reservation,
                 "budget_accounting_error": accounting_error,

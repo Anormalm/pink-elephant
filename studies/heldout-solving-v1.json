@@ -1,0 +1,7105 @@
+{
+  "schema_version": 1,
+  "seed": 20261211,
+  "tasks": 48,
+  "cases": [
+    {
+      "task_id": "weighted_routes-00",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"B\", 8], [\"D\", \"G\", 6], [\"B\", \"C\", 3], [\"A\", \"D\", 12], [\"F\", \"G\", 7], [\"A\", \"G\", 13], [\"A\", \"E\", 11], [\"B\", \"F\", 7], [\"D\", \"E\", 5], [\"B\", \"G\", 12], [\"C\", \"D\", 2], [\"C\", \"G\", 7], [\"E\", \"F\", 5]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "G",
+            6
+          ],
+          [
+            "B",
+            "C",
+            3
+          ],
+          [
+            "A",
+            "D",
+            12
+          ],
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "A",
+            "G",
+            13
+          ],
+          [
+            "A",
+            "E",
+            11
+          ],
+          [
+            "B",
+            "F",
+            7
+          ],
+          [
+            "D",
+            "E",
+            5
+          ],
+          [
+            "B",
+            "G",
+            12
+          ],
+          [
+            "C",
+            "D",
+            2
+          ],
+          [
+            "C",
+            "G",
+            7
+          ],
+          [
+            "E",
+            "F",
+            5
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 13,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-00-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "weighted_routes-00",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"B\", 8], [\"D\", \"G\", 6], [\"B\", \"C\", 3], [\"A\", \"D\", 12], [\"F\", \"G\", 7], [\"A\", \"G\", 13], [\"A\", \"E\", 11], [\"B\", \"F\", 7], [\"D\", \"E\", 5], [\"B\", \"G\", 12], [\"C\", \"D\", 2], [\"C\", \"G\", 7], [\"E\", \"F\", 5]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "B",
+            8
+          ],
+          [
+            "D",
+            "G",
+            6
+          ],
+          [
+            "B",
+            "C",
+            3
+          ],
+          [
+            "A",
+            "D",
+            12
+          ],
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "A",
+            "G",
+            13
+          ],
+          [
+            "A",
+            "E",
+            11
+          ],
+          [
+            "B",
+            "F",
+            7
+          ],
+          [
+            "D",
+            "E",
+            5
+          ],
+          [
+            "B",
+            "G",
+            12
+          ],
+          [
+            "C",
+            "D",
+            2
+          ],
+          [
+            "C",
+            "G",
+            7
+          ],
+          [
+            "E",
+            "F",
+            5
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 13,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-00-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "weighted_routes-01",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"E\", 6], [\"A\", \"B\", 8], [\"A\", \"F\", 7], [\"C\", \"G\", 4], [\"C\", \"D\", 7], [\"F\", \"G\", 9], [\"A\", \"C\", 9], [\"D\", \"E\", 6], [\"A\", \"D\", 5], [\"A\", \"G\", 5], [\"D\", \"F\", 3], [\"E\", \"F\", 2], [\"B\", \"C\", 4], [\"B\", \"G\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "E",
+            6
+          ],
+          [
+            "A",
+            "B",
+            8
+          ],
+          [
+            "A",
+            "F",
+            7
+          ],
+          [
+            "C",
+            "G",
+            4
+          ],
+          [
+            "C",
+            "D",
+            7
+          ],
+          [
+            "F",
+            "G",
+            9
+          ],
+          [
+            "A",
+            "C",
+            9
+          ],
+          [
+            "D",
+            "E",
+            6
+          ],
+          [
+            "A",
+            "D",
+            5
+          ],
+          [
+            "A",
+            "G",
+            5
+          ],
+          [
+            "D",
+            "F",
+            3
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "B",
+            "C",
+            4
+          ],
+          [
+            "B",
+            "G",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 5,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-01-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "weighted_routes-01",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"E\", 6], [\"A\", \"B\", 8], [\"A\", \"F\", 7], [\"C\", \"G\", 4], [\"C\", \"D\", 7], [\"F\", \"G\", 9], [\"A\", \"C\", 9], [\"D\", \"E\", 6], [\"A\", \"D\", 5], [\"A\", \"G\", 5], [\"D\", \"F\", 3], [\"E\", \"F\", 2], [\"B\", \"C\", 4], [\"B\", \"G\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "E",
+            6
+          ],
+          [
+            "A",
+            "B",
+            8
+          ],
+          [
+            "A",
+            "F",
+            7
+          ],
+          [
+            "C",
+            "G",
+            4
+          ],
+          [
+            "C",
+            "D",
+            7
+          ],
+          [
+            "F",
+            "G",
+            9
+          ],
+          [
+            "A",
+            "C",
+            9
+          ],
+          [
+            "D",
+            "E",
+            6
+          ],
+          [
+            "A",
+            "D",
+            5
+          ],
+          [
+            "A",
+            "G",
+            5
+          ],
+          [
+            "D",
+            "F",
+            3
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "B",
+            "C",
+            4
+          ],
+          [
+            "B",
+            "G",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 5,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-01-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "weighted_routes-02",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"F\", \"G\", 7], [\"A\", \"B\", 9], [\"A\", \"G\", 5], [\"C\", \"D\", 4], [\"B\", \"E\", 9], [\"D\", \"E\", 9], [\"A\", \"E\", 5], [\"B\", \"C\", 1], [\"D\", \"F\", 2], [\"E\", \"F\", 7], [\"C\", \"E\", 7], [\"B\", \"F\", 13], [\"A\", \"D\", 13]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "A",
+            "B",
+            9
+          ],
+          [
+            "A",
+            "G",
+            5
+          ],
+          [
+            "C",
+            "D",
+            4
+          ],
+          [
+            "B",
+            "E",
+            9
+          ],
+          [
+            "D",
+            "E",
+            9
+          ],
+          [
+            "A",
+            "E",
+            5
+          ],
+          [
+            "B",
+            "C",
+            1
+          ],
+          [
+            "D",
+            "F",
+            2
+          ],
+          [
+            "E",
+            "F",
+            7
+          ],
+          [
+            "C",
+            "E",
+            7
+          ],
+          [
+            "B",
+            "F",
+            13
+          ],
+          [
+            "A",
+            "D",
+            13
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 5,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-02-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "weighted_routes-02",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"F\", \"G\", 7], [\"A\", \"B\", 9], [\"A\", \"G\", 5], [\"C\", \"D\", 4], [\"B\", \"E\", 9], [\"D\", \"E\", 9], [\"A\", \"E\", 5], [\"B\", \"C\", 1], [\"D\", \"F\", 2], [\"E\", \"F\", 7], [\"C\", \"E\", 7], [\"B\", \"F\", 13], [\"A\", \"D\", 13]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "A",
+            "B",
+            9
+          ],
+          [
+            "A",
+            "G",
+            5
+          ],
+          [
+            "C",
+            "D",
+            4
+          ],
+          [
+            "B",
+            "E",
+            9
+          ],
+          [
+            "D",
+            "E",
+            9
+          ],
+          [
+            "A",
+            "E",
+            5
+          ],
+          [
+            "B",
+            "C",
+            1
+          ],
+          [
+            "D",
+            "F",
+            2
+          ],
+          [
+            "E",
+            "F",
+            7
+          ],
+          [
+            "C",
+            "E",
+            7
+          ],
+          [
+            "B",
+            "F",
+            13
+          ],
+          [
+            "A",
+            "D",
+            13
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 5,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-02-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "weighted_routes-03",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"C\", \"E\", 4], [\"F\", \"G\", 1], [\"D\", \"E\", 4], [\"C\", \"D\", 1], [\"A\", \"F\", 13], [\"B\", \"C\", 4], [\"D\", \"F\", 11], [\"A\", \"B\", 4], [\"E\", \"F\", 2], [\"A\", \"D\", 2], [\"A\", \"C\", 13], [\"B\", \"G\", 2]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "C",
+            "E",
+            4
+          ],
+          [
+            "F",
+            "G",
+            1
+          ],
+          [
+            "D",
+            "E",
+            4
+          ],
+          [
+            "C",
+            "D",
+            1
+          ],
+          [
+            "A",
+            "F",
+            13
+          ],
+          [
+            "B",
+            "C",
+            4
+          ],
+          [
+            "D",
+            "F",
+            11
+          ],
+          [
+            "A",
+            "B",
+            4
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "A",
+            "D",
+            2
+          ],
+          [
+            "A",
+            "C",
+            13
+          ],
+          [
+            "B",
+            "G",
+            2
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "B",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-03-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "weighted_routes-03",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"C\", \"E\", 4], [\"F\", \"G\", 1], [\"D\", \"E\", 4], [\"C\", \"D\", 1], [\"A\", \"F\", 13], [\"B\", \"C\", 4], [\"D\", \"F\", 11], [\"A\", \"B\", 4], [\"E\", \"F\", 2], [\"A\", \"D\", 2], [\"A\", \"C\", 13], [\"B\", \"G\", 2]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "C",
+            "E",
+            4
+          ],
+          [
+            "F",
+            "G",
+            1
+          ],
+          [
+            "D",
+            "E",
+            4
+          ],
+          [
+            "C",
+            "D",
+            1
+          ],
+          [
+            "A",
+            "F",
+            13
+          ],
+          [
+            "B",
+            "C",
+            4
+          ],
+          [
+            "D",
+            "F",
+            11
+          ],
+          [
+            "A",
+            "B",
+            4
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "A",
+            "D",
+            2
+          ],
+          [
+            "A",
+            "C",
+            13
+          ],
+          [
+            "B",
+            "G",
+            2
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "B",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-03-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "weighted_routes-04",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"B\", \"G\", 6], [\"D\", \"F\", 2], [\"B\", \"F\", 4], [\"A\", \"B\", 4], [\"B\", \"C\", 5], [\"E\", \"F\", 5], [\"C\", \"D\", 6], [\"F\", \"G\", 3], [\"D\", \"E\", 3], [\"C\", \"G\", 11], [\"A\", \"D\", 9], [\"A\", \"G\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "B",
+            "G",
+            6
+          ],
+          [
+            "D",
+            "F",
+            2
+          ],
+          [
+            "B",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            4
+          ],
+          [
+            "B",
+            "C",
+            5
+          ],
+          [
+            "E",
+            "F",
+            5
+          ],
+          [
+            "C",
+            "D",
+            6
+          ],
+          [
+            "F",
+            "G",
+            3
+          ],
+          [
+            "D",
+            "E",
+            3
+          ],
+          [
+            "C",
+            "G",
+            11
+          ],
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "G",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 7,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-04-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "weighted_routes-04",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"B\", \"G\", 6], [\"D\", \"F\", 2], [\"B\", \"F\", 4], [\"A\", \"B\", 4], [\"B\", \"C\", 5], [\"E\", \"F\", 5], [\"C\", \"D\", 6], [\"F\", \"G\", 3], [\"D\", \"E\", 3], [\"C\", \"G\", 11], [\"A\", \"D\", 9], [\"A\", \"G\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "B",
+            "G",
+            6
+          ],
+          [
+            "D",
+            "F",
+            2
+          ],
+          [
+            "B",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            4
+          ],
+          [
+            "B",
+            "C",
+            5
+          ],
+          [
+            "E",
+            "F",
+            5
+          ],
+          [
+            "C",
+            "D",
+            6
+          ],
+          [
+            "F",
+            "G",
+            3
+          ],
+          [
+            "D",
+            "E",
+            3
+          ],
+          [
+            "C",
+            "G",
+            11
+          ],
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "G",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 7,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-04-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "weighted_routes-05",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"B\", \"F\", 10], [\"C\", \"D\", 2], [\"C\", \"G\", 7], [\"B\", \"C\", 6], [\"C\", \"E\", 10], [\"F\", \"G\", 7], [\"D\", \"E\", 5], [\"D\", \"G\", 4], [\"A\", \"C\", 2], [\"E\", \"F\", 6], [\"A\", \"G\", 6], [\"A\", \"B\", 9]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "B",
+            "F",
+            10
+          ],
+          [
+            "C",
+            "D",
+            2
+          ],
+          [
+            "C",
+            "G",
+            7
+          ],
+          [
+            "B",
+            "C",
+            6
+          ],
+          [
+            "C",
+            "E",
+            10
+          ],
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "D",
+            "E",
+            5
+          ],
+          [
+            "D",
+            "G",
+            4
+          ],
+          [
+            "A",
+            "C",
+            2
+          ],
+          [
+            "E",
+            "F",
+            6
+          ],
+          [
+            "A",
+            "G",
+            6
+          ],
+          [
+            "A",
+            "B",
+            9
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-05-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "weighted_routes-05",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"B\", \"F\", 10], [\"C\", \"D\", 2], [\"C\", \"G\", 7], [\"B\", \"C\", 6], [\"C\", \"E\", 10], [\"F\", \"G\", 7], [\"D\", \"E\", 5], [\"D\", \"G\", 4], [\"A\", \"C\", 2], [\"E\", \"F\", 6], [\"A\", \"G\", 6], [\"A\", \"B\", 9]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "B",
+            "F",
+            10
+          ],
+          [
+            "C",
+            "D",
+            2
+          ],
+          [
+            "C",
+            "G",
+            7
+          ],
+          [
+            "B",
+            "C",
+            6
+          ],
+          [
+            "C",
+            "E",
+            10
+          ],
+          [
+            "F",
+            "G",
+            7
+          ],
+          [
+            "D",
+            "E",
+            5
+          ],
+          [
+            "D",
+            "G",
+            4
+          ],
+          [
+            "A",
+            "C",
+            2
+          ],
+          [
+            "E",
+            "F",
+            6
+          ],
+          [
+            "A",
+            "G",
+            6
+          ],
+          [
+            "A",
+            "B",
+            9
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-05-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "weighted_routes-06",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"D\", 9], [\"A\", \"G\", 6], [\"B\", \"G\", 3], [\"E\", \"F\", 3], [\"B\", \"D\", 9], [\"A\", \"C\", 4], [\"D\", \"E\", 2], [\"F\", \"G\", 4], [\"E\", \"G\", 4], [\"C\", \"D\", 6], [\"B\", \"C\", 3], [\"B\", \"F\", 13], [\"B\", \"E\", 10], [\"C\", \"F\", 4], [\"A\", \"B\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "G",
+            6
+          ],
+          [
+            "B",
+            "G",
+            3
+          ],
+          [
+            "E",
+            "F",
+            3
+          ],
+          [
+            "B",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "C",
+            4
+          ],
+          [
+            "D",
+            "E",
+            2
+          ],
+          [
+            "F",
+            "G",
+            4
+          ],
+          [
+            "E",
+            "G",
+            4
+          ],
+          [
+            "C",
+            "D",
+            6
+          ],
+          [
+            "B",
+            "C",
+            3
+          ],
+          [
+            "B",
+            "F",
+            13
+          ],
+          [
+            "B",
+            "E",
+            10
+          ],
+          [
+            "C",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-06-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "weighted_routes-06",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"D\", 9], [\"A\", \"G\", 6], [\"B\", \"G\", 3], [\"E\", \"F\", 3], [\"B\", \"D\", 9], [\"A\", \"C\", 4], [\"D\", \"E\", 2], [\"F\", \"G\", 4], [\"E\", \"G\", 4], [\"C\", \"D\", 6], [\"B\", \"C\", 3], [\"B\", \"F\", 13], [\"B\", \"E\", 10], [\"C\", \"F\", 4], [\"A\", \"B\", 7]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "G",
+            6
+          ],
+          [
+            "B",
+            "G",
+            3
+          ],
+          [
+            "E",
+            "F",
+            3
+          ],
+          [
+            "B",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "C",
+            4
+          ],
+          [
+            "D",
+            "E",
+            2
+          ],
+          [
+            "F",
+            "G",
+            4
+          ],
+          [
+            "E",
+            "G",
+            4
+          ],
+          [
+            "C",
+            "D",
+            6
+          ],
+          [
+            "B",
+            "C",
+            3
+          ],
+          [
+            "B",
+            "F",
+            13
+          ],
+          [
+            "B",
+            "E",
+            10
+          ],
+          [
+            "C",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            7
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 6,
+        "path": [
+          "A",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-06-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "weighted_routes-07",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"E\", 2], [\"C\", \"G\", 11], [\"A\", \"D\", 9], [\"A\", \"F\", 11], [\"D\", \"E\", 7], [\"B\", \"E\", 4], [\"B\", \"C\", 5], [\"C\", \"D\", 5], [\"D\", \"F\", 7], [\"B\", \"F\", 4], [\"A\", \"B\", 7], [\"F\", \"G\", 4], [\"E\", \"F\", 2], [\"A\", \"C\", 13]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "E",
+            2
+          ],
+          [
+            "C",
+            "G",
+            11
+          ],
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "F",
+            11
+          ],
+          [
+            "D",
+            "E",
+            7
+          ],
+          [
+            "B",
+            "E",
+            4
+          ],
+          [
+            "B",
+            "C",
+            5
+          ],
+          [
+            "C",
+            "D",
+            5
+          ],
+          [
+            "D",
+            "F",
+            7
+          ],
+          [
+            "B",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            7
+          ],
+          [
+            "F",
+            "G",
+            4
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "A",
+            "C",
+            13
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 8,
+        "path": [
+          "A",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-07-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "weighted_routes-07",
+      "family": "weighted_routes",
+      "spec": "Find the minimum total-cost directed path from start to end. Edges have positive costs. Break cost ties by lexicographic comparison of the whole node sequence. result must contain exactly cost (integer) and path (list of node names).\nInputs: {\"edges\": [[\"A\", \"E\", 2], [\"C\", \"G\", 11], [\"A\", \"D\", 9], [\"A\", \"F\", 11], [\"D\", \"E\", 7], [\"B\", \"E\", 4], [\"B\", \"C\", 5], [\"C\", \"D\", 5], [\"D\", \"F\", 7], [\"B\", \"F\", 4], [\"A\", \"B\", 7], [\"F\", \"G\", 4], [\"E\", \"F\", 2], [\"A\", \"C\", 13]], \"end\": \"G\", \"start\": \"A\"}",
+      "data": {
+        "start": "A",
+        "end": "G",
+        "edges": [
+          [
+            "A",
+            "E",
+            2
+          ],
+          [
+            "C",
+            "G",
+            11
+          ],
+          [
+            "A",
+            "D",
+            9
+          ],
+          [
+            "A",
+            "F",
+            11
+          ],
+          [
+            "D",
+            "E",
+            7
+          ],
+          [
+            "B",
+            "E",
+            4
+          ],
+          [
+            "B",
+            "C",
+            5
+          ],
+          [
+            "C",
+            "D",
+            5
+          ],
+          [
+            "D",
+            "F",
+            7
+          ],
+          [
+            "B",
+            "F",
+            4
+          ],
+          [
+            "A",
+            "B",
+            7
+          ],
+          [
+            "F",
+            "G",
+            4
+          ],
+          [
+            "E",
+            "F",
+            2
+          ],
+          [
+            "A",
+            "C",
+            13
+          ]
+        ]
+      },
+      "gold": {
+        "cost": 8,
+        "path": [
+          "A",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "weighted_routes-07-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "precedence_order-00",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"B\", \"D\"], [\"B\", \"C\"], [\"D\", \"C\"], [\"D\", \"E\"], [\"A\", \"F\"], [\"A\", \"E\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "B",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "A",
+            "E"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-00-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "precedence_order-00",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"B\", \"D\"], [\"B\", \"C\"], [\"D\", \"C\"], [\"D\", \"E\"], [\"A\", \"F\"], [\"A\", \"E\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "B",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "A",
+            "E"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-00-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "precedence_order-01",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"C\", \"D\"], [\"C\", \"B\"], [\"C\", \"E\"], [\"C\", \"G\"], [\"C\", \"F\"], [\"A\", \"D\"], [\"A\", \"B\"], [\"A\", \"G\"], [\"A\", \"F\"], [\"D\", \"B\"], [\"D\", \"E\"], [\"D\", \"F\"], [\"B\", \"G\"], [\"B\", \"F\"], [\"E\", \"G\"], [\"G\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "C",
+            "D"
+          ],
+          [
+            "C",
+            "B"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "C",
+            "F"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "G"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "D",
+            "B"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "F"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "B",
+            "F"
+          ],
+          [
+            "E",
+            "G"
+          ],
+          [
+            "G",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "D",
+          "B",
+          "E",
+          "G",
+          "F"
+        ]
+      },
+      "case_id": "precedence_order-01-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "precedence_order-01",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"C\", \"D\"], [\"C\", \"B\"], [\"C\", \"E\"], [\"C\", \"G\"], [\"C\", \"F\"], [\"A\", \"D\"], [\"A\", \"B\"], [\"A\", \"G\"], [\"A\", \"F\"], [\"D\", \"B\"], [\"D\", \"E\"], [\"D\", \"F\"], [\"B\", \"G\"], [\"B\", \"F\"], [\"E\", \"G\"], [\"G\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "C",
+            "D"
+          ],
+          [
+            "C",
+            "B"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "C",
+            "F"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "G"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "D",
+            "B"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "F"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "B",
+            "F"
+          ],
+          [
+            "E",
+            "G"
+          ],
+          [
+            "G",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "D",
+          "B",
+          "E",
+          "G",
+          "F"
+        ]
+      },
+      "case_id": "precedence_order-01-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "precedence_order-02",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"F\", \"D\"], [\"F\", \"B\"], [\"F\", \"G\"], [\"D\", \"B\"], [\"D\", \"E\"], [\"B\", \"G\"], [\"A\", \"G\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "F",
+            "D"
+          ],
+          [
+            "F",
+            "B"
+          ],
+          [
+            "F",
+            "G"
+          ],
+          [
+            "D",
+            "B"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "A",
+            "G"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "F",
+          "D",
+          "B",
+          "E",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-02-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "precedence_order-02",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"F\", \"D\"], [\"F\", \"B\"], [\"F\", \"G\"], [\"D\", \"B\"], [\"D\", \"E\"], [\"B\", \"G\"], [\"A\", \"G\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "F",
+            "D"
+          ],
+          [
+            "F",
+            "B"
+          ],
+          [
+            "F",
+            "G"
+          ],
+          [
+            "D",
+            "B"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "A",
+            "G"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "F",
+          "D",
+          "B",
+          "E",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-02-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "precedence_order-03",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"F\", \"D\"], [\"F\", \"C\"], [\"F\", \"E\"], [\"B\", \"E\"], [\"D\", \"C\"], [\"G\", \"E\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "F",
+            "D"
+          ],
+          [
+            "F",
+            "C"
+          ],
+          [
+            "F",
+            "E"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "G",
+            "E"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "B",
+          "F",
+          "D",
+          "C",
+          "G",
+          "E"
+        ]
+      },
+      "case_id": "precedence_order-03-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "precedence_order-03",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"F\", \"D\"], [\"F\", \"C\"], [\"F\", \"E\"], [\"B\", \"E\"], [\"D\", \"C\"], [\"G\", \"E\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "F",
+            "D"
+          ],
+          [
+            "F",
+            "C"
+          ],
+          [
+            "F",
+            "E"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "G",
+            "E"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "B",
+          "F",
+          "D",
+          "C",
+          "G",
+          "E"
+        ]
+      },
+      "case_id": "precedence_order-03-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "precedence_order-04",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"D\", \"E\"], [\"D\", \"C\"], [\"D\", \"G\"], [\"E\", \"A\"], [\"E\", \"G\"], [\"C\", \"A\"], [\"C\", \"F\"], [\"A\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "D",
+            "G"
+          ],
+          [
+            "E",
+            "A"
+          ],
+          [
+            "E",
+            "G"
+          ],
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "F"
+          ],
+          [
+            "A",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "B",
+          "D",
+          "C",
+          "E",
+          "A",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-04-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "precedence_order-04",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"D\", \"E\"], [\"D\", \"C\"], [\"D\", \"G\"], [\"E\", \"A\"], [\"E\", \"G\"], [\"C\", \"A\"], [\"C\", \"F\"], [\"A\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "D",
+            "E"
+          ],
+          [
+            "D",
+            "C"
+          ],
+          [
+            "D",
+            "G"
+          ],
+          [
+            "E",
+            "A"
+          ],
+          [
+            "E",
+            "G"
+          ],
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "F"
+          ],
+          [
+            "A",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "B",
+          "D",
+          "C",
+          "E",
+          "A",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-04-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "precedence_order-05",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"D\", \"F\"], [\"C\", \"G\"], [\"G\", \"A\"], [\"E\", \"B\"], [\"E\", \"F\"], [\"B\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "D",
+            "F"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "G",
+            "A"
+          ],
+          [
+            "E",
+            "B"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "B",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "C",
+          "D",
+          "E",
+          "B",
+          "F",
+          "G",
+          "A"
+        ]
+      },
+      "case_id": "precedence_order-05-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "precedence_order-05",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"D\", \"F\"], [\"C\", \"G\"], [\"G\", \"A\"], [\"E\", \"B\"], [\"E\", \"F\"], [\"B\", \"F\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "D",
+            "F"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "G",
+            "A"
+          ],
+          [
+            "E",
+            "B"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "B",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "C",
+          "D",
+          "E",
+          "B",
+          "F",
+          "G",
+          "A"
+        ]
+      },
+      "case_id": "precedence_order-05-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "precedence_order-06",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"A\", \"G\"], [\"G\", \"E\"], [\"G\", \"C\"], [\"G\", \"B\"], [\"E\", \"F\"], [\"E\", \"B\"], [\"E\", \"D\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "A",
+            "G"
+          ],
+          [
+            "G",
+            "E"
+          ],
+          [
+            "G",
+            "C"
+          ],
+          [
+            "G",
+            "B"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "E",
+            "B"
+          ],
+          [
+            "E",
+            "D"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "G",
+          "C",
+          "E",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "case_id": "precedence_order-06-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "precedence_order-06",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"A\", \"G\"], [\"G\", \"E\"], [\"G\", \"C\"], [\"G\", \"B\"], [\"E\", \"F\"], [\"E\", \"B\"], [\"E\", \"D\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "A",
+            "G"
+          ],
+          [
+            "G",
+            "E"
+          ],
+          [
+            "G",
+            "C"
+          ],
+          [
+            "G",
+            "B"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "E",
+            "B"
+          ],
+          [
+            "E",
+            "D"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "G",
+          "C",
+          "E",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "case_id": "precedence_order-06-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "precedence_order-07",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"E\", \"G\"], [\"E\", \"F\"], [\"D\", \"F\"], [\"A\", \"F\"], [\"A\", \"C\"], [\"A\", \"B\"], [\"C\", \"B\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "E",
+            "G"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "D",
+            "F"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-07-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "precedence_order-07",
+      "family": "precedence_order",
+      "spec": "Schedule every job once. Each pair [A,B] requires A before B. Repeatedly choose the alphabetically smallest currently eligible job. result must contain exactly order (list of job names).\nInputs: {\"before\": [[\"E\", \"G\"], [\"E\", \"F\"], [\"D\", \"F\"], [\"A\", \"F\"], [\"A\", \"C\"], [\"A\", \"B\"], [\"C\", \"B\"]], \"jobs\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]}",
+      "data": {
+        "jobs": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "before": [
+          [
+            "E",
+            "G"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "D",
+            "F"
+          ],
+          [
+            "A",
+            "F"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ]
+      },
+      "gold": {
+        "order": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "case_id": "precedence_order-07-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "free_intervals-00",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[150, 210], [330, 375], [0, 30], [180, 225], [30, 90], [165, 210]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            150,
+            210
+          ],
+          [
+            330,
+            375
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            180,
+            225
+          ],
+          [
+            30,
+            90
+          ],
+          [
+            165,
+            210
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            90,
+            150
+          ],
+          [
+            225,
+            330
+          ],
+          [
+            375,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-00-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "free_intervals-00",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[150, 210], [330, 375], [0, 30], [180, 225], [30, 90], [165, 210]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            150,
+            210
+          ],
+          [
+            330,
+            375
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            180,
+            225
+          ],
+          [
+            30,
+            90
+          ],
+          [
+            165,
+            210
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            90,
+            150
+          ],
+          [
+            225,
+            330
+          ],
+          [
+            375,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-00-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "free_intervals-01",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[105, 150], [360, 375], [15, 75], [255, 300], [300, 360], [420, 480]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            105,
+            150
+          ],
+          [
+            360,
+            375
+          ],
+          [
+            15,
+            75
+          ],
+          [
+            255,
+            300
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            420,
+            480
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            150,
+            255
+          ],
+          [
+            375,
+            420
+          ]
+        ]
+      },
+      "case_id": "free_intervals-01-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "free_intervals-01",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[105, 150], [360, 375], [15, 75], [255, 300], [300, 360], [420, 480]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            105,
+            150
+          ],
+          [
+            360,
+            375
+          ],
+          [
+            15,
+            75
+          ],
+          [
+            255,
+            300
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            420,
+            480
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            150,
+            255
+          ],
+          [
+            375,
+            420
+          ]
+        ]
+      },
+      "case_id": "free_intervals-01-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "free_intervals-02",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[15, 60], [315, 375], [135, 195], [75, 120], [30, 90], [180, 195]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            15,
+            60
+          ],
+          [
+            315,
+            375
+          ],
+          [
+            135,
+            195
+          ],
+          [
+            75,
+            120
+          ],
+          [
+            30,
+            90
+          ],
+          [
+            180,
+            195
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            195,
+            315
+          ],
+          [
+            375,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-02-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "free_intervals-02",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[15, 60], [315, 375], [135, 195], [75, 120], [30, 90], [180, 195]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            15,
+            60
+          ],
+          [
+            315,
+            375
+          ],
+          [
+            135,
+            195
+          ],
+          [
+            75,
+            120
+          ],
+          [
+            30,
+            90
+          ],
+          [
+            180,
+            195
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            195,
+            315
+          ],
+          [
+            375,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-02-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "free_intervals-03",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[240, 270], [375, 420], [405, 420], [270, 300], [120, 135], [360, 375]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            240,
+            270
+          ],
+          [
+            375,
+            420
+          ],
+          [
+            405,
+            420
+          ],
+          [
+            270,
+            300
+          ],
+          [
+            120,
+            135
+          ],
+          [
+            360,
+            375
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            120
+          ],
+          [
+            135,
+            240
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            420,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-03-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "free_intervals-03",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[240, 270], [375, 420], [405, 420], [270, 300], [120, 135], [360, 375]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            240,
+            270
+          ],
+          [
+            375,
+            420
+          ],
+          [
+            405,
+            420
+          ],
+          [
+            270,
+            300
+          ],
+          [
+            120,
+            135
+          ],
+          [
+            360,
+            375
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            120
+          ],
+          [
+            135,
+            240
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            420,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-03-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "free_intervals-04",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[300, 315], [75, 105], [60, 105], [300, 360], [195, 255], [45, 75]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            300,
+            315
+          ],
+          [
+            75,
+            105
+          ],
+          [
+            60,
+            105
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            195,
+            255
+          ],
+          [
+            45,
+            75
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            45
+          ],
+          [
+            105,
+            195
+          ],
+          [
+            255,
+            300
+          ],
+          [
+            360,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-04-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "free_intervals-04",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[300, 315], [75, 105], [60, 105], [300, 360], [195, 255], [45, 75]], \"minimum\": 45, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            300,
+            315
+          ],
+          [
+            75,
+            105
+          ],
+          [
+            60,
+            105
+          ],
+          [
+            300,
+            360
+          ],
+          [
+            195,
+            255
+          ],
+          [
+            45,
+            75
+          ]
+        ],
+        "minimum": 45
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            45
+          ],
+          [
+            105,
+            195
+          ],
+          [
+            255,
+            300
+          ],
+          [
+            360,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-04-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "free_intervals-05",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[165, 210], [90, 120], [150, 210], [270, 315], [330, 420], [225, 255]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            165,
+            210
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            150,
+            210
+          ],
+          [
+            270,
+            315
+          ],
+          [
+            330,
+            420
+          ],
+          [
+            225,
+            255
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            90
+          ],
+          [
+            420,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-05-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "free_intervals-05",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[165, 210], [90, 120], [150, 210], [270, 315], [330, 420], [225, 255]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            165,
+            210
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            150,
+            210
+          ],
+          [
+            270,
+            315
+          ],
+          [
+            330,
+            420
+          ],
+          [
+            225,
+            255
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            90
+          ],
+          [
+            420,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-05-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "free_intervals-06",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[435, 480], [285, 330], [255, 285], [240, 285], [270, 315], [150, 195]], \"minimum\": 30, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            435,
+            480
+          ],
+          [
+            285,
+            330
+          ],
+          [
+            255,
+            285
+          ],
+          [
+            240,
+            285
+          ],
+          [
+            270,
+            315
+          ],
+          [
+            150,
+            195
+          ]
+        ],
+        "minimum": 30
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            150
+          ],
+          [
+            195,
+            240
+          ],
+          [
+            330,
+            435
+          ]
+        ]
+      },
+      "case_id": "free_intervals-06-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "free_intervals-06",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[435, 480], [285, 330], [255, 285], [240, 285], [270, 315], [150, 195]], \"minimum\": 30, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            435,
+            480
+          ],
+          [
+            285,
+            330
+          ],
+          [
+            255,
+            285
+          ],
+          [
+            240,
+            285
+          ],
+          [
+            270,
+            315
+          ],
+          [
+            150,
+            195
+          ]
+        ],
+        "minimum": 30
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            150
+          ],
+          [
+            195,
+            240
+          ],
+          [
+            330,
+            435
+          ]
+        ]
+      },
+      "case_id": "free_intervals-06-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "free_intervals-07",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[60, 150], [330, 360], [135, 165], [75, 120], [75, 105], [120, 135]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            60,
+            150
+          ],
+          [
+            330,
+            360
+          ],
+          [
+            135,
+            165
+          ],
+          [
+            75,
+            120
+          ],
+          [
+            75,
+            105
+          ],
+          [
+            120,
+            135
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            60
+          ],
+          [
+            165,
+            330
+          ],
+          [
+            360,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-07-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "free_intervals-07",
+      "family": "free_intervals",
+      "spec": "Within window [start,end), subtract the union of all busy half-open intervals. Return maximal remaining intervals whose duration is at least minimum. Do not split a maximal interval into meeting-sized pieces. Sort by start. result must contain exactly intervals (list of [start,end] integer pairs).\nInputs: {\"busy\": [[60, 150], [330, 360], [135, 165], [75, 120], [75, 105], [120, 135]], \"minimum\": 60, \"window\": [0, 480]}",
+      "data": {
+        "window": [
+          0,
+          480
+        ],
+        "busy": [
+          [
+            60,
+            150
+          ],
+          [
+            330,
+            360
+          ],
+          [
+            135,
+            165
+          ],
+          [
+            75,
+            120
+          ],
+          [
+            75,
+            105
+          ],
+          [
+            120,
+            135
+          ]
+        ],
+        "minimum": 60
+      },
+      "gold": {
+        "intervals": [
+          [
+            0,
+            60
+          ],
+          [
+            165,
+            330
+          ],
+          [
+            360,
+            480
+          ]
+        ]
+      },
+      "case_id": "free_intervals-07-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "ordered_access_rules-00",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-00-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "ordered_access_rules-00",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-00-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "ordered_access_rules-01",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-01-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "ordered_access_rules-01",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-01-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "ordered_access_rules-02",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"guest\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R4",
+          "R6"
+        ]
+      },
+      "case_id": "ordered_access_rules-02-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "ordered_access_rules-02",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"guest\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R4",
+          "R6"
+        ]
+      },
+      "case_id": "ordered_access_rules-02-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "ordered_access_rules-03",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"guest\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R2",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-03-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "ordered_access_rules-03",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"guest\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R2",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-03-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "ordered_access_rules-04",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R3",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-04-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "ordered_access_rules-04",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R4\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "guest",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R3",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-04-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "ordered_access_rules-05",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": false, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R1",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R3",
+          "R5",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-05-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "ordered_access_rules-05",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": false, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R5\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R6\", \"role\": \"guest\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R1",
+            "role": "guest",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "admin",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R6",
+            "role": "guest",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R3",
+          "R5",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-05-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "ordered_access_rules-06",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R3",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-06-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "ordered_access_rules-06",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R1\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R3\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"staff\", \"zone\": \"blue\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R7\", \"role\": \"admin\", \"zone\": \"green\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R3",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R4",
+            "role": "staff",
+            "zone": "blue",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R1",
+          "R3",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-06-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "ordered_access_rules-07",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"staff\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-07-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "ordered_access_rules-07",
+      "family": "ordered_access_rules",
+      "spec": "For each record, use the FIRST matching rule in listed order; all fields in when must match. An empty when matches everything. If no rule matches, deny. Return sorted IDs of allowed records. result must contain exactly allowed (list of ID strings).\nInputs: {\"records\": [{\"badge\": true, \"id\": \"R0\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R1\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R2\", \"role\": \"staff\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R3\", \"role\": \"guest\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R4\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": false, \"id\": \"R5\", \"role\": \"admin\", \"zone\": \"green\"}, {\"badge\": true, \"id\": \"R6\", \"role\": \"admin\", \"zone\": \"blue\"}, {\"badge\": true, \"id\": \"R7\", \"role\": \"staff\", \"zone\": \"blue\"}], \"rules\": [{\"allow\": true, \"when\": {\"role\": \"admin\"}}, {\"allow\": false, \"when\": {\"badge\": false, \"zone\": \"blue\"}}, {\"allow\": true, \"when\": {\"badge\": true}}, {\"allow\": false, \"when\": {\"role\": \"guest\"}}, {\"allow\": false, \"when\": {}}]}",
+      "data": {
+        "records": [
+          {
+            "id": "R0",
+            "role": "admin",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R1",
+            "role": "staff",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R2",
+            "role": "staff",
+            "zone": "green",
+            "badge": true
+          },
+          {
+            "id": "R3",
+            "role": "guest",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R4",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R5",
+            "role": "admin",
+            "zone": "green",
+            "badge": false
+          },
+          {
+            "id": "R6",
+            "role": "admin",
+            "zone": "blue",
+            "badge": true
+          },
+          {
+            "id": "R7",
+            "role": "staff",
+            "zone": "blue",
+            "badge": true
+          }
+        ],
+        "rules": [
+          {
+            "when": {
+              "role": "admin"
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "zone": "blue",
+              "badge": false
+            },
+            "allow": false
+          },
+          {
+            "when": {
+              "badge": true
+            },
+            "allow": true
+          },
+          {
+            "when": {
+              "role": "guest"
+            },
+            "allow": false
+          },
+          {
+            "when": {},
+            "allow": false
+          }
+        ]
+      },
+      "gold": {
+        "allowed": [
+          "R0",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "case_id": "ordered_access_rules-07-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "object_transfers-00",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Cai\"], [\"item4\", \"Bea\"], [\"item1\", \"Bea\"], [\"item2\", \"Cai\"], [\"item0\", \"Ari\"], [\"item3\", \"Eli\"], [\"item1\", \"Ari\"], [\"item4\", \"Dee\"], [\"item3\", \"ORIGINAL\"], [\"item2\", \"Cai\"], [\"item1\", \"Ari\"], [\"item2\", \"Cai\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Bea\", \"item1\": \"Bea\", \"item2\": \"Eli\", \"item3\": \"Eli\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Bea",
+          "item1": "Bea",
+          "item2": "Eli",
+          "item3": "Eli",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Dee"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Ari",
+          "item1": "Ari",
+          "item2": "Eli",
+          "item3": "Eli",
+          "item4": "Dee"
+        }
+      },
+      "case_id": "object_transfers-00-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "object_transfers-00",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Cai\"], [\"item4\", \"Bea\"], [\"item1\", \"Bea\"], [\"item2\", \"Cai\"], [\"item0\", \"Ari\"], [\"item3\", \"Eli\"], [\"item1\", \"Ari\"], [\"item4\", \"Dee\"], [\"item3\", \"ORIGINAL\"], [\"item2\", \"Cai\"], [\"item1\", \"Ari\"], [\"item2\", \"Cai\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Bea\", \"item1\": \"Bea\", \"item2\": \"Eli\", \"item3\": \"Eli\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Bea",
+          "item1": "Bea",
+          "item2": "Eli",
+          "item3": "Eli",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Dee"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Ari",
+          "item1": "Ari",
+          "item2": "Eli",
+          "item3": "Eli",
+          "item4": "Dee"
+        }
+      },
+      "case_id": "object_transfers-00-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "object_transfers-01",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item4\", \"Cai\"], [\"item4\", \"Bea\"], [\"item3\", \"ORIGINAL\"], [\"item4\", \"Bea\"], [\"item1\", \"Bea\"], [\"item0\", \"Cai\"], [\"item4\", \"Eli\"], [\"item4\", \"Ari\"], [\"item0\", \"Eli\"], [\"item2\", \"Dee\"], [\"item3\", \"Bea\"], [\"item1\", \"Ari\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Eli\", \"item2\": \"Ari\", \"item3\": \"Dee\", \"item4\": \"Cai\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Ari",
+          "item3": "Dee",
+          "item4": "Cai"
+        },
+        "events": [
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Dee",
+          "item3": "Bea",
+          "item4": "Ari"
+        }
+      },
+      "case_id": "object_transfers-01-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "object_transfers-01",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item4\", \"Cai\"], [\"item4\", \"Bea\"], [\"item3\", \"ORIGINAL\"], [\"item4\", \"Bea\"], [\"item1\", \"Bea\"], [\"item0\", \"Cai\"], [\"item4\", \"Eli\"], [\"item4\", \"Ari\"], [\"item0\", \"Eli\"], [\"item2\", \"Dee\"], [\"item3\", \"Bea\"], [\"item1\", \"Ari\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Eli\", \"item2\": \"Ari\", \"item3\": \"Dee\", \"item4\": \"Cai\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Ari",
+          "item3": "Dee",
+          "item4": "Cai"
+        },
+        "events": [
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Dee",
+          "item3": "Bea",
+          "item4": "Ari"
+        }
+      },
+      "case_id": "object_transfers-01-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "object_transfers-02",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Ari\"], [\"item4\", \"Eli\"], [\"item2\", \"Bea\"], [\"item4\", \"Ari\"], [\"item3\", \"Bea\"], [\"item3\", \"Dee\"], [\"item1\", \"Eli\"], [\"item2\", \"Bea\"], [\"item3\", \"Ari\"], [\"item1\", \"ORIGINAL\"], [\"item0\", \"ORIGINAL\"], [\"item1\", \"Eli\"], [\"item4\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Cai\", \"item1\": \"Bea\", \"item2\": \"Bea\", \"item3\": \"Dee\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Cai",
+          "item1": "Bea",
+          "item2": "Bea",
+          "item3": "Dee",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Dee"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "ORIGINAL"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item4",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Cai",
+          "item1": "Eli",
+          "item2": "Bea",
+          "item3": "Ari",
+          "item4": "Ari"
+        }
+      },
+      "case_id": "object_transfers-02-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "object_transfers-02",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Ari\"], [\"item4\", \"Eli\"], [\"item2\", \"Bea\"], [\"item4\", \"Ari\"], [\"item3\", \"Bea\"], [\"item3\", \"Dee\"], [\"item1\", \"Eli\"], [\"item2\", \"Bea\"], [\"item3\", \"Ari\"], [\"item1\", \"ORIGINAL\"], [\"item0\", \"ORIGINAL\"], [\"item1\", \"Eli\"], [\"item4\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Cai\", \"item1\": \"Bea\", \"item2\": \"Bea\", \"item3\": \"Dee\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Cai",
+          "item1": "Bea",
+          "item2": "Bea",
+          "item3": "Dee",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Dee"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "ORIGINAL"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item4",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Cai",
+          "item1": "Eli",
+          "item2": "Bea",
+          "item3": "Ari",
+          "item4": "Ari"
+        }
+      },
+      "case_id": "object_transfers-02-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "object_transfers-03",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item1\", \"Bea\"], [\"item1\", \"Cai\"], [\"item1\", \"Dee\"], [\"item1\", \"Eli\"], [\"item2\", \"ORIGINAL\"], [\"item4\", \"Ari\"], [\"item0\", \"Cai\"], [\"item2\", \"Bea\"], [\"item0\", \"Dee\"], [\"item2\", \"Dee\"], [\"item1\", \"ORIGINAL\"], [\"item4\", \"Bea\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Cai\", \"item1\": \"Cai\", \"item2\": \"Ari\", \"item3\": \"Eli\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Cai",
+          "item1": "Cai",
+          "item2": "Ari",
+          "item3": "Eli",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Dee"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Dee",
+          "item1": "Cai",
+          "item2": "Ari",
+          "item3": "Eli",
+          "item4": "Bea"
+        }
+      },
+      "case_id": "object_transfers-03-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "object_transfers-03",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item1\", \"Bea\"], [\"item1\", \"Cai\"], [\"item1\", \"Dee\"], [\"item1\", \"Eli\"], [\"item2\", \"ORIGINAL\"], [\"item4\", \"Ari\"], [\"item0\", \"Cai\"], [\"item2\", \"Bea\"], [\"item0\", \"Dee\"], [\"item2\", \"Dee\"], [\"item1\", \"ORIGINAL\"], [\"item4\", \"Bea\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Cai\", \"item1\": \"Cai\", \"item2\": \"Ari\", \"item3\": \"Eli\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Cai",
+          "item1": "Cai",
+          "item2": "Ari",
+          "item3": "Eli",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Dee"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Dee",
+          "item1": "Cai",
+          "item2": "Ari",
+          "item3": "Eli",
+          "item4": "Bea"
+        }
+      },
+      "case_id": "object_transfers-03-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "object_transfers-04",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Bea\"], [\"item0\", \"Dee\"], [\"item2\", \"Ari\"], [\"item3\", \"Bea\"], [\"item0\", \"Eli\"], [\"item4\", \"Cai\"], [\"item1\", \"Cai\"], [\"item4\", \"Dee\"], [\"item4\", \"Ari\"], [\"item3\", \"ORIGINAL\"], [\"item4\", \"Cai\"], [\"item0\", \"Bea\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Dee\", \"item2\": \"Ari\", \"item3\": \"Ari\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Ari",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item2",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Dee"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Bea",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Ari",
+          "item4": "Cai"
+        }
+      },
+      "case_id": "object_transfers-04-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "object_transfers-04",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item3\", \"Bea\"], [\"item0\", \"Dee\"], [\"item2\", \"Ari\"], [\"item3\", \"Bea\"], [\"item0\", \"Eli\"], [\"item4\", \"Cai\"], [\"item1\", \"Cai\"], [\"item4\", \"Dee\"], [\"item4\", \"Ari\"], [\"item3\", \"ORIGINAL\"], [\"item4\", \"Cai\"], [\"item0\", \"Bea\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Dee\", \"item2\": \"Ari\", \"item3\": \"Ari\", \"item4\": \"Ari\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Ari",
+          "item4": "Ari"
+        },
+        "events": [
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item2",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Dee"
+          ],
+          [
+            "item4",
+            "Ari"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item4",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Bea",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Ari",
+          "item4": "Cai"
+        }
+      },
+      "case_id": "object_transfers-04-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "object_transfers-05",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item2\", \"Cai\"], [\"item0\", \"Eli\"], [\"item1\", \"ORIGINAL\"], [\"item0\", \"Eli\"], [\"item0\", \"Bea\"], [\"item3\", \"Cai\"], [\"item4\", \"Eli\"], [\"item1\", \"Eli\"], [\"item1\", \"Bea\"], [\"item1\", \"Ari\"], [\"item4\", \"Bea\"], [\"item1\", \"Eli\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Eli\", \"item2\": \"Cai\", \"item3\": \"Eli\", \"item4\": \"Dee\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Cai",
+          "item3": "Eli",
+          "item4": "Dee"
+        },
+        "events": [
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Bea",
+          "item1": "Eli",
+          "item2": "Cai",
+          "item3": "Cai",
+          "item4": "Bea"
+        }
+      },
+      "case_id": "object_transfers-05-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "object_transfers-05",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item2\", \"Cai\"], [\"item0\", \"Eli\"], [\"item1\", \"ORIGINAL\"], [\"item0\", \"Eli\"], [\"item0\", \"Bea\"], [\"item3\", \"Cai\"], [\"item4\", \"Eli\"], [\"item1\", \"Eli\"], [\"item1\", \"Bea\"], [\"item1\", \"Ari\"], [\"item4\", \"Bea\"], [\"item1\", \"Eli\"], [\"item2\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Eli\", \"item2\": \"Cai\", \"item3\": \"Eli\", \"item4\": \"Dee\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Eli",
+          "item2": "Cai",
+          "item3": "Eli",
+          "item4": "Dee"
+        },
+        "events": [
+          [
+            "item2",
+            "Cai"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item3",
+            "Cai"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Ari"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item2",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Bea",
+          "item1": "Eli",
+          "item2": "Cai",
+          "item3": "Cai",
+          "item4": "Bea"
+        }
+      },
+      "case_id": "object_transfers-05-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "object_transfers-06",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item0\", \"Cai\"], [\"item1\", \"Bea\"], [\"item2\", \"Bea\"], [\"item2\", \"Ari\"], [\"item3\", \"Bea\"], [\"item4\", \"ORIGINAL\"], [\"item0\", \"Bea\"], [\"item1\", \"Eli\"], [\"item1\", \"Bea\"], [\"item1\", \"Dee\"], [\"item0\", \"Dee\"], [\"item4\", \"Eli\"], [\"item3\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Ari\", \"item1\": \"Cai\", \"item2\": \"Eli\", \"item3\": \"Cai\", \"item4\": \"Bea\"}}",
+      "data": {
+        "initial": {
+          "item0": "Ari",
+          "item1": "Cai",
+          "item2": "Eli",
+          "item3": "Cai",
+          "item4": "Bea"
+        },
+        "events": [
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item4",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Dee"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Dee",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Cai",
+          "item4": "Eli"
+        }
+      },
+      "case_id": "object_transfers-06-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "object_transfers-06",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item0\", \"Cai\"], [\"item1\", \"Bea\"], [\"item2\", \"Bea\"], [\"item2\", \"Ari\"], [\"item3\", \"Bea\"], [\"item4\", \"ORIGINAL\"], [\"item0\", \"Bea\"], [\"item1\", \"Eli\"], [\"item1\", \"Bea\"], [\"item1\", \"Dee\"], [\"item0\", \"Dee\"], [\"item4\", \"Eli\"], [\"item3\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Ari\", \"item1\": \"Cai\", \"item2\": \"Eli\", \"item3\": \"Cai\", \"item4\": \"Bea\"}}",
+      "data": {
+        "initial": {
+          "item0": "Ari",
+          "item1": "Cai",
+          "item2": "Eli",
+          "item3": "Cai",
+          "item4": "Bea"
+        },
+        "events": [
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Bea"
+          ],
+          [
+            "item2",
+            "Ari"
+          ],
+          [
+            "item3",
+            "Bea"
+          ],
+          [
+            "item4",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item1",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Dee"
+          ],
+          [
+            "item0",
+            "Dee"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Dee",
+          "item1": "Dee",
+          "item2": "Ari",
+          "item3": "Cai",
+          "item4": "Eli"
+        }
+      },
+      "case_id": "object_transfers-06-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "object_transfers-07",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item0\", \"Cai\"], [\"item0\", \"ORIGINAL\"], [\"item3\", \"ORIGINAL\"], [\"item0\", \"Ari\"], [\"item0\", \"Eli\"], [\"item1\", \"ORIGINAL\"], [\"item3\", \"Ari\"], [\"item0\", \"Eli\"], [\"item4\", \"Bea\"], [\"item1\", \"Eli\"], [\"item4\", \"Eli\"], [\"item2\", \"Dee\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Cai\", \"item2\": \"Cai\", \"item3\": \"Dee\", \"item4\": \"Eli\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Cai",
+          "item2": "Cai",
+          "item3": "Dee",
+          "item4": "Eli"
+        },
+        "events": [
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item0",
+            "ORIGINAL"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Eli",
+          "item1": "Cai",
+          "item2": "Dee",
+          "item3": "Ari",
+          "item4": "Eli"
+        }
+      },
+      "case_id": "object_transfers-07-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "object_transfers-07",
+      "family": "object_transfers",
+      "spec": "Track the owner of every object in event order. [object,person] transfers that object to that person regardless of prior holder. ORIGINAL returns it to its initial owner, not the previous holder. result must contain exactly owners (object-to-final-owner mapping).\nInputs: {\"events\": [[\"item0\", \"Cai\"], [\"item0\", \"ORIGINAL\"], [\"item3\", \"ORIGINAL\"], [\"item0\", \"Ari\"], [\"item0\", \"Eli\"], [\"item1\", \"ORIGINAL\"], [\"item3\", \"Ari\"], [\"item0\", \"Eli\"], [\"item4\", \"Bea\"], [\"item1\", \"Eli\"], [\"item4\", \"Eli\"], [\"item2\", \"Dee\"], [\"item1\", \"ORIGINAL\"]], \"initial\": {\"item0\": \"Eli\", \"item1\": \"Cai\", \"item2\": \"Cai\", \"item3\": \"Dee\", \"item4\": \"Eli\"}}",
+      "data": {
+        "initial": {
+          "item0": "Eli",
+          "item1": "Cai",
+          "item2": "Cai",
+          "item3": "Dee",
+          "item4": "Eli"
+        },
+        "events": [
+          [
+            "item0",
+            "Cai"
+          ],
+          [
+            "item0",
+            "ORIGINAL"
+          ],
+          [
+            "item3",
+            "ORIGINAL"
+          ],
+          [
+            "item0",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ],
+          [
+            "item3",
+            "Ari"
+          ],
+          [
+            "item0",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Bea"
+          ],
+          [
+            "item1",
+            "Eli"
+          ],
+          [
+            "item4",
+            "Eli"
+          ],
+          [
+            "item2",
+            "Dee"
+          ],
+          [
+            "item1",
+            "ORIGINAL"
+          ]
+        ]
+      },
+      "gold": {
+        "owners": {
+          "item0": "Eli",
+          "item1": "Cai",
+          "item2": "Dee",
+          "item3": "Ari",
+          "item4": "Eli"
+        }
+      },
+      "case_id": "object_transfers-07-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "constrained_assignment-00",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2], \"Bea\": [2, 4, 5], \"Cai\": [1, 3], \"Dee\": [1, 3, 5], \"Eli\": [1, 5]}, \"before\": [[\"Ari\", \"Bea\"], [\"Ari\", \"Dee\"], [\"Cai\", \"Bea\"], [\"Cai\", \"Eli\"]], \"not_adjacent\": [[\"Ari\", \"Eli\"], [\"Bea\", \"Cai\"], [\"Cai\", \"Dee\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2
+          ],
+          "Bea": [
+            2,
+            4,
+            5
+          ],
+          "Cai": [
+            1,
+            3
+          ],
+          "Dee": [
+            1,
+            3,
+            5
+          ],
+          "Eli": [
+            1,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Cai",
+            "Bea"
+          ],
+          [
+            "Cai",
+            "Eli"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Eli"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Cai",
+            "Dee"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 2,
+          "Bea": 4,
+          "Cai": 1,
+          "Dee": 3,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-00-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "constrained_assignment-00",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2], \"Bea\": [2, 4, 5], \"Cai\": [1, 3], \"Dee\": [1, 3, 5], \"Eli\": [1, 5]}, \"before\": [[\"Ari\", \"Bea\"], [\"Ari\", \"Dee\"], [\"Cai\", \"Bea\"], [\"Cai\", \"Eli\"]], \"not_adjacent\": [[\"Ari\", \"Eli\"], [\"Bea\", \"Cai\"], [\"Cai\", \"Dee\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2
+          ],
+          "Bea": [
+            2,
+            4,
+            5
+          ],
+          "Cai": [
+            1,
+            3
+          ],
+          "Dee": [
+            1,
+            3,
+            5
+          ],
+          "Eli": [
+            1,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Cai",
+            "Bea"
+          ],
+          [
+            "Cai",
+            "Eli"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Eli"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Cai",
+            "Dee"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 2,
+          "Bea": 4,
+          "Cai": 1,
+          "Dee": 3,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-00-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "constrained_assignment-01",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2, 3], \"Bea\": [2, 4, 5], \"Cai\": [2, 3, 4], \"Dee\": [1, 3], \"Eli\": [4, 5]}, \"before\": [[\"Ari\", \"Dee\"], [\"Bea\", \"Eli\"], [\"Cai\", \"Bea\"]], \"not_adjacent\": [[\"Ari\", \"Eli\"], [\"Cai\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2,
+            3
+          ],
+          "Bea": [
+            2,
+            4,
+            5
+          ],
+          "Cai": [
+            2,
+            3,
+            4
+          ],
+          "Dee": [
+            1,
+            3
+          ],
+          "Eli": [
+            4,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ],
+          [
+            "Cai",
+            "Bea"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Eli"
+          ],
+          [
+            "Cai",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 1,
+          "Bea": 4,
+          "Cai": 2,
+          "Dee": 3,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-01-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "constrained_assignment-01",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2, 3], \"Bea\": [2, 4, 5], \"Cai\": [2, 3, 4], \"Dee\": [1, 3], \"Eli\": [4, 5]}, \"before\": [[\"Ari\", \"Dee\"], [\"Bea\", \"Eli\"], [\"Cai\", \"Bea\"]], \"not_adjacent\": [[\"Ari\", \"Eli\"], [\"Cai\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2,
+            3
+          ],
+          "Bea": [
+            2,
+            4,
+            5
+          ],
+          "Cai": [
+            2,
+            3,
+            4
+          ],
+          "Dee": [
+            1,
+            3
+          ],
+          "Eli": [
+            4,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ],
+          [
+            "Cai",
+            "Bea"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Eli"
+          ],
+          [
+            "Cai",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 1,
+          "Bea": 4,
+          "Cai": 2,
+          "Dee": 3,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-01-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "constrained_assignment-02",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 4], \"Bea\": [1, 3, 5], \"Cai\": [1, 2, 4], \"Dee\": [1, 2], \"Eli\": [3, 5]}, \"before\": [], \"not_adjacent\": [[\"Cai\", \"Eli\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            4
+          ],
+          "Bea": [
+            1,
+            3,
+            5
+          ],
+          "Cai": [
+            1,
+            2,
+            4
+          ],
+          "Dee": [
+            1,
+            2
+          ],
+          "Eli": [
+            3,
+            5
+          ]
+        },
+        "before": [],
+        "not_adjacent": [
+          [
+            "Cai",
+            "Eli"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 4,
+          "Bea": 3,
+          "Cai": 1,
+          "Dee": 2,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-02-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "constrained_assignment-02",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 4], \"Bea\": [1, 3, 5], \"Cai\": [1, 2, 4], \"Dee\": [1, 2], \"Eli\": [3, 5]}, \"before\": [], \"not_adjacent\": [[\"Cai\", \"Eli\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            4
+          ],
+          "Bea": [
+            1,
+            3,
+            5
+          ],
+          "Cai": [
+            1,
+            2,
+            4
+          ],
+          "Dee": [
+            1,
+            2
+          ],
+          "Eli": [
+            3,
+            5
+          ]
+        },
+        "before": [],
+        "not_adjacent": [
+          [
+            "Cai",
+            "Eli"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 4,
+          "Bea": 3,
+          "Cai": 1,
+          "Dee": 2,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-02-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "constrained_assignment-03",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 4, 5], \"Bea\": [3, 5], \"Cai\": [1, 3], \"Dee\": [2, 5], \"Eli\": [2, 3, 5]}, \"before\": [[\"Eli\", \"Dee\"]], \"not_adjacent\": [[\"Ari\", \"Cai\"], [\"Bea\", \"Dee\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            4,
+            5
+          ],
+          "Bea": [
+            3,
+            5
+          ],
+          "Cai": [
+            1,
+            3
+          ],
+          "Dee": [
+            2,
+            5
+          ],
+          "Eli": [
+            2,
+            3,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Eli",
+            "Dee"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Dee"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 4,
+          "Bea": 3,
+          "Cai": 1,
+          "Dee": 5,
+          "Eli": 2
+        }
+      },
+      "case_id": "constrained_assignment-03-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "constrained_assignment-03",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 4, 5], \"Bea\": [3, 5], \"Cai\": [1, 3], \"Dee\": [2, 5], \"Eli\": [2, 3, 5]}, \"before\": [[\"Eli\", \"Dee\"]], \"not_adjacent\": [[\"Ari\", \"Cai\"], [\"Bea\", \"Dee\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            4,
+            5
+          ],
+          "Bea": [
+            3,
+            5
+          ],
+          "Cai": [
+            1,
+            3
+          ],
+          "Dee": [
+            2,
+            5
+          ],
+          "Eli": [
+            2,
+            3,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Eli",
+            "Dee"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Dee"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 4,
+          "Bea": 3,
+          "Cai": 1,
+          "Dee": 5,
+          "Eli": 2
+        }
+      },
+      "case_id": "constrained_assignment-03-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "constrained_assignment-04",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 4, 5], \"Bea\": [1, 2], \"Cai\": [2, 5], \"Dee\": [1, 2, 4], \"Eli\": [3, 4, 5]}, \"before\": [[\"Dee\", \"Cai\"]], \"not_adjacent\": []}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            4,
+            5
+          ],
+          "Bea": [
+            1,
+            2
+          ],
+          "Cai": [
+            2,
+            5
+          ],
+          "Dee": [
+            1,
+            2,
+            4
+          ],
+          "Eli": [
+            3,
+            4,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Dee",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": []
+      },
+      "gold": {
+        "slots": {
+          "Ari": 3,
+          "Bea": 1,
+          "Cai": 5,
+          "Dee": 2,
+          "Eli": 4
+        }
+      },
+      "case_id": "constrained_assignment-04-t2",
+      "target": "photo gallery"
+    },
+    {
+      "task_id": "constrained_assignment-04",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 4, 5], \"Bea\": [1, 2], \"Cai\": [2, 5], \"Dee\": [1, 2, 4], \"Eli\": [3, 4, 5]}, \"before\": [[\"Dee\", \"Cai\"]], \"not_adjacent\": []}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            4,
+            5
+          ],
+          "Bea": [
+            1,
+            2
+          ],
+          "Cai": [
+            2,
+            5
+          ],
+          "Dee": [
+            1,
+            2,
+            4
+          ],
+          "Eli": [
+            3,
+            4,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Dee",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": []
+      },
+      "gold": {
+        "slots": {
+          "Ari": 3,
+          "Bea": 1,
+          "Cai": 5,
+          "Dee": 2,
+          "Eli": 4
+        }
+      },
+      "case_id": "constrained_assignment-04-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "constrained_assignment-05",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2, 3], \"Bea\": [1, 2, 3], \"Cai\": [4, 5], \"Dee\": [1, 2, 5], \"Eli\": [1, 5]}, \"before\": [[\"Ari\", \"Bea\"], [\"Bea\", \"Cai\"]], \"not_adjacent\": [[\"Ari\", \"Cai\"], [\"Bea\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2,
+            3
+          ],
+          "Bea": [
+            1,
+            2,
+            3
+          ],
+          "Cai": [
+            4,
+            5
+          ],
+          "Dee": [
+            1,
+            2,
+            5
+          ],
+          "Eli": [
+            1,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 1,
+          "Bea": 3,
+          "Cai": 4,
+          "Dee": 2,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-05-t3",
+      "target": "calendar panel"
+    },
+    {
+      "task_id": "constrained_assignment-05",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [1, 2, 3], \"Bea\": [1, 2, 3], \"Cai\": [4, 5], \"Dee\": [1, 2, 5], \"Eli\": [1, 5]}, \"before\": [[\"Ari\", \"Bea\"], [\"Bea\", \"Cai\"]], \"not_adjacent\": [[\"Ari\", \"Cai\"], [\"Bea\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            1,
+            2,
+            3
+          ],
+          "Bea": [
+            1,
+            2,
+            3
+          ],
+          "Cai": [
+            4,
+            5
+          ],
+          "Dee": [
+            1,
+            2,
+            5
+          ],
+          "Eli": [
+            1,
+            5
+          ]
+        },
+        "before": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 1,
+          "Bea": 3,
+          "Cai": 4,
+          "Dee": 2,
+          "Eli": 5
+        }
+      },
+      "case_id": "constrained_assignment-05-t0",
+      "target": "weather widget"
+    },
+    {
+      "task_id": "constrained_assignment-06",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 5], \"Bea\": [1, 5], \"Cai\": [1, 3, 4], \"Dee\": [1, 2], \"Eli\": [1, 4]}, \"before\": [[\"Dee\", \"Cai\"]], \"not_adjacent\": [[\"Ari\", \"Bea\"], [\"Ari\", \"Cai\"], [\"Ari\", \"Dee\"], [\"Bea\", \"Cai\"], [\"Bea\", \"Eli\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            5
+          ],
+          "Bea": [
+            1,
+            5
+          ],
+          "Cai": [
+            1,
+            3,
+            4
+          ],
+          "Dee": [
+            1,
+            2
+          ],
+          "Eli": [
+            1,
+            4
+          ]
+        },
+        "before": [
+          [
+            "Dee",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 5,
+          "Bea": 1,
+          "Cai": 3,
+          "Dee": 2,
+          "Eli": 4
+        }
+      },
+      "case_id": "constrained_assignment-06-t4",
+      "target": "avatar picker"
+    },
+    {
+      "task_id": "constrained_assignment-06",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 5], \"Bea\": [1, 5], \"Cai\": [1, 3, 4], \"Dee\": [1, 2], \"Eli\": [1, 4]}, \"before\": [[\"Dee\", \"Cai\"]], \"not_adjacent\": [[\"Ari\", \"Bea\"], [\"Ari\", \"Cai\"], [\"Ari\", \"Dee\"], [\"Bea\", \"Cai\"], [\"Bea\", \"Eli\"], [\"Dee\", \"Eli\"]]}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            5
+          ],
+          "Bea": [
+            1,
+            5
+          ],
+          "Cai": [
+            1,
+            3,
+            4
+          ],
+          "Dee": [
+            1,
+            2
+          ],
+          "Eli": [
+            1,
+            4
+          ]
+        },
+        "before": [
+          [
+            "Dee",
+            "Cai"
+          ]
+        ],
+        "not_adjacent": [
+          [
+            "Ari",
+            "Bea"
+          ],
+          [
+            "Ari",
+            "Cai"
+          ],
+          [
+            "Ari",
+            "Dee"
+          ],
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Bea",
+            "Eli"
+          ],
+          [
+            "Dee",
+            "Eli"
+          ]
+        ]
+      },
+      "gold": {
+        "slots": {
+          "Ari": 5,
+          "Bea": 1,
+          "Cai": 3,
+          "Dee": 2,
+          "Eli": 4
+        }
+      },
+      "case_id": "constrained_assignment-06-t1",
+      "target": "music player"
+    },
+    {
+      "task_id": "constrained_assignment-07",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 4, 5], \"Bea\": [2, 3], \"Cai\": [1, 3, 5], \"Dee\": [2, 4], \"Eli\": [1, 3]}, \"before\": [[\"Bea\", \"Cai\"], [\"Eli\", \"Bea\"]], \"not_adjacent\": []}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            4,
+            5
+          ],
+          "Bea": [
+            2,
+            3
+          ],
+          "Cai": [
+            1,
+            3,
+            5
+          ],
+          "Dee": [
+            2,
+            4
+          ],
+          "Eli": [
+            1,
+            3
+          ]
+        },
+        "before": [
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Eli",
+            "Bea"
+          ]
+        ],
+        "not_adjacent": []
+      },
+      "gold": {
+        "slots": {
+          "Ari": 3,
+          "Bea": 2,
+          "Cai": 5,
+          "Dee": 4,
+          "Eli": 1
+        }
+      },
+      "case_id": "constrained_assignment-07-t5",
+      "target": "quote carousel"
+    },
+    {
+      "task_id": "constrained_assignment-07",
+      "family": "constrained_assignment",
+      "spec": "Assign each named person a distinct integer slot from 1 to 5, using all slots. Respect each person's allowed slots, each before pair, and each not_adjacent pair (absolute slot difference greater than one). If multiple assignments work, choose the lexicographically smallest tuple of slots in alphabetically sorted person order. result must contain exactly slots (person-to-integer mapping).\nInputs: {\"allowed\": {\"Ari\": [3, 4, 5], \"Bea\": [2, 3], \"Cai\": [1, 3, 5], \"Dee\": [2, 4], \"Eli\": [1, 3]}, \"before\": [[\"Bea\", \"Cai\"], [\"Eli\", \"Bea\"]], \"not_adjacent\": []}",
+      "data": {
+        "allowed": {
+          "Ari": [
+            3,
+            4,
+            5
+          ],
+          "Bea": [
+            2,
+            3
+          ],
+          "Cai": [
+            1,
+            3,
+            5
+          ],
+          "Dee": [
+            2,
+            4
+          ],
+          "Eli": [
+            1,
+            3
+          ]
+        },
+        "before": [
+          [
+            "Bea",
+            "Cai"
+          ],
+          [
+            "Eli",
+            "Bea"
+          ]
+        ],
+        "not_adjacent": []
+      },
+      "gold": {
+        "slots": {
+          "Ari": 3,
+          "Bea": 2,
+          "Cai": 5,
+          "Dee": 4,
+          "Eli": 1
+        }
+      },
+      "case_id": "constrained_assignment-07-t2",
+      "target": "photo gallery"
+    }
+  ]
+}
