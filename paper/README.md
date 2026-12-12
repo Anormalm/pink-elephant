@@ -4,6 +4,13 @@
 
 ## Current publication direction and annotation handoff
 
+The focused draft compares full history with specification rebuild on all three
+math configurations, with AC3 Reset as the matched-task baseline. Other policy
+results remain in the appendix and archive. For this paper, start with the
+88 historical math outputs per rater (176 independent ratings by two people,
+not 176 distinct outputs). They are already part of the 944 planned reviews;
+they are not a new packet or a human evaluation of Astra.
+
 Workshop revision: from the repository root, run
     python -m scripts.gem_sensitivity
 to reproduce the post-hoc task-paired scoring interaction, discordance counts and

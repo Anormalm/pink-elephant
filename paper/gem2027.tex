@@ -2,30 +2,63 @@
 \usepackage[review]{acl}
 \usepackage{times,latexsym,booktabs,microtype,inconsolata}
 \usepackage[T1]{fontenc}
-\title{Same Answers, Different Scores:\\Evaluating Context Repair in Multi-Turn Generation}
+\title{Same Answers, Different Scores:\\Measuring Context Repair in Multi-Turn Math}
 \author{Anonymous authors}
 \begin{document}
 \maketitle
+
+
 \begin{abstract}
-On 48 math problems, GPT-4.1 mini appeared to solve nine more problems after we rebuilt its task specification than when we kept the conversation intact. Reading the last number instead of requiring a bare-number answer line reduced that lead to two. The same effect did not repeat for DeepSeek V4 Flash or in a new GPT-6.2 Astra replication: Astra scored 39/48 after rebuilding and 44/48 with full history under either rule. On structured-output tasks, stripping code fences reversed a reset advantage for Claude Haiku 4.5. These comparisons distinguish what a downstream interface can read from what a model may have answered correctly. Neither scorer is human ground truth: independent judgments are pending.
+On 48 multi-turn math problems, GPT-4.1 mini appeared to solve nine more problems after we rebuilt the task specification than when we kept its conversation intact. Reading the last number from each response instead of requiring a bare-number answer line reduced that lead to two. On the same problems, changing the parser shifted the estimated benefit by one problem in the opposite direction for DeepSeek V4 Flash. In a prospective follow-up with GPT-6.2 Astra, rebuilding trailed full history by five problems under either parser. The first result is therefore not a general advantage of rebuilding or of forgiving parsers. It shows why evaluations of context repair should report the policy difference under both scoring rules on identical outputs. Which rule better captures the intended answer remains an open human-evaluation question.
 \end{abstract}
 
 \section{What does a recovery score measure?}
 One math response in our archive ends with \texttt{ANSWER: 6,000 gallons}. The reference is 6,000. Our marker-based scorer rejects the line because the unit follows the number; our last-number scorer accepts it. Neither decision is absurd. A program expecting a bare number cannot read that line as specified, while a reader can tell how much water the answer describes. The trouble comes when the two scores are given the same name: task accuracy.
 
-Structured generation research shows that requesting a format can itself change performance \citep{schall2025structure,lee2026format}. AC3 already addresses extraction false negatives in multi-turn evaluation \citep{ho2026ac3}. Our question is narrower: \emph{how much does the estimated difference between context policies depend on the scoring rule, holding their outputs fixed?} We examine numeric extraction, structured artifact validation, and judgments of instruction revision. We compare conclusions within each task rather than pooling unlike scores.
+Requesting a format can itself change model performance \citep{schall2025structure,lee2026format}. Answer-extraction errors are also well documented: \citet{jo2025finding} compare extraction procedures for reasoning models, and AC3 addresses extraction false negatives in multi-turn evaluation \citep{ho2026ac3}. We ask a different question: \emph{when two context policies produce different answers, does changing only the parser change the estimated benefit of one policy over the other?} A parser that misses the same number of correct answers in each policy can lower both scores without changing the comparison.
 
-Answer-extraction sensitivity is not itself a new result: \citet{jo2025finding} compare extraction procedures for reasoning models and propose regenerating a concise answer. Here the object of comparison is a context intervention within one model. Even when two scorers rank interventions in the same order, they need not agree on how much one intervention helped.
+\section{One comparison, two parsers}
+We use 48 of 103 math problems sampled from Lost in Conversation \citep{laban2026lost}. For each model, facts arrive in their original shard order, without the original user simulator. Each problem has one model-generated conversation prefix shared across its final-turn policies. Full history preserves the conversation. Rebuild asks the model to extract a specification from the user turns, then answer from that specification and the final user message. Neither policy sees the reference answer. We retain an adaptation of AC3 Reset as the published-method baseline: it audits previous work against the specification before deciding whether to reset. This is not a compute-matched leaderboard comparison.
 
-\section{Evaluation design}
-We first compare eight policies within each of two economical configurations, GPT-4.1 mini and DeepSeek V4 Flash. We then test whether the observed scoring effect repeats on GPT-6.2 Astra using three of those policies. Claude Haiku 4.5 appears only in the separate structured-output comparison.
-We sampled 48 of 103 math tasks from Lost in Conversation \citep{laban2026lost} and 24 of 346 eligible subtask-revision cases from ICF-Bench \citep{qian2026icf}. Each task/model pair supplies one generated prefix shared across eight policies. Math information arrives in source-shard order, without the original user simulator; revision tasks present an old instruction followed by the new one. Gold answers and rubrics are withheld from generation.
+We score each saved answer twice. Marker uses the last line matching the requested prefix and a bare number, allowing a final period. Last uses the last numeric token anywhere in the text. Both compare the extracted number with the same reference. For each problem we compute rebuild minus full-history correctness under Marker, then subtract the same difference under Last. A positive mean means that Marker favors rebuilding more than Last does. We bootstrap whole problems (10,000 draws, seed 17), preserving the four paired judgments. Intervals describe task sampling, not variation across independent runs.
 
-The interventions retain full history, omit assistant turns, supply the original complete task, rebuild a specification from user turns, summarize faithfully, apply AC3 Reset or Rewrite, or run Self-Refine \citep{madaan2023selfrefine}. Supplying the complete source task is an information advantage, not a deployable repair. Both AC3 adaptations extract a specification, audit prior work and gate edits; reset serialization is independently implemented. Self-Refine alternates feedback and revision for up to four cycles using zero-shot prompts. These are final-turn adaptations, not leaderboard reproductions or compute-matched comparisons.
+For GPT-4.1 mini and DeepSeek V4 Flash, the original primary endpoint was rebuild versus AC3 Reset under Marker; the parser interaction against full history was post hoc. Both configurations used temperature 0.2 and a 2,048-token cap; DeepSeek used FP8 with reasoning disabled. For Astra we fixed the interaction before generating fresh prefixes and all 144 final answers. Astra used low reasoning effort, default temperature, and prefix, preparation and final caps of 512, 768 and 1,536 tokens. This is a prospective model replication on the same tasks, not a new task sample.
 
-GPT-4.1 mini and DeepSeek V4 Flash (FP8, reasoning disabled) generated all 1,152 assigned finals at temperature 0.2 with a 2,048-token output cap per call. External intervals use 10,000 paired source-task bootstrap draws; they are marginal, without multiplicity adjustment. The primary math comparison was rebuild minus AC3 Reset under marker scoring. Comparisons against full history are secondary.
+\section{When does the parser matter?}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Full & Rebuild & AC3 Reset\\\midrule
+GPT-4.1 mini & 34/41 & 43/43 & 43/44\\
+DeepSeek V4 Flash & 43/43 & 44/45 & 44/44\\
+GPT-6.2 Astra & 44/44 & 39/39 & 41/42\\\bottomrule
+\end{tabular}
+\caption{Correct answers out of 48, shown as Marker/Last. Each pair scores the same generated texts. Full and Rebuild supply the focal comparison; AC3 Reset is a separate baseline.}\label{tab:focal}
+\end{table}
+For GPT-4.1 mini, Last credits seven additional full-history answers and no additional rebuild answers (Table~\ref{tab:focal}). Rebuilding's lead changes from nine problems under Marker to two under Last. The paired change is $+14.6$ percentage points (95\% interval $[6.25,25.0]$). The opening example is one of those seven full-history answers. The smaller lead is not necessarily closer to a human judgment: a response could end with a correct intermediate quantity without committing to that answer.
 
-\section{Three readings of recovery}
+For DeepSeek the full-history total is unchanged; Last credits one additional rebuild answer. The interaction is $-2.1$ points ($[-6.25,0]$). For Astra, the two parsers agree on \emph{every} full-history and rebuild answer. Rebuilding trails by five under both rules ($-10.4$ points, $[-20.8,0]$), giving a zero interaction on every sampled task. This is not cancellation between opposite disagreements, nor does it establish population equivalence. Astra's one parser disagreement is in AC3 Reset.
+
+Against AC3 Reset, rebuilding ties under Marker on both original models; the paired intervals are $[-8.3,8.3]$ and $[-6.3,6.3]$ points for GPT-4.1 mini and DeepSeek respectively. On Astra, rebuilding trails Reset by two problems under Marker and three under Last. There is no consistent rebuild advantage. Appendix~\ref{sec:other} retains the original eight-policy comparison so the focused analysis can be read against all of the original arms.
+
+\section{What would a reader count?}
+No human reviews are complete. The blinded math audit covers all 24 parser disagreements among the original 768 math outputs (19 GPT-4.1 mini, five DeepSeek) and 64 agreement controls. In all 24 disagreements Last awards credit where Marker finds no parseable answer line. That is not evidence of 24 human-confirmed errors. The agreement controls matter because both parsers can accept the same wrong answer or reject the same correct one.
+
+Two raters will independently review the same 88 outputs in different orders (176 reviews), recording the intended answer, reference validity, content correctness and format compliance separately. We will report agreement before adjudication; estimates for the original panel must account for unequal sampling probabilities. This packet predates Astra and cannot validate its outputs.
+
+\section{Conclusion}
+For GPT-4.1 mini, the choice of parser changed the estimated benefit of context repair by seven problems out of 48. The same comparison barely changed for DeepSeek and did not change at all for Astra. Report both policy contrasts on identical answers. If a downstream interface requires a bare number, its strict score is meaningful; if the claim concerns solving the problem, format compliance and answer correctness need separate evidence.
+
+\section*{Limitations}
+One prefix and one final per task/model/policy do not characterize rollout variance. Tasks are English, drawn from selected public subsets or authored families; model exposure to public tasks is unknown. Output caps can truncate responses. Authored tasks repeat a self-contained current request; deleting history may be harmful when it contains necessary information. Policies differ in available information and inference cost. Rescoring isolates changes in measurement, not the generation mechanism that produced the text.
+
+\section*{Ethics and reproducibility}
+The release includes frozen protocols, generated responses, paired analyses and scripts to rebuild blank audit packets. Raw ICF source text and private mappings are not redistributed with the paper. Human recruitment, consent and compensation are pending. Generative assistance was used for implementation and drafting; responsibility for interpretation and submission lies with the human authors.
+\bibliography{references}
+
+\appendix
+\section{Additional comparisons}\label{sec:other}
+The original eight-policy panel also included assistant-turn omission, the original complete task (an information advantage), faithful summarization, AC3 Rewrite, and a final-turn Self-Refine adaptation \citep{madaan2023selfrefine}. Astra was not run on these additional policies.
+
 \begin{table}[t]\centering\small
 \begin{tabular}{@{}lrrrr@{}}\toprule
 &\multicolumn{2}{c}{GPT-4.1 mini}&\multicolumn{2}{c}{DeepSeek}\\
@@ -41,45 +74,12 @@ Self-Refine &33&39&39&41\\\bottomrule
 \end{tabular}
 \caption{Correct extractions out of 48 math finals per cell. Marker and Last apply two frozen rules to identical text; Last takes the last number, not necessarily the intended answer.}\label{tab:math}
 \end{table}
-\paragraph{Numeric extraction.}
-The primary comparison ties in marker counts for both models (Table~\ref{tab:math}); 95\% intervals for rebuild minus AC3 Reset are $[-8.3,8.3]$ and $[-6.3,6.3]$ percentage points, respectively. This does not establish equivalence. The secondary comparison is asymmetric: switching extractors credits seven additional GPT full-history answers but no additional rebuild answers. Rebuild's advantage changes from nine tasks to two: $+18.8$ points $[6.3,31.3]$ versus $+4.2$ $[-4.2,12.5]$. DeepSeek does not show the same attenuation against full history. Of 768 math outputs, the rules disagree on correctness for 24 (19 GPT, five DeepSeek). A small number of discrepancies concentrated in one policy can materially change a comparison. The last number might be an intermediate quantity; the smaller gap is not an estimate of the true reasoning gain.
-
-\paragraph{How large is the scoring effect itself?}
-Separate intervals for the two policy gains do not quantify their difference. In a post-hoc analysis, for each task we subtract the rebuild-minus-full gap under Last from that gap under Marker, then resample whole tasks with all four judgments intact (10,000 percentile bootstrap draws, seed 17). A positive value means Marker favors rebuild more. The paired change is $7/48$ for GPT (14.6 percentage points; interval 6.25 to 25.0) but $-1/48$ for DeepSeek ($-2.1$ points; interval $-6.25$ to 0). The interval describes task sampling in this panel, not uncertainty across model runs or a confirmatory test of a preselected interaction.
-
-All 24 disagreements go in one direction: Last awards credit where Marker finds no parseable answer line. Marker uses the last line matching the prefix and a bare number, with an optional final period; Last takes the final numeric token anywhere in the response. The opening example (GSM8K/1011, GPT, full history) illustrates one reason they disagree. A different response could end with a correct intermediate quantity without ever committing to it as the answer. We do not count the 24 disagreements as 24 human-confirmed errors.
 
 \paragraph{Does this reorder the policies?}
 Across all 28 policy pairs in Table~\ref{tab:math}, including the original-task control, 24 retain their order or tie for each model. For GPT, three comparisons enter or leave a tie; only one strictly reverses: full history trails faithful summary under Marker (34 versus 37) and leads it under Last (41 versus 39). For DeepSeek, four comparisons enter or leave a tie; none reverses. These are descriptive comparisons of dependent totals, not 28 independent tests. The main consequence here is a change in the \emph{size} of an apparent benefit, not a generally unstable leaderboard.
 
-\paragraph{Does the scoring effect transfer to a flagship?}
-Before requesting new outputs, we fixed the rebuild-versus-full scoring interaction as the primary endpoint for GPT-6.2 Astra. Astra generated fresh prefixes for the same 48 problems, each shared by three policies (low reasoning effort, default temperature; 512-token prefix, 768-token preparation and 1,536-token final caps). All 144 finals completed. The extractors agreed on every full-history and rebuild final: 44 versus 39 correct, respectively. Rebuild minus full was $-10.4$ points under either rule (paired 95\% interval $[-20.8,0]$); the primary interaction was exactly zero on every sampled problem. AC3 Reset scored 41 under Marker and 42 under Last, the only disagreement in the panel. This is a failure to replicate the earlier positive interaction on these tasks, not evidence that extractors are interchangeable on new tasks. Different decoding settings also preclude attributing the difference solely to model identity.
-
-\paragraph{What about published baselines?}
-Against our Self-Refine adaptation, rebuilding leads by ten math answers for GPT and five for DeepSeek under Marker ($+20.8$ and $+10.4$ points). Under Last both leads shrink to four answers ($+8.3$ points). Against AC3 Reset the primary marker comparison ties for both models. The authored tasks offer a counterexample to a general rebuild advantage: DeepSeek rebuilding trails a two-call full-history recheck by 30.2 points on strict success (paired interval $[-41.7,-18.8]$). That recheck is not Self-Refine, and the authored rebuild does not reinsert the original task. These are comparisons of specific inputs and procedures, not evidence that one method beats the state of the art.
-
 \paragraph{Structured artifacts.}
 A separately frozen authored panel asks models to solve 48 tasks in six families and return JSON with a computed result and descriptive artifact. Two target variants, eight arms and three models yield 2,304 finals. Strict success requires the specified wrapper, correct result and nonempty artifact; a second rule strips boundary code fences before applying the same check. Both rules were fixed for this panel. For DeepSeek, presenting an unrelated example as JSON rather than plain text in exposed history gains 10.4 points under strict scoring; after normalization both arms score 52/96. For Haiku 4.5, reset versus exposed JSON changes from $+12.5$ to $-8.3$ points. A pipeline that tolerates fences would not select reset on the strength of that strict-score gain. Neither rule measures whether the artifact is useful. No final contained the exact target string; that observation does not rule out paraphrase or establish forgetting.
 
-\paragraph{Instruction revision.}
-The two generator configurations also served as judges, each assigned all 384 revision outputs. Only 323 outputs have two valid judgments: the judges disagree on success for 94/323 (29.1\%); 61 comparisons remain unknown. One judge returned 338 valid judgments before an API interruption; the other returned 384 judgments, 19 unparseable. We neither replace missing judgments nor treat agreement as accuracy.
-
-The decision rule matters independently of judge reliability. Requiring all new and common requirements but merely \emph{not all} obsolete requirements allows partial obsolete retention. Conversely, requiring \emph{no} obsolete requirement can penalize valid answers: an eight-word description meets both an old ten-word maximum and a new fifteen-word maximum. Fulfillment of an old requirement is observable; whether it conflicts with the new request is a separate judgment.
-
-Across all 384 assigned outputs, even if every missing pair agreed, disagreement would be at least $94/384=24.5\%$; if every missing pair disagreed, it would be $155/384=40.4\%$. These are missing-data bounds, not confidence intervals. Neither bound tells us which judge, if either, understood the revision.
-
-\section{Pending human audit}
-\textbf{Zero human reviews are complete.} The post-outcome diagnostic sample contains all 384 revision finals, all 24 math extractor disagreements and 64 agreement controls (four per model/policy, stratified by agreement correctness). Two independent raters are to assess the same 472 outputs in different orders: 944 planned reviews, not 944 independent tasks. Model, policy and machine scores are hidden; wording may still give clues.
-
-For math, raters will record the intended final answer, reference validity, content correctness and format compliance separately. Controls test whether both extractors can agree and still be wrong. Population estimates must account for unequal sampling probabilities. For revision, each source requirement receives a verdict and supporting evidence; compatible old requirements, conflicts and uncertainty are flagged. Agreement will be reported before adjudication, preserving original ratings. These plans provide no evidence yet about which extractor or judge better matches readers.
-
-\section{Conclusion}
-For the math results here, changing the scorer usually leaves the ordering alone. What changes is how much improvement a reader might attribute to rebuilding the conversation. We recommend publishing both counts on the same answers and showing a disagreement that explains the difference. Keep the strict score if the interface really requires that format. If the claim is instead that a model solved the problem or followed a revision, neither a more forgiving parser nor agreement between two model judges settles it.
-
-\section*{Limitations}
-One prefix and one final per task/model/policy do not characterize rollout variance. Tasks are English, drawn from selected public subsets or authored families; model exposure to public tasks is unknown. Output caps can truncate responses. Authored tasks repeat a self-contained current request; deleting history may be harmful when it contains necessary information. Policies differ in available information and inference cost. Rescoring isolates changes in measurement, not the generation mechanism that produced the text.
-
-\section*{Ethics and reproducibility}
-The release includes frozen protocols, generated responses, paired analyses and scripts to rebuild blank audit packets. Raw ICF source text and private mappings are not redistributed with the paper. Human recruitment, consent and compensation are pending. Generative assistance was used for implementation and drafting; responsibility for interpretation and submission lies with the human authors.
-\bibliography{references}
+The separate ICF-Bench revision study \citep{qian2026icf} addresses a different question. Its 384 outputs, incomplete judge comparisons and pending annotation assignments remain in the archive; we draw no inference about math extraction from them.
 \end{document}
