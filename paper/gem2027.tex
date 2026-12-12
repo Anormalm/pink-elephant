@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym,booktabs,microtype,inconsolata}
+\usepackage[T1]{fontenc}
+\title{Does a Context Reset Improve the Answer or Its Format?\\A Measurement Audit of Multi-Turn Generation}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+When context policies produce different benchmark scores, did they change the answer or how it was expressed? We rescore fixed generations so that changing the evaluator cannot change the response. On 48 math tasks, rebuilding the task specification improves GPT-4.1 mini's accuracy over full history by 18.8 percentage points when extraction requires an answer marker, but by only 4.2 points when extraction uses the last number. On structured-output tasks, removing boundary fences reverses one model's reset comparison. Neither permissive extraction nor normalization constitutes a human judgment of correctness. On instruction revision, two model judges disagree on 94 of 323 jointly scorable outputs. An independent human audit is prepared but pending.
+\end{abstract}
+
+\section{What does a recovery score measure?}
+A user revises a task; the assistant must decide which earlier requirements still apply. The evaluator faces a different problem: deciding whether the assistant made that revision. Consider two answers: \emph{There are twelve sensors} and \texttt{ANSWER: 12}. A reader may recover the same quantity from both, while a numeric-marker interface can use only the second. A strict interface score is meaningful. Calling it a measure of recovered reasoning is a different claim.
+
+Structured generation research shows that requesting a format can itself change performance \citep{schall2025structure,lee2026format}. AC3 already addresses extraction false negatives in multi-turn evaluation \citep{ho2026ac3}. Our question is narrower: \emph{how much does the estimated difference between context policies depend on the scoring rule, holding their outputs fixed?} We examine numeric extraction, structured artifact validation, and judgments of instruction revision. We compare conclusions within each task rather than pooling unlike scores.
+
+\section{Evaluation design}
+We sampled 48 of 103 math tasks from Lost in Conversation \citep{laban2026lost} and 24 of 346 eligible subtask-revision cases from ICF-Bench \citep{qian2026icf}. Each task/model pair supplies one generated prefix shared across eight policies. Math information arrives in source-shard order, without the original user simulator; revision tasks present an old instruction followed by the new one. Gold answers and rubrics are withheld from generation.
+
+The interventions retain full history, omit assistant turns, supply the original complete task, rebuild a specification from user turns, summarize faithfully, apply AC3 Reset or Rewrite, or run Self-Refine \citep{madaan2023selfrefine}. Supplying the complete source task is an information advantage, not a deployable repair. Both AC3 adaptations extract a specification, audit prior work and gate edits; reset serialization is independently implemented. Self-Refine alternates feedback and revision for up to four cycles using zero-shot prompts. These are final-turn adaptations, not leaderboard reproductions or compute-matched comparisons.
+
+GPT-4.1 mini and DeepSeek V4 Flash (FP8, reasoning disabled) generated all 1,152 assigned finals at temperature 0.2 with a 2,048-token output cap per call. External intervals use 10,000 paired source-task bootstrap draws; they are marginal, without multiplicity adjustment. The primary math comparison was rebuild minus AC3 Reset under marker scoring. Comparisons against full history are secondary.
+
+\section{Three readings of recovery}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{GPT-4.1 mini}&\multicolumn{2}{c}{DeepSeek}\\
+Policy & Marker & Last & Marker & Last\\\midrule
+Full history &34&41&43&43\\
+Omit assistant &44&44&43&44\\
+Original task &47&47&48&48\\
+Rebuild specification &43&43&44&45\\
+Faithful summary &37&39&40&41\\
+AC3 Reset &43&44&44&44\\
+AC3 Rewrite &39&42&42&42\\
+Self-Refine &33&39&39&41\\\bottomrule
+\end{tabular}
+\caption{Correct extractions out of 48 math finals per cell. Marker and Last apply two frozen rules to identical text; Last takes the last number, not necessarily the intended answer.}\label{tab:math}
+\end{table}
+\paragraph{Numeric extraction.}
+The primary comparison ties in marker counts for both models (Table~\ref{tab:math}); 95\% intervals for rebuild minus AC3 Reset are $[-8.3,8.3]$ and $[-6.3,6.3]$ percentage points, respectively. This does not establish equivalence. The secondary comparison is asymmetric: switching extractors credits seven additional GPT full-history answers but no additional rebuild answers. Rebuild's advantage changes from nine tasks to two: $+18.8$ points $[6.3,31.3]$ versus $+4.2$ $[-4.2,12.5]$. DeepSeek does not show the same attenuation against full history. Of 768 math outputs, the rules disagree on correctness for 24 (19 GPT, five DeepSeek). A small number of discrepancies concentrated in one policy can materially change a comparison. The last number might be an intermediate quantity; the smaller gap is not an estimate of the true reasoning gain.
+
+\paragraph{Structured artifacts.}
+A separately frozen authored panel asks models to solve 48 tasks in six families and return JSON with a computed result and descriptive artifact. Two target variants, eight arms and three models yield 2,304 finals. Strict success requires the specified wrapper, correct result and nonempty artifact; a second rule strips boundary code fences before applying the same check. Both rules were fixed for this panel. For DeepSeek, presenting an unrelated example as JSON rather than plain text in exposed history gains 10.4 points under strict scoring; after normalization both arms score 52/96. For Haiku 4.5, reset versus exposed JSON changes from $+12.5$ to $-8.3$ points. A pipeline that tolerates fences would not select reset on the strength of that strict-score gain. Neither rule measures whether the artifact is useful. No final contained the exact target string; that observation does not rule out paraphrase or establish forgetting.
+
+\paragraph{Instruction revision.}
+The two generator configurations also served as judges, each assigned all 384 revision outputs. Only 323 outputs have two valid judgments: the judges disagree on success for 94/323 (29.1\%); 61 comparisons remain unknown. One judge returned 338 valid judgments before an API interruption; the other returned 384 judgments, 19 unparseable. We neither replace missing judgments nor treat agreement as accuracy.
+
+The decision rule matters independently of judge reliability. Requiring all new and common requirements but merely \emph{not all} obsolete requirements allows partial obsolete retention. Conversely, requiring \emph{no} obsolete requirement can penalize valid answers: an eight-word description meets both an old ten-word maximum and a new fifteen-word maximum. Fulfillment of an old requirement is observable; whether it conflicts with the new request is a separate judgment.
+
+\section{Pending human audit}
+\textbf{Zero human reviews are complete.} The post-outcome diagnostic sample contains all 384 revision finals, all 24 math extractor disagreements and 64 agreement controls (four per model/policy, stratified by agreement correctness). Two independent raters are to assess the same 472 outputs in different orders: 944 planned reviews, not 944 independent tasks. Model, policy and machine scores are hidden; wording may still give clues.
+
+For math, raters will record the intended final answer, reference validity, content correctness and format compliance separately. Controls test whether both extractors can agree and still be wrong. Population estimates must account for unequal sampling probabilities. For revision, each source requirement receives a verdict and supporting evidence; compatible old requirements, conflicts and uncertainty are flagged. Agreement will be reported before adjudication, preserving original ratings. These plans provide no evidence yet about which extractor or judge better matches readers.
+
+\section{Conclusion}
+For a machine interface, report whether the answer can be consumed as requested. For task recovery, also report what content can be extracted under a declared alternative rule, and identify where the comparisons differ. For semantic revision, ask whether the old behavior is actually incompatible with the new task. Our results establish sensitivity to evaluation choices, not a generally superior context policy or a causal account of forgetting.
+
+\section*{Limitations}
+One prefix and one final per task/model/policy do not characterize rollout variance. Tasks are English, drawn from selected public subsets or authored families; model exposure to public tasks is unknown. Output caps can truncate responses. Authored tasks repeat a self-contained current request; deleting history may be harmful when it contains necessary information. Policies differ in available information and inference cost. Rescoring isolates changes in measurement, not the generation mechanism that produced the text.
+
+\section*{Ethics and reproducibility}
+The release includes frozen protocols, generated responses, paired analyses and scripts to rebuild blank audit packets. Raw ICF source text and private mappings are not redistributed with the paper. Human recruitment, consent and compensation are pending. Generative assistance was used for implementation and drafting; responsibility for interpretation and submission lies with the human authors.
+\bibliography{references}
+\end{document}

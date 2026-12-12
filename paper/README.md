@@ -1,5 +1,7 @@
 # Paper and submission materials
 
+**Current GEM @ ACL 2027 workshop draft:** [read the PDF](gem2027.pdf) or [edit the LaTeX source](gem2027.tex). Build from this directory with `tectonic gem2027.tex`. This measurement paper uses archived generations only. The 944-review audit is pending, not a result. The previous main-conference manuscript remains a historical snapshot. No workshop submission has been made.
+
 ## Current publication direction and annotation handoff
 
 As of 12 December 2026, the active plan is a **workshop-first measurement paper**, not
