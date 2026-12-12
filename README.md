@@ -86,6 +86,9 @@ remain intact. This is a post-outcome diagnostic audit, not a new inference expe
 GEM at ACL 2027 a candidate pending its workshop-specific call. This is not an ACL-main
 acceptance claim or a submitted paper. See the guide for dated source checks and limits.
 
+The [December flagship replication](studies/FLAGSHIP_MATH.md) evaluates three policies
+on the same 48 math problems with newly generated GPT-6.2 Astra conversations.
+
 Reproduce external results without paid inference (initial source retrieval needs network):
 
 ```bash

@@ -62,6 +62,10 @@ jobs:
           node tests/audit_annotation_viewer.cjs
       - name: Fetch pinned public benchmark sources without inference
         run: python -m scripts.prepare_external --fetch
+      - name: Replay flagship policies and reproduce paired estimates without inference
+        run: |
+          python -m scripts.analyze_flagship_math results/flagship-math-20261212/events.jsonl.gz > runs/flagship-summary.json
+          cmp results/flagship-math-20261212/summary.json runs/flagship-summary.json
       - name: Reproduce and verify the blank 944-review annotation handoff
         run: |
           audit_packet_dir="$(mktemp -d)"

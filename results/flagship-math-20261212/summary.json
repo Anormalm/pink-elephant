@@ -1,0 +1,90 @@
+{
+  "model": "openai/gpt-6.2-astra",
+  "assigned": 144,
+  "observed": 144,
+  "halted": false,
+  "requests": 504,
+  "responses": 504,
+  "ledger": {
+    "limit_usd": 50,
+    "charges": {
+      "settled": {
+        "count": 504,
+        "debit_usd": 2.93521
+      }
+    }
+  },
+  "reported_usd": 2.93521,
+  "finish_reasons_by_stage": {
+    "prefix": {
+      "stop": 216
+    },
+    "spec": {
+      "stop": 96
+    },
+    "answer": {
+      "stop": 144
+    },
+    "audit": {
+      "stop": 48
+    }
+  },
+  "policies": {
+    "full_context": {
+      "assigned": 48,
+      "observed": 48,
+      "answer_marker_correct": 44,
+      "last_number_correct": 44,
+      "extractor_disagreements": 0,
+      "fallback": 0
+    },
+    "spec_rebuild": {
+      "assigned": 48,
+      "observed": 48,
+      "answer_marker_correct": 39,
+      "last_number_correct": 39,
+      "extractor_disagreements": 0,
+      "fallback": 0
+    },
+    "ac3_reset": {
+      "assigned": 48,
+      "observed": 48,
+      "answer_marker_correct": 41,
+      "last_number_correct": 42,
+      "extractor_disagreements": 1,
+      "fallback": 0
+    }
+  },
+  "paired_contrasts_pp": {
+    "full_context:answer_marker_correct": [
+      -10.416666666666666,
+      -20.833333333333332,
+      0.0
+    ],
+    "full_context:last_number_correct": [
+      -10.416666666666666,
+      -20.833333333333332,
+      0.0
+    ],
+    "full_context:marker_minus_last": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ac3_reset:answer_marker_correct": [
+      -4.166666666666667,
+      -10.416666666666666,
+      0.0
+    ],
+    "ac3_reset:last_number_correct": [
+      -6.25,
+      -14.583333333333334,
+      0.0
+    ],
+    "ac3_reset:marker_minus_last": [
+      2.0833333333333335,
+      0.0,
+      6.25
+    ]
+  }
+}

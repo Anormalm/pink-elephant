@@ -1,6 +1,6 @@
 # Paper and submission materials
 
-**Current GEM @ ACL 2027 workshop draft:** [read the PDF](gem2027.pdf) or [edit the LaTeX source](gem2027.tex). Build from this directory with `tectonic gem2027.tex`. This measurement paper uses archived generations only. The 944-review audit is pending, not a result. The previous main-conference manuscript remains a historical snapshot. No workshop submission has been made.
+**Workshop draft targeting GEM:** [read the PDF](gem2027.pdf) or [edit the LaTeX source](gem2027.tex). Build from this directory with `tectonic gem2027.tex`. The paper combines archived generations with a [fresh flagship math replication](../studies/FLAGSHIP_MATH.md). The 944-review audit is pending, not a result. The previous main-conference manuscript remains a historical snapshot. No workshop submission has been made.
 
 ## Current publication direction and annotation handoff
 
@@ -16,7 +16,7 @@ deadline and track still require verification. The current [annotation audit](..
 assigns **472 outputs to each of two people (944 reviews)**, with no human labels yet.
 It defers the older authored relevance/utility packet; do not combine the historical
 960-output-per-person handoff below with the new assignment. Existing manuscript/PDF
-and empirical findings are unchanged until actual labels can support a revision.
+from the historical track are retained; no claim of human validity is made.
 
 The sections below describe the previous main-conference-formatted draft and its
 historical validation workload, not a submission or an updated workshop manuscript.
