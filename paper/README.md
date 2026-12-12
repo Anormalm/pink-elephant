@@ -4,6 +4,12 @@
 
 ## Current publication direction and annotation handoff
 
+Workshop revision: from the repository root, run
+    python -m scripts.gem_sensitivity
+to reproduce the post-hoc task-paired scoring interaction, discordance counts and
+all-pairs ordering check from the archived external summary. The program makes
+no network calls. The original endpoints remain unchanged; human validity is pending.
+
 As of 12 December 2026, the active plan is a **workshop-first measurement paper**, not
 an asserted ACL-main-ready mitigation. GEM at ACL 2027 is a candidate; its 2027 call,
 deadline and track still require verification. The current [annotation audit](../studies/ANNOTATION_AUDIT.md)

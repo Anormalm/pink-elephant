@@ -2,7 +2,7 @@
 \usepackage[review]{acl}
 \usepackage{times,latexsym,booktabs,microtype,inconsolata}
 \usepackage[T1]{fontenc}
-\title{Does a Context Reset Improve the Answer or Its Format?\\A Measurement Audit of Multi-Turn Generation}
+\title{When Does the Scorer Change the Comparison?\\A Fixed-Output Audit of Multi-Turn Generation}
 \author{Anonymous authors}
 \begin{document}
 \maketitle
@@ -41,6 +41,14 @@ Self-Refine &33&39&39&41\\\bottomrule
 \paragraph{Numeric extraction.}
 The primary comparison ties in marker counts for both models (Table~\ref{tab:math}); 95\% intervals for rebuild minus AC3 Reset are $[-8.3,8.3]$ and $[-6.3,6.3]$ percentage points, respectively. This does not establish equivalence. The secondary comparison is asymmetric: switching extractors credits seven additional GPT full-history answers but no additional rebuild answers. Rebuild's advantage changes from nine tasks to two: $+18.8$ points $[6.3,31.3]$ versus $+4.2$ $[-4.2,12.5]$. DeepSeek does not show the same attenuation against full history. Of 768 math outputs, the rules disagree on correctness for 24 (19 GPT, five DeepSeek). A small number of discrepancies concentrated in one policy can materially change a comparison. The last number might be an intermediate quantity; the smaller gap is not an estimate of the true reasoning gain.
 
+\paragraph{How large is the scoring effect itself?}
+Separate intervals for the two policy gains do not quantify their difference. In a post-hoc analysis, for each task we subtract the rebuild-minus-full gap under Last from that gap under Marker, then resample whole tasks with all four judgments intact (10,000 percentile bootstrap draws, seed 17). A positive value means Marker favors rebuild more. The paired change is $7/48$ for GPT (14.6 percentage points; interval 6.25 to 25.0) but $-1/48$ for DeepSeek ($-2.1$ points; interval $-6.25$ to 0). The interval describes task sampling in this panel, not uncertainty across model runs or a confirmatory test of a preselected interaction.
+
+All 24 discordant outputs change from incorrect to correct under Last and lack a \emph{parseable} marker line. This is not necessarily a missing marker: the archived GPT full-history answer for GSM8K/1011 ends with \texttt{ANSWER: 6,000 gallons}. Marker takes the last matching line containing the prefix and a bare number (optional final period); the unit prevents that line from matching. Last takes the final numeric token anywhere in the text, here matching the reference of 6,000. This example illustrates a parser decision, not a manual classification of all 24 answers.
+
+\paragraph{Does this reorder the policies?}
+Across all 28 policy pairs in Table~\ref{tab:math}, including the original-task control, 24 retain their order or tie for each model. For GPT, three comparisons enter or leave a tie; only one strictly reverses: full history trails faithful summary under Marker (34 versus 37) and leads it under Last (41 versus 39). For DeepSeek, four comparisons enter or leave a tie; none reverses. These are descriptive comparisons of dependent totals, not 28 independent tests. The main consequence here is a change in the \emph{size} of an apparent benefit, not a generally unstable leaderboard.
+
 \paragraph{Structured artifacts.}
 A separately frozen authored panel asks models to solve 48 tasks in six families and return JSON with a computed result and descriptive artifact. Two target variants, eight arms and three models yield 2,304 finals. Strict success requires the specified wrapper, correct result and nonempty artifact; a second rule strips boundary code fences before applying the same check. Both rules were fixed for this panel. For DeepSeek, presenting an unrelated example as JSON rather than plain text in exposed history gains 10.4 points under strict scoring; after normalization both arms score 52/96. For Haiku 4.5, reset versus exposed JSON changes from $+12.5$ to $-8.3$ points. A pipeline that tolerates fences would not select reset on the strength of that strict-score gain. Neither rule measures whether the artifact is useful. No final contained the exact target string; that observation does not rule out paraphrase or establish forgetting.
 
@@ -48,6 +56,8 @@ A separately frozen authored panel asks models to solve 48 tasks in six families
 The two generator configurations also served as judges, each assigned all 384 revision outputs. Only 323 outputs have two valid judgments: the judges disagree on success for 94/323 (29.1\%); 61 comparisons remain unknown. One judge returned 338 valid judgments before an API interruption; the other returned 384 judgments, 19 unparseable. We neither replace missing judgments nor treat agreement as accuracy.
 
 The decision rule matters independently of judge reliability. Requiring all new and common requirements but merely \emph{not all} obsolete requirements allows partial obsolete retention. Conversely, requiring \emph{no} obsolete requirement can penalize valid answers: an eight-word description meets both an old ten-word maximum and a new fifteen-word maximum. Fulfillment of an old requirement is observable; whether it conflicts with the new request is a separate judgment.
+
+Across all 384 assigned outputs, even if every missing pair agreed, disagreement would be at least $94/384=24.5\%$; if every missing pair disagreed, it would be $155/384=40.4\%$. These are missing-data bounds, not confidence intervals. Neither bound tells us which judge, if either, understood the revision.
 
 \section{Pending human audit}
 \textbf{Zero human reviews are complete.} The post-outcome diagnostic sample contains all 384 revision finals, all 24 math extractor disagreements and 64 agreement controls (four per model/policy, stratified by agreement correctness). Two independent raters are to assess the same 472 outputs in different orders: 944 planned reviews, not 944 independent tasks. Model, policy and machine scores are hidden; wording may still give clues.
