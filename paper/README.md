@@ -1,5 +1,18 @@
 # Paper and submission materials
 
+## Current publication direction and annotation handoff
+
+As of 12 December 2026, the active plan is a **workshop-first measurement paper**, not
+an asserted ACL-main-ready mitigation. GEM at ACL 2027 is a candidate; its 2027 call,
+deadline and track still require verification. The current [annotation audit](../studies/ANNOTATION_AUDIT.md)
+assigns **472 outputs to each of two people (944 reviews)**, with no human labels yet.
+It defers the older authored relevance/utility packet; do not combine the historical
+960-output-per-person handoff below with the new assignment. Existing manuscript/PDF
+and empirical findings are unchanged until actual labels can support a revision.
+
+The sections below describe the previous main-conference-formatted draft and its
+historical validation workload, not a submission or an updated workshop manuscript.
+
 ## Empirical manuscript
 
 The revised manuscript is **Separating Lexical Recurrence from Format Failure in Context-Reset Evaluation**, in `acl2027.tex`, formatted for an **ACL 2027 main-conference short paper**. It is **not yet scientifically submission-ready**: the [skeptical review](ACL_REVIEW.md) recommends reject on current evidence and records the repairs and remaining experimental gates. It uses the official anonymous ACL style; no submission has been made.

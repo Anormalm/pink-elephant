@@ -1,0 +1,16 @@
+{
+  "version": "human-audit-v1",
+  "prepared_on": "2026-12-12",
+  "status": "post-outcome diagnostic human validation; no human labels yet",
+  "external_plan": "studies/acl2027-external-plan.json",
+  "selection_seed": 20261212,
+  "order_seeds": {"A": 6101, "B": 7103},
+  "icf": "census of all 384 observed finals, including missing or invalid model-judge slots",
+  "math": "census of 24 marker/last-number correctness disagreements plus 64 agreement controls",
+  "controls_per_model_policy": 4,
+  "control_allocation": "Within each model/policy, initially take min(2,N) from each agreement-correctness stratum. Allocate remaining slots to strata with available capacity in false-then-true order. Within each stratum, select by SHA256(seed, stratum, opaque ID), ascending. Store N, n, n/N and N/n privately. Every nonempty stratum has positive inclusion probability.",
+  "expected": {"icf": 384, "math_disagreement": 24, "math_agreement_control": 64, "per_rater": 472, "raters": 2, "reviews": 944},
+  "inference": "none; offline audited replay of existing logs only",
+  "scope_change": "This narrower measurement audit replaces, not adds to, the current handoff. The older 576-output authored relevance/utility packet is deferred; its semantic claims remain unvalidated. Original files and protocols are preserved.",
+  "analysis": "Report independent labels and agreement before adjudication. ICF all/any are derived from per-requirement human labels with three-valued logic. Math disagreements and agreement controls are not a simple random sample; retain stratum inclusion weights and cluster uncertainty by source task. Unknown and source-rubric conflicts remain visible. No automatic consensus or human labels inferred from model scores."
+}

@@ -59,8 +59,15 @@ jobs:
           python -m scripts.export_heldout_annotations --output runs/human-packets
           node tests/annotation_viewer.cjs
           node tests/revision_annotation_viewer.cjs
+          node tests/audit_annotation_viewer.cjs
       - name: Fetch pinned public benchmark sources without inference
         run: python -m scripts.prepare_external --fetch
+      - name: Reproduce and verify the blank 944-review annotation handoff
+        run: |
+          audit_packet_dir="$(mktemp -d)"
+          python -m scripts.export_audit_annotations --output "$audit_packet_dir/packets"
+          python -m scripts.verify_audit_packets "$audit_packet_dir/packets"
+          cmp results/acl2027-external/human-audit-manifest.json "$audit_packet_dir/packets/manifest.json"
       - name: Audit complete external algorithms and reproduce their scores
         run: |
           python -m scripts.analyze_external results/acl2027-external/generation-openai.events.jsonl.gz results/acl2027-external/generation-deepseek.events.jsonl.gz results/acl2027-external/judge-openai.events.jsonl.gz results/acl2027-external/judge-deepseek.events.jsonl.gz --output runs/reproduced-external

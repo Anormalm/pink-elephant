@@ -73,11 +73,18 @@ below the original **$25 total**. The latter includes the old $4.214784 ceiling 
 new $1.055768 unknown-request reservation. No request is in flight; further paid
 dispatch is blocked until the unknown charge is reconciled. These are not final invoice totals.
 
-**Human work still required:** two independent qualified raters, **960 outputs each /
-1,920 item reviews** across the two separate annotation protocols: 576 authored-suite
-outputs plus all 384 external ICF outputs per person. Zero labels are complete. The
-[exact handoff](paper/HUMAN_ANNOTATION.md) covers labels, evidence, uncertainty,
-agreement, adjudication and recruitment/consent/compensation responsibilities.
+**Current human handoff:** two independent qualified raters, **472 outputs each /
+944 item reviews**: all 384 external ICF finals, all 24 math extractor disagreements,
+and 64 stratified agreement controls. The [coordinator guide](studies/ANNOTATION_AUDIT.md)
+covers offline packets, per-requirement labels, math content/format separation, sampling
+weights, calibration, validation and adjudication. Zero human labels are complete.
+The earlier 576-output authored relevance/utility annotation is deferred, with its
+semantic claims still unvalidated; [historical protocols](paper/HUMAN_ANNOTATION.md)
+remain intact. This is a post-outcome diagnostic audit, not a new inference experiment.
+
+**Publication direction:** workshop-first measurement/reproducibility paper, with
+GEM at ACL 2027 a candidate pending its workshop-specific call. This is not an ACL-main
+acceptance claim or a submitted paper. See the guide for dated source checks and limits.
 
 Reproduce external results without paid inference (initial source retrieval needs network):
 

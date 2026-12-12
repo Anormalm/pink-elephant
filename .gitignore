@@ -14,3 +14,8 @@ runs/
 .env.*
 .openrouter-key
 .keys/
+# Human-return files and private packet artifacts must not enter public Git history.
+ratings-audit-*.jsonl
+send-audit-to-rater-*.zip
+annotation-rater-*.html
+human-audit-private/

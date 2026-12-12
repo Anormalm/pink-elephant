@@ -1,0 +1,32 @@
+{
+  "version": "human-audit-v1",
+  "packet_id": "8e21eda4bf554af16076aed378681bd975dc051108507adb476beee3fcb7108c",
+  "prepared_on": "2026-12-12",
+  "items_per_rater": 472,
+  "raters": 2,
+  "item_reviews": 944,
+  "completed_human_labels": 0,
+  "counts_per_rater": {
+    "icf_census": 384,
+    "math_agreement_control": 64,
+    "math_disagreement": 24
+  },
+  "math_population": 768,
+  "task_clusters": {
+    "revision": 24,
+    "math": 37
+  },
+  "revision_requirement_labels_per_rater": 3792,
+  "sampling": "post-outcome diagnostic human validation; no human labels yet",
+  "selection_plan_sha256": "62ce5e532104330da190a55bc06531787c088e5ec22de79e682c160bf35cce80",
+  "source_sha256": {
+    "generation-openai.events.jsonl.gz": "3f0d624bcf713165bae2eba0dfb9877f2d041e0ef5c0dd2df588cd3d3db9d40d",
+    "generation-deepseek.events.jsonl.gz": "99ba08111e9f81315d690925cbfc492e979ba44ea351cde5d9d2f344a4a6d669"
+  },
+  "archive_sha256": {
+    "send-audit-to-rater-A.zip": "73bd901f7761c46802b75bc96c91f3afceeea02dec65e45ce5a44620be1d2534",
+    "send-audit-to-rater-B.zip": "e8dc204eb3cb64b800ce311db34cd503adcdfc32db6409b0f4f02b0703c067d5"
+  },
+  "private_mapping_in_archives": false,
+  "warning": "Review count is not independent task count. Math sample needs weights. No human annotation completed."
+}

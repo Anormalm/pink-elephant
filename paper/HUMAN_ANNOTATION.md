@@ -3,6 +3,24 @@
 No empirical human labels have been completed. The software exports blank records;
 neither model judgments nor keyword scores substitute for people.
 
+## Current handoff: 944-review measurement audit (12 December 2026)
+
+The active request is now **472 outputs per person / 944 reviews for two independent
+annotators**: all 384 external ICF outputs, all 24 math extractor disagreements, and
+64 stratified agreement controls. Use [the coordinator guide](../studies/ANNOTATION_AUDIT.md)
+and `scripts.export_audit_annotations` / `scripts.check_audit_annotations`.
+The combined offline viewer records per-requirement revision labels and separate
+math answer/content/format judgments. Private mappings and sampling weights stay
+outside the repository. All labels remain blank; no model calls or paid annotation
+are part of preparation.
+
+The earlier authored-suite 576-output annotation is deferred for this narrower,
+workshop-first measurement scope. Its semantic relevance and utility claims remain
+unvalidated. Do not add the historical 576/960-output packets to the current assignment.
+The protocols below are preserved as historical plans, not current workload totals.
+
+## Historical authored-suite and external handoffs
+
 **Authored held-out panel workload (11 December 2026): 576 outputs per rater, two
 independent raters, 1,152 item reviews total.** All 576 primary slots are observed;
 there are zero additional lexical-hit census items and no missing slots. Three

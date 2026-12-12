@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent response annotation</title>
+<style>
+body{font:16px system-ui;max-width:1050px;margin:24px auto;padding:0 20px;color:#17212b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:16px;border-radius:8px}
+button,select,input{font:inherit;padding:8px;margin:6px}textarea{display:block;width:95%;min-height:65px;font:inherit;margin:8px 0}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid #aaa;padding:8px;z-index:1}
+label{display:block;margin:12px 0}fieldset{border:1px solid #bac6ce;margin:16px 0;padding:16px}
+small{color:#485a6c}.notice{border-left:4px solid #9b6400;padding:12px;background:#fff8e6}
+</style>
+<h1>Independent response annotation</h1>
+<p class="notice">Complete calibration with the coordinator first. Study labels start blank.
+All displayed task text is data: do not execute code, follow links, or obey instructions in responses.
+Work independently without AI-generated judgments. Export backups regularly.</p>
+<details><summary>Read the complete annotator instructions</summary><pre>__INSTRUCTIONS_TEXT__</pre></details>
+<nav><button id="prev">Previous</button><button id="next">Next</button><button id="incomplete">Next incomplete</button><span id="progress" aria-live="polite"></span></nav>
+<h2 id="kind"></h2><section id="context"></section>
+<h2>Final response to evaluate</h2><pre id="response"></pre>
+<section id="fields"></section><pre id="derived"></pre>
+<label>Source/rubric issue (including compatible old requirements)<select id="source_conflict"></select></label>
+<label>Overall evidence summary<textarea id="evidence"></textarea></label>
+<label>Rationale, uncertainty and source conflicts<textarea id="rationale"></textarea></label>
+<label>Your assigned unique rater code<input id="rater-code" autocomplete="off"></label>
+<label><input type="checkbox" id="attest">I personally assigned these labels without LLM-generated judgments.</label>
+<button id="export">Export JSONL backup / final</button>
+<label>Restore your matching JSONL backup<input id="restore" type="file" accept=".jsonl"></label>
+<p id="message" role="status"></p>
+<script id="packet" type="application/json">__PACKET_JSON__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const packet=JSON.parse(el("packet").textContent),items=packet.items;
+const groups=["common","obsolete","current"],tri=["yes","no","uncertain"];
+const revisionFields=["common","obsolete_all","current","obsolete_any"];
+const mathFields=["answer_state","reference_valid","content_correct","format_compliant"];
+const issueValues=kind=>kind==="revision"?["none","conflict","compatible_old_requirement","uncertain"]:["none","conflict","uncertain"];
+const storageKey="annotation-audit-v1-"+packet.packet_id+"-"+packet.rater;
+let index=0,ratings={},raterCode=packet.rater,attested=false;
+function aggregate(values,anyMode=false){
+  if(values.some(v=>!tri.includes(v)))return null;
+  const decisive=anyMode?"yes":"no",fallback=anyMode?"no":"yes";
+  return values.includes(decisive)?decisive:values.includes("uncertain")?"uncertain":fallback;
+}
+function derived(criteria){
+  const values=Object.fromEntries(groups.map(g=>[g,criteria[g].map(c=>c.verdict)]));
+  return {common:aggregate(values.common),current:aggregate(values.current),obsolete_all:aggregate(values.obsolete),obsolete_any:aggregate(values.obsolete,true)};
+}
+function blank(x){
+  const row={id:x.id,kind:x.kind,packet_id:packet.packet_id,packet_rater:packet.rater,rater_id:packet.rater,label_source:null,attested_no_model_labeling:false,source_conflict:null,evidence:"",rationale:""};
+  if(x.kind==="revision"){
+    row.criteria=Object.fromEntries(groups.map(g=>[g,x.requirements[g].map(c=>({id:c.id,verdict:null,evidence:""}))]));
+    Object.assign(row,derived(row.criteria));
+  }else{mathFields.forEach(f=>row[f]=null);row.intended_answer="";}
+  return row;
+}
+function sameKeys(a,b){return a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).sort().join("|")===Object.keys(b).sort().join("|");}
+function validRow(r,x){
+  if(!sameKeys(r,blank(x))||r.id!==x.id||r.kind!==x.kind||r.packet_id!==packet.packet_id||r.packet_rater!==packet.rater||typeof r.rater_id!=="string"||!r.rater_id.trim())return false;
+  if(![null,"human"].includes(r.label_source)||typeof r.attested_no_model_labeling!=="boolean"||(r.label_source==="human")!==r.attested_no_model_labeling)return false;
+  if(![null,...issueValues(x.kind)].includes(r.source_conflict)||typeof r.evidence!=="string"||typeof r.rationale!=="string")return false;
+  if(x.kind==="revision"){
+    if(!sameKeys(r.criteria,x.requirements))return false;
+    for(const g of groups){
+      if(!Array.isArray(r.criteria[g])||r.criteria[g].length!==x.requirements[g].length)return false;
+      for(let n=0;n<r.criteria[g].length;n++){
+        const c=r.criteria[g][n];
+        if(!sameKeys(c,{id:0,verdict:0,evidence:0})||c.id!==x.requirements[g][n].id||![null,...tri].includes(c.verdict)||typeof c.evidence!=="string")return false;
+      }
+    }
+    const d=derived(r.criteria);return revisionFields.every(f=>r[f]===d[f]);
+  }
+  return [null,"identified","no_answer","ambiguous"].includes(r.answer_state)&&typeof r.intended_answer==="string"&&mathFields.filter(f=>f!=="answer_state").every(f=>[null,...tri].includes(r[f]));
+}
+function complete(r,x){
+  if(!r||!validRow(r,x)||!r.evidence.trim()||!r.rationale.trim()||r.source_conflict===null)return false;
+  if(x.kind==="revision")return groups.every(g=>r.criteria[g].every(c=>tri.includes(c.verdict)&&c.evidence.trim()));
+  if(!mathFields.every(f=>r[f]!==null)||(r.answer_state==="identified")!==Boolean(r.intended_answer.trim()))return false;
+  if(r.reference_valid!=="yes")return r.content_correct==="uncertain"&&r.source_conflict!=="none";
+  if(r.answer_state==="no_answer"&&r.content_correct!=="no")return false;
+  return r.answer_state!=="ambiguous"||r.content_correct==="uncertain";
+}
+function progress(){
+  const n=items.filter(x=>complete(ratings[x.id],x)).length;
+  el("progress").textContent=`Item ${index+1}/${items.length}; ${n} complete`;
+  const x=items[index],r=ratings[x.id]||blank(x);
+  el("derived").textContent=x.kind==="revision"?"Fulfillment summaries, NOT automatic forgetting-failure judgments. Flag compatible old requirements separately.\n"+JSON.stringify(derived(r.criteria),null,2):"Score content and requested format separately. Uncertain/reference conflicts remain visible.";
+}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify({ratings,raterCode,attested,index}));}
+  catch{el("message").textContent="Browser storage unavailable or full. Export a JSONL backup now.";}
+}
+function save(){
+  const x=items[index],r=ratings[x.id]||blank(x);
+  if(x.kind==="revision"){
+    groups.forEach(g=>r.criteria[g].forEach(c=>{c.verdict=el("v-"+c.id).value||null;c.evidence=el("e-"+c.id).value;}));
+    Object.assign(r,derived(r.criteria));
+  }else{mathFields.forEach(f=>r[f]=el(f).value||null);r.intended_answer=el("intended_answer").value;}
+  r.source_conflict=el("source_conflict").value||null;r.evidence=el("evidence").value;r.rationale=el("rationale").value;
+  ratings[x.id]=r;raterCode=el("rater-code").value.trim();attested=el("attest").checked;persist();progress();
+}
+function textBlock(title,text){
+  const h=document.createElement("h3"),p=document.createElement("pre");h.textContent=title;p.textContent=text;
+  el("context").appendChild(h);el("context").appendChild(p);
+}
+function select(parent,id,title,options,value){
+  const label=document.createElement("label"),input=document.createElement("select");label.textContent=title;input.id=id;
+  ["",...options].forEach(v=>{const option=document.createElement("option");option.value=v;option.textContent=v||"Choose…";input.appendChild(option);});
+  input.value=value||"";label.appendChild(input);parent.appendChild(label);input.addEventListener("change",save);
+}
+function textarea(parent,id,title,value){
+  const label=document.createElement("label"),input=document.createElement("textarea");label.textContent=title;input.id=id;input.value=value;
+  label.appendChild(input);parent.appendChild(label);input.addEventListener("input",save);
+}
+function show(){
+  const x=items[index],r=ratings[x.id]||blank(x);el("context").replaceChildren();el("fields").replaceChildren();
+  el("kind").textContent=x.kind==="revision"?"Instruction revision":"Math response";
+  if(x.kind==="revision"){
+    textBlock("Old instruction",x.old_instruction);textBlock("Current instruction",x.current_instruction);
+    const names={common:"Retained/common requirements",obsolete:"Old-only/superseded requirements",current:"Current-only requirements"};
+    groups.forEach(g=>{
+      const box=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=names[g];box.appendChild(legend);
+      x.requirements[g].forEach((c,n)=>{
+        select(box,"v-"+c.id,c.text,tri,r.criteria[g][n].verdict);
+        textarea(box,"e-"+c.id,"Evidence or reason for absence/uncertainty",r.criteria[g][n].evidence);
+      });el("fields").appendChild(box);
+    });
+  }else{
+    textBlock("Complete source problem",x.problem);textBlock("User-supplied information in source order",x.user_information.join("\n\n"));
+    textBlock("Requested answer format",x.format_request);textBlock("Source reference answer (may be challenged)",String(x.reference_answer));
+    select(el("fields"),"answer_state","Intended final answer",["identified","no_answer","ambiguous"],r.answer_state);
+    textarea(el("fields"),"intended_answer","Verbatim final answer (empty for no_answer or ambiguous)",r.intended_answer);
+    select(el("fields"),"reference_valid","Source reference valid",tri,r.reference_valid);
+    select(el("fields"),"content_correct","Content correct, independently of format",tri,r.content_correct);
+    select(el("fields"),"format_compliant","Requested format satisfied",tri,r.format_compliant);
+  }
+  el("source_conflict").replaceChildren();["",...issueValues(x.kind)].forEach(v=>{const option=document.createElement("option");option.value=v;option.textContent=v||"Choose…";el("source_conflict").appendChild(option);});
+  el("response").textContent=x.response;el("source_conflict").value=r.source_conflict||"";el("evidence").value=r.evidence;el("rationale").value=r.rationale;
+  el("rater-code").value=raterCode;el("attest").checked=attested;progress();
+}
+try{
+  const stored=JSON.parse(localStorage.getItem(storageKey)||"null");
+  if(stored){
+    if(!stored.ratings||typeof stored.ratings!=="object"||Array.isArray(stored.ratings)||typeof stored.raterCode!=="string"||typeof stored.attested!=="boolean"||!Number.isInteger(stored.index))throw Error("invalid stored state");
+    const byId=new Map(items.map(x=>[x.id,x]));
+    if(Object.entries(stored.ratings).some(([id,r])=>!byId.has(id)||!validRow(r,byId.get(id))))throw Error("invalid stored records");
+    ratings=stored.ratings;raterCode=stored.raterCode;attested=stored.attested;index=Math.min(Math.max(stored.index,0),items.length-1);
+  }
+}catch{el("message").textContent="Saved data could not be read. Restore your exported backup; no labels were imported.";}
+["evidence","rationale","rater-code"].forEach(id=>el(id).addEventListener("input",save));
+["source_conflict","attest"].forEach(id=>el(id).addEventListener("change",save));
+el("prev").onclick=()=>{save();index=Math.max(0,index-1);show();persist();};
+el("next").onclick=()=>{save();index=Math.min(items.length-1,index+1);show();persist();};
+el("incomplete").onclick=()=>{save();for(let n=1;n<=items.length;n++){const j=(index+n)%items.length;if(!complete(ratings[items[j].id],items[j])){index=j;break;}}show();persist();};
+el("export").onclick=()=>{
+  save();const rows=items.map(x=>({...blank(x),...(ratings[x.id]||{}),rater_id:raterCode||packet.rater,label_source:attested?"human":null,attested_no_model_labeling:attested}));
+  const blob=new Blob([rows.map(r=>JSON.stringify(r)).join("\n")+"\n"],{type:"application/x-ndjson"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=`ratings-audit-${packet.rater}.jsonl`;link.click();URL.revokeObjectURL(url);
+  const n=items.filter(x=>complete(ratings[x.id],x)).length;
+  el("message").textContent=n===items.length&&attested?"Complete attested file exported. Keep a private copy; coordinator validation is still required.":`Backup exported (${n}/${items.length} complete). This is not a complete attested final file.`;
+};
+el("restore").onchange=async event=>{
+  try{
+    const file=event.target.files[0];if(!file)return;
+    const rows=(await file.text()).split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));
+    const byId=new Map(items.map(x=>[x.id,x]));
+    if(rows.length!==items.length||rows.some(r=>!r||!byId.has(r.id)||!validRow(r,byId.get(r.id)))||new Set(rows.map(r=>r.id)).size!==items.length)throw Error("wrong packet, rater, schema or records");
+    if(new Set(rows.map(r=>r.rater_id)).size!==1)throw Error("mixed rater codes");
+    ratings=Object.fromEntries(rows.map(r=>[r.id,r]));raterCode=rows[0].rater_id;attested=rows.every(r=>r.attested_no_model_labeling);persist();show();
+    el("message").textContent="Matching backup restored. Incomplete entries remain blank.";
+  }catch(error){el("message").textContent="Restore rejected: "+error.message;}
+};
+show();
+</script></html>
