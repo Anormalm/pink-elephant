@@ -17,6 +17,12 @@ to reproduce the post-hoc task-paired scoring interaction, discordance counts an
 all-pairs ordering check from the archived external summary. The program makes
 no network calls. The original endpoints remain unchanged; human validity is pending.
 
+Run `python -m scripts.gem_marked_line` for the exploratory third-parser check.
+It reads 288 saved full-history/rebuild answers and the frozen math references,
+not annotation packets. The columns are Marker, marked-line fallback, and Last.
+The [pre-return math readout plan](../studies/MATH_WORKSHOP_READOUT.md) is for
+the coordinator, not the annotators.
+
 As of 12 December 2026, the active plan is a **workshop-first measurement paper**, not
 an asserted ACL-main-ready mitigation. GEM at ACL 2027 is a candidate; its 2027 call,
 deadline and track still require verification. The current [annotation audit](../studies/ANNOTATION_AUDIT.md)
