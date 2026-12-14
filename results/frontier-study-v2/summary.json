@@ -1,0 +1,58 @@
+{
+  "halted": true,
+  "assigned": 176,
+  "observed": 151,
+  "calls": 603,
+  "study_usd": 4.1077996,
+  "all_stages_usd": 5.0478956,
+  "models": {
+    "openai/gpt-6.3-astra": {
+      "full_context": {
+        "n": 38,
+        "marker": 33,
+        "last": 37,
+        "discordant": 4,
+        "fallbacks": 0
+      },
+      "spec_rebuild": {
+        "n": 38,
+        "marker": 36,
+        "last": 36,
+        "discordant": 0,
+        "fallbacks": 0
+      },
+      "length_by_stage": {},
+      "paired_interaction_pp": null,
+      "all_assigned_bounds_pp": [
+        -18.1818,
+        36.3636
+      ],
+      "paired_tasks": 38
+    },
+    "anthropic/claude-opus-5.5": {
+      "full_context": {
+        "n": 38,
+        "marker": 37,
+        "last": 37,
+        "discordant": 0,
+        "fallbacks": 0
+      },
+      "spec_rebuild": {
+        "n": 37,
+        "marker": 36,
+        "last": 36,
+        "discordant": 0,
+        "fallbacks": 0
+      },
+      "length_by_stage": {
+        "prefix": 1
+      },
+      "paired_interaction_pp": null,
+      "all_assigned_bounds_pp": [
+        -29.5455,
+        29.5455
+      ],
+      "paired_tasks": 37
+    }
+  }
+}

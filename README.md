@@ -1,5 +1,9 @@
 # Pink Elephant
 
+**Current workshop study:** [held-out GPT-6.3 Astra and Claude Opus 5.5
+draft](paper/gem-current.pdf), [design and offline reproduction](studies/CALIBRATED_TRANSFER.md).
+Earlier runs below are separate; their outputs are not pooled with this study.
+
 Pink Elephant is a provider-agnostic experiment harness for studying whether references to
 an earlier mistake recur after correction, and how supplied context affects that recurrence.
 

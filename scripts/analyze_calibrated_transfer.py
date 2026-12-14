@@ -24,6 +24,10 @@ class Missing(Exception):
     pass
 
 
+class Undispatched(Exception):
+    pass
+
+
 def analyze(path):
     with (gzip.open if path.suffix == ".gz" else open)(path,"rt") as f:
         events = [json.loads(line) for line in f]
@@ -33,13 +37,15 @@ def analyze(path):
     rows = {r["case_id"]: r for r in cases() if r["case_id"] in ids}
     start,end = events[0],events[-1]
     if (ids!={k:digest(v) for k,v in rows.items()} or start["manifest"]!=sha(FROZEN)
-            or start["caps"]!=settings["caps"] or end["event"]!="terminal" or end["halted"]):
+            or start["caps"]!=settings["caps"] or end["event"]!="terminal"):
         raise ValueError("incomplete run or wrong allocation")
     req, resp, finals, missing = {}, {}, {}, set()
     for e in events[1:-1]:
         base=e["model"],e["case"]
         if base[0] not in MODELS or base[1] not in rows:
             raise ValueError("unassigned")
+        if e["event"]=="halt" and end["halted"]:
+            continue
         if e["event"]=="missing_episode":
             if base in missing:
                 raise ValueError("duplicate missing")
@@ -72,6 +78,8 @@ def analyze(path):
                          "max_tokens":cap,"reasoning":{"effort":"low"},"provider":{"only":[provider],
                          "require_parameters":True,"allow_fallbacks":False,
                          "max_price":{"prompt":pin,"completion":pout,"request":0}}}
+                if k not in req and end["halted"]:
+                    raise Undispatched
                 if k in used or req[k]!=digest(payload):
                     raise ValueError("prompt mismatch")
                 used.add(k)
@@ -91,6 +99,8 @@ def analyze(path):
                 verified.add(k)
         except Missing:
             unavailable.add((model,cid))
+        except Undispatched:
+            pass
     for model in MODELS:
         for cid in ids:
             replay_model(model,cid)
@@ -101,7 +111,7 @@ def analyze(path):
     settled=end["ledger"]["charges"]["settled"]["debit_usd"]
     if not math.isclose(start["ledger_before"]["charges"]["settled"]["debit_usd"]+cost,settled) or settled>15:
         raise ValueError("cost mismatch")
-    info={"assigned":n*4,"observed":len(finals),"calls":len(used),"study_usd":round(cost,8),
+    info={"halted":end["halted"],"assigned":n*4,"observed":len(finals),"calls":len(used),"study_usd":round(cost,8),
           "all_stages_usd":round(settled,8),"models":{}}
     for model in MODELS:
         d={}
@@ -113,6 +123,11 @@ def analyze(path):
                     "fallbacks":sum("fallback" in x["meta"] for x in fs)}
         d["length_by_stage"]=dict(Counter(k[-1].split("-")[0] for k,e in resp.items() if k[0]==model and e["finish"]=="length"))
         d["paired_interaction_pp"]=None
+        # Logical bounds only, no missing-at-random assumption or imputation.
+        observed_delta=(d[ARMS[1]]["marker"]-d[ARMS[1]]["last"])-(d[ARMS[0]]["marker"]-d[ARMS[0]]["last"])
+        absent=2*n-sum(d[a]["n"] for a in ARMS)
+        d["all_assigned_bounds_pp"]=[round(100*(observed_delta+s*absent)/n,4) for s in (-1,1)]
+        d["paired_tasks"]=sum(all((model,c,a) in finals for a in ARMS) for c in ids)
         if all(d[a]["n"]==n for a in ARMS):
             v=[]
             for cid in sorted(ids):

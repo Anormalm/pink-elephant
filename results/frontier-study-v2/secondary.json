@@ -1,0 +1,50 @@
+{
+  "openai/gpt-6.3-astra": {
+    "full_context": {
+      "n": 38,
+      "upstream_correct": 36,
+      "last_only": 1,
+      "upstream_only": 0
+    },
+    "spec_rebuild": {
+      "n": 38,
+      "upstream_correct": 35,
+      "last_only": 1,
+      "upstream_only": 0
+    },
+    "answer_marker_correct": {
+      "rebuild_only": 4,
+      "full_only": 1,
+      "same": 33
+    },
+    "last_number_correct": {
+      "rebuild_only": 0,
+      "full_only": 1,
+      "same": 37
+    }
+  },
+  "anthropic/claude-opus-5.5": {
+    "full_context": {
+      "n": 38,
+      "upstream_correct": 37,
+      "last_only": 0,
+      "upstream_only": 0
+    },
+    "spec_rebuild": {
+      "n": 37,
+      "upstream_correct": 36,
+      "last_only": 0,
+      "upstream_only": 0
+    },
+    "answer_marker_correct": {
+      "rebuild_only": 0,
+      "full_only": 0,
+      "same": 37
+    },
+    "last_number_correct": {
+      "rebuild_only": 0,
+      "full_only": 0,
+      "same": 37
+    }
+  }
+}
