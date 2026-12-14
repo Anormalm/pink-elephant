@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,booktabs}
+\title{When a Shared Token Cap Changes the Experiment:\\A Held-Out Multi-Turn Math Study Report}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+We assigned two context policies to GPT-6.3 Astra and Claude Opus 5.5 on 55 public math problems held out from our earlier panel. The run halted when a capped Claude prefix returned no text. Only 27 of 220 assigned final answers were recorded. Of the first 48 prefix responses per model, 38 Claude responses and one Astra response ended at the token cap. We report this as a feasibility issue with the chosen configuration, not an accuracy comparison or evidence that one parser or policy is superior.
+\end{abstract}
+\section{Question and design}
+Does a scoring rule change the estimated benefit of rebuilding context on previously unused tasks? The sample contains all 55 remaining eligible math tasks in the pinned Lost in Conversation source \citep{laban2026lost}. These tasks were not in the earlier 48-item panel; model training exposure is unknown. The protocol and item hashes were committed before dispatch. Each model generated a shared prefix as facts arrived. Full history preserved that prefix; rebuild extracted a task specification from the user messages before answering. Each model was assigned 55 finals per policy. The primary quantity for each model was the difference between the rebuild-minus-full accuracy contrast under two frozen rules: a marked bare number versus the last numeric token.
+
+Both routes used low reasoning effort, provider-default temperature, and maximum outputs of 192 tokens for each prefix turn, 256 for the specification, and 384 for the answer. Requests used direct provider routes with price limits, a shared budget ledger, no paid retries and no model substitution. No human labels entered generation or scoring.
+\section{Where the run stopped}
+Claude consumed its 192-token allowance on the fifth prefix turn of one problem and returned null content. A missing assistant turn cannot be replayed as ordinary history. The runner halted new work rather than inventing that turn. Some in-flight requests finished. All 136 dispatches settled, costing \$0.762504 in total.
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Observed units & Astra & Opus\\\midrule
+Prefix turns at length cap / returned & 1/48 & 38/48\\
+Full-history finals / assigned & 9/55 & 6/55\\
+Rebuild finals / assigned & 7/55 & 5/55\\
+Problems with both finals & 7 & 5\\\bottomrule
+\end{tabular}
+\caption{Coverage at interruption, not success rates. Prefix turns share conversations and are not independent problem samples.}
+\end{table}
+\section{What this does and does not establish}
+An identical output allowance did not yield comparable prefix completion in the observed configurations. Treating the partial finals as the planned panel would omit 193 assigned outputs and condition on episodes finishing before the interruption. We therefore withhold the planned interaction and its interval for both models. The observed stop reasons do not establish a general model difference: they depend on the prompt, route, reasoning setting and cap. The existing independent human audit concerns other outputs and cannot validate this run.
+
+A follow-up should calibrate prefix allowances on non-study examples, freeze a new protocol, and report all assigned episodes including those with missing text. Keep generations under a changed allowance separate. The complete event archive, allocation and offline checker accompany this report. Generative tools assisted implementation and drafting; the human authors retain responsibility for submission.
+\bibliography{references}
+\end{document}

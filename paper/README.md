@@ -1,5 +1,10 @@
 # Paper and submission materials
 
+**Current-model held-out study:** [report](frontier-transfer.pdf) and
+[source](frontier-transfer.tex). The planned 55-task comparison halted under
+its frozen rule; no confirmatory effect is reported. This is a feasibility
+report, not a completed replacement for the historical workshop evidence below.
+
 **Workshop draft targeting GEM:** [read the PDF](gem2027.pdf) or [edit the LaTeX source](gem2027.tex). Build from this directory with `tectonic gem2027.tex`. The paper combines archived generations with a [fresh flagship math replication](../studies/FLAGSHIP_MATH.md). The 944-review audit is pending, not a result. The previous main-conference manuscript remains a historical snapshot. No workshop submission has been made.
 
 ## Current publication direction and annotation handoff
