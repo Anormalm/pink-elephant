@@ -33,16 +33,17 @@ def cases():
     return new
 
 
-def run(keyfile):
-    rows = cases()
-    assert {r["case_id"]: digest(r) for r in rows} == json.loads(MANIFEST.read_text())
+def run(keyfile, *, rows=None, root=ROOT, manifest=MANIFEST, budget=None, caps=None,
+        allowance=650000, tolerate_empty=False):
+    rows = cases() if rows is None else rows
+    assert {r["case_id"]: digest(r) for r in rows} == json.loads(manifest.read_text())
     key = read_key_file(keyfile)
-    ROOT.mkdir(exist_ok=False)
-    ledger = BudgetLedger(ROOT/"budget.sqlite", 15)
+    root.mkdir(exist_ok=False)
+    ledger = BudgetLedger(budget or root/"budget.sqlite", 15)
     lock, stop = threading.Lock(), threading.Event()
-    inputs = dict.fromkeys(MODELS, 650000)
+    inputs = dict.fromkeys(MODELS, allowance)
     random.Random(17).shuffle(rows)
-    with (ROOT/"events.jsonl").open("x", buffering=1) as out:
+    with (root/"events.jsonl").open("x", buffering=1) as out:
         def emit(**e):
             with lock:
                 out.write(json.dumps(e)+"\n")
@@ -56,6 +57,8 @@ def run(keyfile):
                     seq = [{"role": "system", "content": system}, *msgs]
                     bound = 256 + sum(32+len(m["content"].encode()) for m in seq)
                     cap = 192 if arm == "prefix" else 384 if stage == "answer" else 256
+                    if caps:
+                        cap = caps[model][0 if arm == "prefix" else 2 if stage == "answer" else 1]
                     with lock:
                         if stop.is_set() or bound > min(inputs[model], 16000):
                             raise RuntimeError("halt or input allowance")
@@ -88,8 +91,12 @@ def run(keyfile):
                          served=data["model"], provider=data["provider"], response=text,
                          usage=usage, finish=choice.get("finish_reason"))
                     if (data["model"] != model or data["provider"].lower() != provider
-                            or usage["prompt_tokens"] > bound or not isinstance(text, str)):
+                            or usage["prompt_tokens"] > bound):
                         raise ValueError("route, usage, or text mismatch")
+                    if tolerate_empty and (text is None or text == ""):
+                        raise MissingTurn
+                    if not isinstance(text, str):
+                        raise TypeError("invalid response")
                     with lock:
                         inputs[model] += bound - usage["prompt_tokens"]
                     return text
@@ -101,11 +108,14 @@ def run(keyfile):
                 for arm in arms:
                     text, meta = policy(r, prefix, arm, callback(arm))
                     emit(event="final", model=model, case=cid, arm=arm, metrics=math_score(text, r["gold"]), meta=meta)
+            except MissingTurn:
+                emit(event="missing_episode", model=model, case=cid)
             except Exception as exc:
                 stop.set()
                 emit(event="halt", model=model, case=cid, reason=type(exc).__name__, status=getattr(exc,"code",None))
                 raise
-        emit(event="start", manifest=sha(MANIFEST), models=list(MODELS), cap_usd=15)
+        emit(event="start", manifest=sha(manifest), models=list(MODELS), cap_usd=15,
+             caps=caps, ledger_before=ledger.snapshot())
         try:
             for m in MODELS:
                 episode((m, rows[0]))
@@ -113,6 +123,10 @@ def run(keyfile):
                 list(pool.map(episode, ((m,r) for r in rows[1:] for m in MODELS)))
         finally:
             emit(event="terminal", halted=stop.is_set(), ledger=ledger.snapshot())
+
+
+class MissingTurn(Exception):
+    """Unusable turn; do not retry or invent an answer."""
 
 
 def analyze(path):
