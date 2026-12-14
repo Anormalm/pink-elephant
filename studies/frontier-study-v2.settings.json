@@ -1,0 +1,19 @@
+{
+  "caps": {
+    "openai/gpt-6.3-astra": [
+      384,
+      512,
+      768
+    ],
+    "anthropic/claude-opus-5.5": [
+      640,
+      512,
+      768
+    ]
+  },
+  "already_settled": 0.940096,
+  "max_nominal_usd": 13.692160000000001,
+  "tasks": 44,
+  "prefix_calls_per_model": 209,
+  "untouched_pool": 45
+}
