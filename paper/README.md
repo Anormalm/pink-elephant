@@ -1,7 +1,6 @@
 # Paper and submission materials
 
-**Active GEM draft:** [current-model held-out study](gem-current.pdf) or
-[LaTeX source](gem-current.tex). See the [calibrated protocol and evidence](../studies/CALIBRATED_TRANSFER.md).
+For the current-model held-out study, see the [calibrated protocol and evidence](../studies/CALIBRATED_TRANSFER.md).
 It excludes every task touched in the interrupted run. Historical papers below
 are retained for provenance, not as additional observations or human validation.
 

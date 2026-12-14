@@ -19,3 +19,6 @@ ratings-audit-*.jsonl
 send-audit-to-rater-*.zip
 annotation-rater-*.html
 human-audit-private/
+# New manuscript sources and PDFs stay local. Existing tracked files are unaffected.
+/paper/**/*.tex
+/paper/**/*.pdf
