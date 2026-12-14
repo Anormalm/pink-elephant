@@ -16,7 +16,7 @@ def marked_line(text, gold):
     return len(tokens) == 1 and number(tokens[0]) == number(gold)
 
 
-def report():
+def focal_panels():
     plan = json.loads(Path("studies/acl2027-external-plan.json").read_text())
     gold = {c["case_id"]: c["gold"] for c in plan["cases"] if c["benchmark"] == "lic_math"}
     arms = ("full_context", "spec_rebuild")
@@ -37,11 +37,20 @@ def report():
                 if (task, arm) in rows:
                     raise ValueError("duplicate answer")
                 text = e["response"]
-                m = math_score(text, gold[task])
-                rows[task, arm] = (m["answer_marker_correct"], marked_line(text, gold[task]), m["last_number_correct"])
+                rows[task, arm] = (text, gold[task])
         if set(rows) != {(t, a) for t in gold for a in arms}:
             raise ValueError("incomplete panel")
-        print(tag, {a: list(map(sum, zip(*(rows[t, a] for t in gold)))) for a in arms})
+        yield tag, rows
+
+
+def report():
+    arms = ("full_context", "spec_rebuild")
+    for tag, panel in focal_panels():
+        rows = {}
+        for key, (text, gold) in panel.items():
+            m = math_score(text, gold)
+            rows[key] = (m["answer_marker_correct"], marked_line(text, gold), m["last_number_correct"])
+        print(tag, {a: list(map(sum, zip(*(v for (_, arm), v in rows.items() if arm == a)))) for a in arms})
         print("Last-only credits also recovered on a marked line:",
               {a: sum(not s and b and l for (t, arm), (s, b, l) in rows.items() if arm == a)
                for a in arms})

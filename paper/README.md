@@ -23,6 +23,15 @@ not annotation packets. The columns are Marker, marked-line fallback, and Last.
 The [pre-return math readout plan](../studies/MATH_WORKSHOP_READOUT.md) is for
 the coordinator, not the annotators.
 
+Independent scorer implementation check (offline): with the Microsoft
+`lost_in_conversation` checkout at `c865793fe34a929d316119b0451d01bd9183bcfd`,
+run `python -m scripts.gem_upstream_check /path/to/lost_in_conversation` from
+the Pink Elephant root. It verifies source hashes and uses the released math
+evaluator directly on the 288 focal responses; it does not run upstream's
+generative extraction stage. Expected correct counts (full, rebuild): GPT
+(41, 43), DeepSeek (43, 45), Astra (42, 36). The item-level disagreements
+with Last are 0, 0, and 5 respectively.
+
 As of 12 December 2026, the active plan is a **workshop-first measurement paper**, not
 an asserted ACL-main-ready mitigation. GEM at ACL 2027 is a candidate; its 2027 call,
 deadline and track still require verification. The current [annotation audit](../studies/ANNOTATION_AUDIT.md)
